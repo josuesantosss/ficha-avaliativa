@@ -14,7 +14,7 @@
       --borda: #cbd5e1;
       --sucesso: #15803d;
       --erro: #b91c1c;
-      --print-perg-font: 11.5pt;
+      --print-table-font: 10pt;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -133,7 +133,7 @@
     }
     .destaque-aluno strong { color: var(--primaria); }
 
-    /* Layout Desktop em 2 Colunas (Tela do Professor): Coluna 1 (Pergunta) | Coluna 2 (Dropdown) */
+    /* Layout Desktop em 2 Colunas (Tela do Professor) */
     .linha-pergunta-prof {
       display: grid;
       grid-template-columns: 1fr 300px;
@@ -147,7 +147,7 @@
     }
     .linha-pergunta-prof .col-pergunta {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.4;
       color: var(--texto);
     }
@@ -156,7 +156,7 @@
     }
 
     /* ======================================================================
-       BOX DE OBSERVAÇÕES COM EDITOR RICO (NEGRITO, ITÁLICO, SUBLINHADO, TÓPICOS)
+       BOXES DE OBSERVAÇÕES E ENCAMINHAMENTOS COM EDITOR RICO
        ====================================================================== */
     .box-observacoes-prof {
       background: #f8fafc;
@@ -164,7 +164,7 @@
       border-left: 5px solid var(--primaria);
       border-radius: 8px;
       padding: 16px;
-      margin-top: 24px;
+      margin-top: 20px;
     }
     .editor-toolbar {
       display: flex;
@@ -192,14 +192,9 @@
       border-color: var(--primaria);
       color: var(--primaria);
     }
-    .btn-format.ativo {
-      background: var(--primaria);
-      color: #ffffff;
-      border-color: var(--primaria);
-    }
     .editor-conteudo {
       width: 100%;
-      min-height: 120px;
+      min-height: 110px;
       padding: 12px;
       border: 1px solid var(--borda);
       border-radius: 0 0 6px 6px;
@@ -226,7 +221,7 @@
       margin-bottom: 3px;
     }
 
-    /* Blocos de Perguntas (Gestão) */
+    /* Blocos de Perguntas (Supervisão / Coordenação) */
     .bloco-pergunta {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -245,6 +240,26 @@
       gap: 16px;
     }
 
+    /* Cards de Salas da Escola (Painel Coordenação) */
+    .grid-salas-coord {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card-sala-coord {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primaria);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card-sala-coord h4 {
+      margin: 0 0 6px 0;
+      color: var(--primaria);
+      font-size: 1rem;
+    }
+
     .sessao-disciplina {
       border-top: 3px solid var(--primaria);
       margin-top: 22px;
@@ -260,7 +275,7 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (FONTES DAS PERGUNTAS AMPLIADAS)
+       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS + 4 ASSINATURAS | PÁGINA 2: OBS)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
@@ -268,10 +283,6 @@
       padding: 20px;
       margin-top: 16px;
       color: #0f172a;
-    }
-
-    .a4-pagina-1 {
-      display: flow-root;
     }
 
     /* Cabeçalho obrigatório de 4cm no topo da página 1 */
@@ -282,7 +293,7 @@
       border: 1px solid #334155;
       border-radius: 4px;
       padding: 8px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -298,34 +309,35 @@
     }
     .cabecalho-a4 h3 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #0f172a;
       text-transform: uppercase;
       line-height: 1.2;
     }
     .cabecalho-a4-sub {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #334155;
     }
     .cabecalho-a4-topo-dir {
       text-align: right;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       white-space: nowrap;
     }
     .cabecalho-a4-dados {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       gap: 4px 12px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.25;
     }
 
-    /* Tabela por Disciplina: perguntas com fonte ampliada e colunas estreitas */
+    /* Tabela por Disciplina com fontes ampliadas e colunas estreitas para S, N, P */
     .tabela-a4 {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
     }
     .tabela-a4 thead {
       display: table-header-group;
@@ -349,7 +361,7 @@
     .tabela-a4 th.col-perg-header {
       width: 72%;
       text-align: left;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
     }
     .tabela-a4 th.col-bim-header {
       width: 7%;
@@ -361,29 +373,63 @@
     .tabela-a4 td.col-perg {
       text-align: left;
       color: #0f172a;
-      font-size: 1.12rem;
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
     .tabela-a4 td.col-bim {
       text-align: center;
       font-weight: 700;
-      font-size: 1rem;
       padding: 5px 2px;
       color: #1e3a8a;
     }
 
     .legenda-siglas {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #1e293b;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      padding: 6px 10px;
-      margin-top: 6px;
+      padding: 5px 10px;
+      margin-top: 4px;
     }
 
-    /* Bloco da Página 2 (Observações + Assinaturas) */
+    /* Bloco de Assinaturas dos 4 Bimestres (abaixo das tabelas) */
+    .grid-assinaturas-4bim {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box-assinatura-bim {
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 6px 8px;
+      text-align: center;
+      background: #ffffff;
+    }
+    .titulo-assinatura-bim {
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: #e2e8f0;
+      padding: 2px 4px;
+      margin: -6px -8px 18px -8px;
+      border-bottom: 1px solid #475569;
+    }
+    .linha-ass-item {
+      border-top: 1px solid #334155;
+      margin-top: 22px;
+      padding-top: 2px;
+      font-size: 0.8rem;
+      line-height: 1.15;
+      word-wrap: break-word;
+    }
+    .linha-ass-item:first-of-type {
+      margin-top: 16px;
+    }
+
+    /* Bloco da Página 2 (Observações + Encaminhamentos) */
     .a4-pagina-2 {
       margin-top: 24px;
       padding-top: 20px;
@@ -402,9 +448,10 @@
       border: 1px solid #475569;
       border-radius: 4px;
       padding: 14px 16px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       line-height: 1.45;
-      min-height: 160px;
+      min-height: 140px;
+      margin-bottom: 14px;
     }
     .a4-obs-item {
       margin-top: 8px;
@@ -427,21 +474,6 @@
       margin-bottom: 3px;
     }
 
-    .a4-assinaturas {
-      display: flex;
-      justify-content: space-around;
-      margin-top: 44px;
-      font-size: 1.08rem;
-      text-align: center;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .a4-linha-assinatura {
-      border-top: 1px solid #334155;
-      width: 260px;
-      padding-top: 6px;
-    }
-
     /* Modo de simulação para medir a altura exata da Página 1 antes de imprimir */
     .folha-a4.medindo-impressao {
       width: 196mm !important;
@@ -453,44 +485,59 @@
       min-height: 4cm !important;
       max-height: 4cm !important;
       padding: 6px 12px !important;
-      margin-bottom: 3px !important;
+      margin-bottom: 4px !important;
     }
-    .folha-a4.medindo-impressao .cabecalho-a4 h3 { font-size: 12pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4 h3 { font-size: 11.5pt !important; }
     .folha-a4.medindo-impressao .cabecalho-a4-sub,
-    .folha-a4.medindo-impressao .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
-    .folha-a4.medindo-impressao .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-topo-dir { font-size: 9pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-dados { font-size: 10pt !important; gap: 2px 10px !important; }
     .folha-a4.medindo-impressao .tabela-a4 {
-      margin-bottom: 3px !important;
+      margin-bottom: 4px !important;
+      font-size: var(--print-table-font) !important;
     }
-    .folha-a4.medindo-impressao .tabela-a4 th.col-perg-header {
-      padding: 2px 5px !important;
-      font-size: var(--print-perg-font) !important;
-      line-height: 1.08 !important;
+    .folha-a4.medindo-impressao .tabela-a4 th {
+      padding: 2px 4px !important;
+      font-size: var(--print-table-font) !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 th.col-bim-header {
       font-size: 8.5pt !important;
       padding: 2px 1px !important;
     }
-    .folha-a4.medindo-impressao .tabela-a4 td.col-perg {
-      padding: 1.5px 5px !important;
-      line-height: 1.08 !important;
-      font-size: var(--print-perg-font) !important;
+    .folha-a4.medindo-impressao .tabela-a4 td {
+      padding: 1.5px 4px !important;
+      line-height: 1.1 !important;
+      font-size: var(--print-table-font) !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 td.col-bim {
       padding: 1.5px 1px !important;
-      line-height: 1.08 !important;
-      font-size: 10pt !important;
     }
     .folha-a4.medindo-impressao .legenda-siglas {
-      font-size: 9pt !important;
+      font-size: 8.5pt !important;
       padding: 2px 6px !important;
       margin-top: 2px !important;
+    }
+    .folha-a4.medindo-impressao .grid-assinaturas-4bim {
+      gap: 4px !important;
+      margin-top: 4px !important;
+    }
+    .folha-a4.medindo-impressao .box-assinatura-bim {
+      padding: 3px 4px !important;
+    }
+    .folha-a4.medindo-impressao .titulo-assinatura-bim {
+      font-size: 8pt !important;
+      margin: -3px -4px 10px -4px !important;
+      padding: 1px 2px !important;
+    }
+    .folha-a4.medindo-impressao .linha-ass-item {
+      margin-top: 12px !important;
+      font-size: 7pt !important;
     }
 
     @media (max-width: 780px) {
       .barra-topo-professor,
       .linha-pergunta-prof,
-      .cabecalho-a4-dados {
+      .cabecalho-a4-dados,
+      .grid-assinaturas-4bim {
         grid-template-columns: 1fr;
       }
       .cabecalho-a4 {
@@ -503,12 +550,12 @@
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELA COMPLETA) | PÁGINA 2 (OBS + ASSIN.)
+       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS + 4 ASSIN.) | PÁGINA 2 (OBS + ENC.)
        ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 4mm 7mm;
+        margin: 5mm 7mm;
       }
 
       html, body {
@@ -539,9 +586,7 @@
         width: 100% !important;
       }
 
-      /* Página 1: Cabeçalho de 4cm + todas as 3 tabelas ajustadas para 1 única folha */
       .a4-pagina-1 {
-        display: flow-root !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -551,54 +596,76 @@
         min-height: 4cm !important;
         max-height: 4cm !important;
         padding: 6px 12px !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 4px !important;
         background: #fff !important;
       }
-      .cabecalho-a4 h3 { font-size: 12pt !important; }
-      .cabecalho-a4-sub { font-size: 9.5pt !important; }
-      .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
-      .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
+      .cabecalho-a4 h3 { font-size: 11.5pt !important; }
+      .cabecalho-a4-sub { font-size: 9pt !important; }
+      .cabecalho-a4-topo-dir { font-size: 9pt !important; }
+      .cabecalho-a4-dados { font-size: 10pt !important; gap: 2px 10px !important; }
 
       .tabela-a4 {
         width: 100% !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 4px !important;
+        font-size: var(--print-table-font, 10pt) !important;
       }
       .tabela-a4 th {
         background: #e2e8f0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+        padding: 2px 4px !important;
+        font-size: var(--print-table-font, 10pt) !important;
       }
       .tabela-a4 th.col-perg-header {
         width: 72% !important;
-        padding: 2px 5px !important;
-        line-height: 1.08 !important;
-        font-size: var(--print-perg-font, 11.5pt) !important;
       }
       .tabela-a4 th.col-bim-header {
         width: 7% !important;
         font-size: 8.5pt !important;
         padding: 2px 1px !important;
       }
-      .tabela-a4 td.col-perg {
-        padding: 1.5px 5px !important;
-        line-height: 1.08 !important;
-        font-size: var(--print-perg-font, 11.5pt) !important;
+      .tabela-a4 td {
+        padding: 1.5px 4px !important;
+        line-height: 1.1 !important;
+        font-size: var(--print-table-font, 10pt) !important;
       }
       .tabela-a4 td.col-bim {
         padding: 1.5px 1px !important;
-        line-height: 1.08 !important;
-        font-size: 10pt !important;
+        font-size: var(--print-table-font, 10pt) !important;
         color: #000 !important;
       }
 
       .legenda-siglas {
-        font-size: 9pt !important;
+        font-size: 8.5pt !important;
         padding: 2px 6px !important;
         margin-top: 2px !important;
         background: #fff !important;
       }
 
-      /* Página 2 obrigatória: Observações do Professor + Assinaturas */
+      /* Assinaturas dos 4 Bimestres abaixo das tabelas */
+      .grid-assinaturas-4bim {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 4px !important;
+        margin-top: 4px !important;
+      }
+      .box-assinatura-bim {
+        padding: 3px 4px !important;
+      }
+      .titulo-assinatura-bim {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 8pt !important;
+        margin: -3px -4px 10px -4px !important;
+        padding: 1px 2px !important;
+      }
+      .linha-ass-item {
+        margin-top: 12px !important;
+        font-size: 7pt !important;
+      }
+
+      /* Página 2 obrigatória: Observações + Encaminhamentos realizados ou sugestões */
       .a4-pagina-2 {
         display: block !important;
         break-before: page !important;
@@ -610,27 +677,17 @@
 
       .a4-obs-box {
         margin-top: 0 !important;
+        margin-bottom: 12mm !important;
         padding: 12px 14px !important;
         font-size: 12pt !important;
         line-height: 1.45 !important;
-        min-height: 185mm !important;
+        min-height: 120mm !important;
       }
       .a4-obs-item,
       .a4-obs-conteudo,
       .a4-obs-conteudo li {
         font-size: 12pt !important;
         line-height: 1.45 !important;
-      }
-
-      .a4-assinaturas {
-        margin-top: 22mm !important;
-        font-size: 12pt !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      .a4-linha-assinatura {
-        width: 74mm !important;
-        font-size: 12pt !important;
       }
     }
   </style>
@@ -669,20 +726,20 @@
 
   <nav id="barra-navegacao" class="nav-abas oculto no-print">
     <button id="tab-principal" class="btn-aba ativa" onclick="alternarAba('principal')">
-      Formulário Pedagógico
+      Painel Principal
     </button>
     <button id="tab-consulta" class="btn-aba" onclick="alternarAba('consulta')">
-      Consultar / Imprimir Ficha A4
+      Consultar Avaliações
     </button>
   </nav>
 
   <!-- ======================================================================
-       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO (15 PERGUNTAS POR SESSÃO)
+       SESSÃO 3A: PAINEL SUPERVISÃO (VISÃO GERAL DA REDE + CADASTRO DE PERGUNTAS)
        ====================================================================== -->
-  <section id="painel-gestao" class="card oculto no-print">
-    <h2>Cadastro de Perguntas (Coordenação / Supervisão)</h2>
+  <section id="painel-supervisao" class="card oculto no-print">
+    <h2>Painel da Supervisão — Cadastro de Perguntas por Série</h2>
     <p style="color:#475569; font-size:0.9rem;">
-      Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores.
+      Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores de todas as escolas.
     </p>
 
     <div class="grid-2">
@@ -713,7 +770,22 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + EDITOR RICO)
+       SESSÃO 3B: PAINEL COORDENAÇÃO (ACESSO EXCLUSIVO ÀS SALAS DA SUA ESCOLA)
+       ====================================================================== -->
+  <section id="painel-coordenacao" class="card oculto no-print">
+    <h2>Painel da Coordenação Escolar</h2>
+    <p style="color:#475569; font-size:0.95rem;">
+      <strong>Unidade Escolar:</strong> <span id="coord-nome-escola">-</span><br>
+      Selecione uma sala abaixo para consultar e imprimir as fichas de acompanhamento pedagógico dos alunos da sua escola.
+    </p>
+
+    <div id="lista-salas-coordenacao" class="grid-salas-coord">
+      <p>Carregando salas da escola...</p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + OBSERVAÇÕES + ENCAMINHAMENTOS)
        ====================================================================== -->
   <section id="painel-professor" class="card oculto no-print">
     <h2>Formulário Pedagógico Bimestral</h2>
@@ -751,35 +823,64 @@
 
     <div id="container-formulario-prof"></div>
 
-    <!-- Box com opções de formatação: Negrito, Itálico, Sublinhado e Tópicos -->
-    <div id="container-obs-prof" class="box-observacoes-prof oculto">
-      <label for="prof-observacoes">Informações e Observações Pedagógicas sobre o Aluno:</label>
+    <!-- Box 1: Observações Pedagógicas -->
+    <div id="container-obs-prof" class="oculto">
+      <div class="box-observacoes-prof">
+        <label for="prof-observacoes">Informações e Observações Pedagógicas sobre o Aluno:</label>
 
-      <div class="editor-toolbar">
-        <button type="button" id="btn-cmd-bold" class="btn-format" title="Negrito"
-                onmousedown="event.preventDefault(); formatarObservacao('bold')">
-          <strong>B</strong>
-        </button>
-        <button type="button" id="btn-cmd-italic" class="btn-format" title="Itálico"
-                onmousedown="event.preventDefault(); formatarObservacao('italic')">
-          <em>I</em>
-        </button>
-        <button type="button" id="btn-cmd-underline" class="btn-format" title="Sublinhado"
-                onmousedown="event.preventDefault(); formatarObservacao('underline')">
-          <u>U</u>
-        </button>
-        <button type="button" id="btn-cmd-list" class="btn-format" title="Tópicos"
-                onmousedown="event.preventDefault(); formatarObservacao('insertUnorderedList')">
-          &bull; Tópicos
-        </button>
+        <div class="editor-toolbar">
+          <button type="button" class="btn-format" title="Negrito"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'bold')">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="btn-format" title="Itálico"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'italic')">
+            <em>I</em>
+          </button>
+          <button type="button" class="btn-format" title="Sublinhado"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'underline')">
+            <u>U</u>
+          </button>
+          <button type="button" class="btn-format" title="Tópicos"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'insertUnorderedList')">
+            &bull; Tópicos
+          </button>
+        </div>
+
+        <div id="prof-observacoes"
+             class="editor-conteudo"
+             contenteditable="true"
+             data-placeholder="Digite aqui observações relevantes sobre o desenvolvimento, dificuldades, avanços ou comportamento do aluno neste bimestre..."></div>
       </div>
 
-      <div id="prof-observacoes"
-           class="editor-conteudo"
-           contenteditable="true"
-           data-placeholder="Digite aqui observações relevantes sobre o desenvolvimento, dificuldades, avanços ou comportamento do aluno neste bimestre..."
-           onkeyup="atualizarEstadoToolbar()"
-           onmouseup="atualizarEstadoToolbar()"></div>
+      <!-- Box 2: Encaminhamentos realizados ou sugestões -->
+      <div class="box-observacoes-prof">
+        <label for="prof-encaminhamentos">Encaminhamentos realizados ou sugestões:</label>
+
+        <div class="editor-toolbar">
+          <button type="button" class="btn-format" title="Negrito"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'bold')">
+            <strong>B</strong>
+          </button>
+          <button type="button" class="btn-format" title="Itálico"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'italic')">
+            <em>I</em>
+          </button>
+          <button type="button" class="btn-format" title="Sublinhado"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'underline')">
+            <u>U</u>
+          </button>
+          <button type="button" class="btn-format" title="Tópicos"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'insertUnorderedList')">
+            &bull; Tópicos
+          </button>
+        </div>
+
+        <div id="prof-encaminhamentos"
+             class="editor-conteudo"
+             contenteditable="true"
+             data-placeholder="Registre aqui os encaminhamentos realizados (atendimento especializado, reunião com responsáveis, reforço escolar) ou sugestões pedagógicas..."></div>
+      </div>
     </div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -789,12 +890,13 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 5: PÁGINA DE CONSULTA POR ESCOLA, TURMA E ALUNO + IMPRESSÃO A4
+       SESSÃO 5: PÁGINA DE CONSULTA POR ESCOLA, TURMA E ALUNO
        ====================================================================== -->
   <section id="painel-consulta" class="card oculto">
     <div class="no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0;">Consulta de Avaliações e Impressão (A4)</h2>
+        <h2 id="titulo-painel-consulta" style="margin:0;">Consulta de Avaliações e Impressão (A4)</h2>
+        <!-- Visível apenas para Coordenação e Supervisão (oculto para Professor) -->
         <button id="btn-imprimir-a4" class="imprimir oculto" onclick="imprimirFichaA4()">
           Imprimir Ficha (A4)
         </button>
@@ -812,7 +914,7 @@
         </div>
 
         <div>
-          <label for="cons-turma">Turma</label>
+          <label for="cons-turma">Turma / Sala</label>
           <select id="cons-turma" onchange="aoMudarTurmaConsulta()">
             <option value="">-- Selecione a Turma --</option>
           </select>
@@ -829,7 +931,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: Observações + Assinaturas -->
+    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P + 4 Assinaturas | Página 2: Obs + Encaminhamentos -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -842,12 +944,30 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
 
   /* ========================================================================
-     BLOCO JS 1: ESTADO GLOBAL, API E UTILITÁRIOS
+     BLOCO JS 1: ESTADO GLOBAL, PERSISTÊNCIA DE LOGIN E UTILITÁRIOS
      ======================================================================== */
+  const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
+  const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
+
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
+
+  // Restaura automaticamente o login ao atualizar (F5) a página
+  window.addEventListener('DOMContentLoaded', async function() {
+    const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
+    if (salvo) {
+      try {
+        usuarioLogado = JSON.parse(salvo);
+        if (usuarioLogado && usuarioLogado.cpf) {
+          await abrirSistema(true);
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY_USUARIO);
+      }
+    }
+  });
 
   async function chamarAPI(acao, dados = {}) {
     const response = await fetch(API_URL, {
@@ -866,7 +986,6 @@
     document.getElementById(idElemento).innerHTML = '';
   }
 
-  // Converte respostas completas para as siglas S, N ou P
   function abreviarRespostaSNP(valor) {
     const texto = String(valor || '').trim();
     if (!texto || texto === '-') return '-';
@@ -889,7 +1008,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 2: CONTROLE DE LOGIN E NAVEGAÇÃO ENTRE ABAS
+     BLOCO JS 2: CONTROLE DE LOGIN E ROTEAMENTO POR PERFIL
      ======================================================================== */
   async function realizarLogin() {
     const cpf = document.getElementById('input-cpf').value;
@@ -911,7 +1030,8 @@
         return;
       }
       usuarioLogado = res.usuario;
-      await abrirSistema();
+      localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+      await abrirSistema(false);
     } catch (err) {
       mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique sua conexão.', 'erro');
     } finally {
@@ -920,7 +1040,7 @@
     }
   }
 
-  async function abrirSistema() {
+  async function abrirSistema(restaurandoSessao) {
     document.getElementById('tela-login').classList.add('oculto');
     document.getElementById('tela-boas-vindas').classList.remove('oculto');
     document.getElementById('barra-navegacao').classList.remove('oculto');
@@ -930,43 +1050,74 @@
     document.getElementById('bv-escola').innerText = usuarioLogado.escola;
 
     const btnTabPrincipal = document.getElementById('tab-principal');
+    const btnTabConsulta = document.getElementById('tab-consulta');
+    const tituloConsulta = document.getElementById('titulo-painel-consulta');
+    const btnImprimir = document.getElementById('btn-imprimir-a4');
 
-    if (usuarioLogado.perfil === 'gestao') {
-      btnTabPrincipal.innerText = 'Cadastrar Perguntas';
-      alternarAba('principal');
+    // Garante que o botão de imprimir nunca apareça para Professor
+    btnImprimir.classList.add('oculto');
+
+    if (usuarioLogado.perfil === 'supervisao') {
+      btnTabPrincipal.innerText = 'Supervisão (Cadastrar Perguntas)';
+      btnTabConsulta.innerText = 'Consultar / Imprimir Todas as Escolas';
+      tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — Rede Completa';
+
       montarCamposGestao();
       carregarPerguntasGestao();
+      await prepararFiltrosConsulta();
+
+    } else if (usuarioLogado.perfil === 'coordenacao') {
+      btnTabPrincipal.innerText = 'Coordenação (Salas da Escola)';
+      btnTabConsulta.innerText = 'Consultar / Imprimir Fichas da Escola';
+      tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — ' + usuarioLogado.escola;
+
+      document.getElementById('coord-nome-escola').innerText = usuarioLogado.escola;
+      await prepararFiltrosConsulta();
+      renderizarCardsSalasCoordenacao();
+
     } else {
+      // Perfil Professor: sem opção de imprimir, mas com consulta aos bimestres anteriores
       btnTabPrincipal.innerText = 'Responder Questionário';
-      alternarAba('principal');
+      btnTabConsulta.innerText = 'Consultar Bimestres Anteriores';
+      tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
+
       await inicializarPainelProfessor();
+      await prepararFiltrosConsulta();
     }
 
-    await prepararFiltrosConsulta();
+    const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
+    alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
   }
 
   function alternarAba(aba) {
+    localStorage.setItem(STORAGE_KEY_ABA, aba);
+
     const tabPrincipal = document.getElementById('tab-principal');
     const tabConsulta = document.getElementById('tab-consulta');
-    const painelGestao = document.getElementById('painel-gestao');
+    const painelSupervisao = document.getElementById('painel-supervisao');
+    const painelCoordenacao = document.getElementById('painel-coordenacao');
     const painelProf = document.getElementById('painel-professor');
     const painelConsulta = document.getElementById('painel-consulta');
+
+    painelSupervisao.classList.add('oculto');
+    painelCoordenacao.classList.add('oculto');
+    painelProf.classList.add('oculto');
+    painelConsulta.classList.add('oculto');
 
     if (aba === 'principal') {
       tabPrincipal.classList.add('ativa');
       tabConsulta.classList.remove('ativa');
-      painelConsulta.classList.add('oculto');
 
-      if (usuarioLogado.perfil === 'gestao') {
-        painelGestao.classList.remove('oculto');
+      if (usuarioLogado.perfil === 'supervisao') {
+        painelSupervisao.classList.remove('oculto');
+      } else if (usuarioLogado.perfil === 'coordenacao') {
+        painelCoordenacao.classList.remove('oculto');
       } else {
         painelProf.classList.remove('oculto');
       }
     } else {
       tabConsulta.classList.add('ativa');
       tabPrincipal.classList.remove('ativa');
-      painelGestao.classList.add('oculto');
-      painelProf.classList.add('oculto');
       painelConsulta.classList.remove('oculto');
     }
   }
@@ -975,21 +1126,27 @@
     usuarioLogado = null;
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
+    localStorage.removeItem(STORAGE_KEY_USUARIO);
+    localStorage.removeItem(STORAGE_KEY_ABA);
+
     document.getElementById('input-cpf').value = '';
     document.getElementById('prof-observacoes').innerHTML = '';
+    document.getElementById('prof-encaminhamentos').innerHTML = '';
     document.getElementById('tela-boas-vindas').classList.add('oculto');
     document.getElementById('barra-navegacao').classList.add('oculto');
-    document.getElementById('painel-gestao').classList.add('oculto');
+    document.getElementById('painel-supervisao').classList.add('oculto');
+    document.getElementById('painel-coordenacao').classList.add('oculto');
     document.getElementById('painel-professor').classList.add('oculto');
     document.getElementById('painel-consulta').classList.add('oculto');
     document.getElementById('banner-aluno-selecionado').classList.add('oculto');
     document.getElementById('area-impressao-a4').classList.add('oculto');
+    document.getElementById('btn-imprimir-a4').classList.add('oculto');
     document.getElementById('tela-login').classList.remove('oculto');
     limparMensagem('msg-login');
   }
 
   /* ========================================================================
-     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO (15 PERGUNTAS + 3 BOXES)
+     BLOCO JS 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS)
      ======================================================================== */
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
@@ -1079,30 +1236,50 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + EDITOR RICO)
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (SALAS EXCLUSIVAS DA ESCOLA)
      ======================================================================== */
-  function formatarObservacao(comando) {
-    const editor = document.getElementById('prof-observacoes');
-    editor.focus();
-    document.execCommand(comando, false, null);
-    atualizarEstadoToolbar();
+  function renderizarCardsSalasCoordenacao() {
+    const container = document.getElementById('lista-salas-coordenacao');
+    const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
+
+    if (turmas.length === 0) {
+      container.innerHTML = '<p style="color:#64748b;">Nenhuma sala cadastrada para esta escola.</p>';
+      return;
+    }
+
+    container.innerHTML = turmas.map(turma => {
+      const info = dadosTurmasConsulta[turma];
+      const qtdAlunos = (info.alunos || []).length;
+      return `
+        <div class="card-sala-coord">
+          <h4>${turma}</h4>
+          <div style="font-size:0.88rem; color:#475569; margin-bottom:10px;">
+            Série: <strong>${info.serie}</strong><br>
+            Alunos matriculados: <strong>${qtdAlunos}</strong>
+          </div>
+          <button type="button" style="width:100%; padding:8px 12px; font-size:0.88rem;"
+                  onclick="abrirSalaNaConsulta('${turma.replace(/'/g, "\\'")}')">
+            Abrir Sala
+          </button>
+        </div>
+      `;
+    }).join('');
   }
 
-  function atualizarEstadoToolbar() {
-    const comandos = [
-      { cmd: 'bold', id: 'btn-cmd-bold' },
-      { cmd: 'italic', id: 'btn-cmd-italic' },
-      { cmd: 'underline', id: 'btn-cmd-underline' },
-      { cmd: 'insertUnorderedList', id: 'btn-cmd-list' }
-    ];
+  function abrirSalaNaConsulta(turma) {
+    alternarAba('consulta');
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turma;
+    aoMudarTurmaConsulta();
+  }
 
-    comandos.forEach(item => {
-      const btn = document.getElementById(item.id);
-      if (btn) {
-        const ativo = document.queryCommandState(item.cmd);
-        btn.classList.toggle('ativo', ativo);
-      }
-    });
+  /* ========================================================================
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + OBSERVAÇÕES + ENCAMINHAMENTOS)
+     ======================================================================== */
+  function formatarEditor(idEditor, comando) {
+    const editor = document.getElementById(idEditor);
+    editor.focus();
+    document.execCommand(comando, false, null);
   }
 
   async function inicializarPainelProfessor() {
@@ -1211,7 +1388,11 @@
     const nomeAluno = document.getElementById('prof-aluno').value;
     const bimestre = document.getElementById('prof-bimestre').value;
     const editorObs = document.getElementById('prof-observacoes');
+    const editorEnc = document.getElementById('prof-encaminhamentos');
+
     const observacao = editorObs.innerText.trim() ? editorObs.innerHTML.trim() : '';
+    const encaminhamentos = editorEnc.innerText.trim() ? editorEnc.innerHTML.trim() : '';
+
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
@@ -1246,13 +1427,14 @@
         bimestre,
         nomeAluno,
         respostas,
-        observacao
+        observacao,
+        encaminhamentos
       });
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
       selects.forEach(sel => sel.value = '');
       editorObs.innerHTML = '';
-      atualizarEstadoToolbar();
+      editorEnc.innerHTML = '';
       document.getElementById('prof-aluno').value = '';
       atualizarDestaqueAluno();
     } catch (err) {
@@ -1264,25 +1446,31 @@
   }
 
   /* ========================================================================
-     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (AUTO-AJUSTE PÁGINA 1)
+     BLOCO JS 5: CONSULTA (RESTRITA POR PERFIL) E IMPRESSÃO A4
      ======================================================================== */
+  function resolverValorSelectEscola(nomeEscola) {
+    const escUpper = String(nomeEscola || '').toUpperCase();
+    if (escUpper.includes('AURELIANO')) return 'AURELIANO';
+    if (escUpper.includes('VILLARINHO') || escUpper.includes('VILARINHO')) return 'VILLARINHO';
+    if (escUpper.includes('ALZIRA')) return 'ALZIRA';
+    return '';
+  }
+
   async function prepararFiltrosConsulta() {
     const selEscola = document.getElementById('cons-escola');
+    const selTurma = document.getElementById('cons-turma');
 
-    if (usuarioLogado.perfil === 'professor' && usuarioLogado.escola) {
-      const escUpper = usuarioLogado.escola.toUpperCase();
-      let valorEscola = '';
-      if (escUpper.includes('AURELIANO')) valorEscola = 'AURELIANO';
-      else if (escUpper.includes('VILLARINHO') || escUpper.includes('VILARINHO')) valorEscola = 'VILLARINHO';
-      else if (escUpper.includes('ALZIRA')) valorEscola = 'ALZIRA';
-
+    if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'professor') {
+      const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       if (valorEscola) {
         selEscola.value = valorEscola;
-        selEscola.disabled = true;
+        selEscola.disabled = true; // Coordenação e Professor só veem a própria escola
         await aoMudarEscolaConsulta();
       }
     } else {
+      // Supervisão tem acesso livre a todas as escolas
       selEscola.disabled = false;
+      selTurma.disabled = false;
       selEscola.value = '';
     }
   }
@@ -1324,6 +1512,7 @@
       });
 
       if (usuarioLogado.perfil === 'professor' && usuarioLogado.turma) {
+        // Professor vê apenas sua própria turma
         const turmaMatch = listaTurmas.find(
           t => t.toLowerCase().trim() === usuarioLogado.turma.toLowerCase().trim()
         );
@@ -1333,6 +1522,7 @@
           aoMudarTurmaConsulta();
         }
       } else {
+        // Coordenação (todas as salas da sua escola) e Supervisão (todas as salas)
         selTurma.disabled = false;
       }
     } catch (err) {
@@ -1392,14 +1582,19 @@
 
       renderizarFichaA4(res);
       ajustarFonteImpressaoPagina1();
-      btnImprimir.classList.remove('oculto');
+
+      // Apenas Coordenação e Supervisão têm o botão de imprimir
+      if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
+        btnImprimir.classList.remove('oculto');
+      } else {
+        btnImprimir.classList.add('oculto');
+      }
     } catch (err) {
       areaA4.classList.add('oculto');
       mostrarMensagem('msg-consulta', 'Erro ao consultar ficha do aluno.', 'erro');
     }
   }
 
-  // Encontra a maior fonte possível (de 14pt até 8pt) que mantém toda a Página 1 dentro da folha A4
   function ajustarFonteImpressaoPagina1() {
     const areaA4 = document.getElementById('area-impressao-a4');
     const pag1 = areaA4 ? areaA4.querySelector('.a4-pagina-1') : null;
@@ -1407,21 +1602,21 @@
 
     areaA4.classList.add('medindo-impressao');
 
-    // Altura útil de 1 folha A4 (297mm - 8mm margens = 289mm -> ~1092px; limite 1072px garante margem segura)
-    const alturaMaximaPagina1 = 1072;
-    let tamanhoFonte = 14;
+    const alturaMaximaPagina1 = 1070;
+    let tamanhoFonte = 11.5;
 
-    document.documentElement.style.setProperty('--print-perg-font', tamanhoFonte + 'pt');
+    document.documentElement.style.setProperty('--print-table-font', tamanhoFonte + 'pt');
 
-    while (pag1.scrollHeight > alturaMaximaPagina1 && tamanhoFonte > 8) {
-      tamanhoFonte = Number((tamanhoFonte - 0.1).toFixed(2));
-      document.documentElement.style.setProperty('--print-perg-font', tamanhoFonte + 'pt');
+    while (pag1.scrollHeight > alturaMaximaPagina1 && tamanhoFonte > 7.5) {
+      tamanhoFonte = Number((tamanhoFonte - 0.25).toFixed(2));
+      document.documentElement.style.setProperty('--print-table-font', tamanhoFonte + 'pt');
     }
 
     areaA4.classList.remove('medindo-impressao');
   }
 
   function imprimirFichaA4() {
+    if (usuarioLogado.perfil === 'professor') return;
     ajustarFonteImpressaoPagina1();
     window.print();
   }
@@ -1429,7 +1624,7 @@
   window.addEventListener('beforeprint', ajustarFonteImpressaoPagina1);
 
   function renderizarFichaA4(dados) {
-    const { meta, sessoes, observacoes } = dados;
+    const { meta, sessoes, observacoes, encaminhamentos } = dados;
     const areaA4 = document.getElementById('area-impressao-a4');
 
     let tabelasHtml = '';
@@ -1480,6 +1675,20 @@
     });
 
     const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
+
+    // 4 blocos de assinatura abaixo das tabelas (1 por bimestre) com nome da Professora e da Coordenadora
+    const nomeProf = meta.professora || 'Professora';
+    const nomeCoord = meta.coordenadora || 'Coordenação Pedagógica';
+
+    const assinaturas4BimHtml = listaBimestres.map(bim => `
+      <div class="box-assinatura-bim">
+        <div class="titulo-assinatura-bim">${bim}</div>
+        <div class="linha-ass-item"><strong>Profª:</strong> ${nomeProf}</div>
+        <div class="linha-ass-item"><strong>Coord.:</strong> ${nomeCoord}</div>
+      </div>
+    `).join('');
+
+    // Observações por bimestre (Página 2)
     let obsHtml = '';
     listaBimestres.forEach(bim => {
       if (observacoes && observacoes[bim]) {
@@ -1491,13 +1700,28 @@
         `;
       }
     });
-
     if (!obsHtml) {
       obsHtml = `<div class="a4-obs-conteudo">Nenhuma observação registrada.</div>`;
     }
 
+    // Encaminhamentos realizados ou sugestões por bimestre (Página 2)
+    let encHtml = '';
+    listaBimestres.forEach(bim => {
+      if (encaminhamentos && encaminhamentos[bim]) {
+        encHtml += `
+          <div class="a4-obs-item">
+            <strong>${bim}:</strong>
+            <div class="a4-obs-conteudo">${encaminhamentos[bim]}</div>
+          </div>
+        `;
+      }
+    });
+    if (!encHtml) {
+      encHtml = `<div class="a4-obs-conteudo">Nenhum encaminhamento ou sugestão registrada.</div>`;
+    }
+
     areaA4.innerHTML = `
-      <!-- PÁGINA 1: CABEÇALHO DE 4CM + TABELAS DAS 3 DISCIPLINAS EM 1 PÁGINA -->
+      <!-- PÁGINA 1: CABEÇALHO 4CM + TABELAS + LEGENDA + 4 ASSINATURAS -->
       <div class="a4-pagina-1">
         <header class="cabecalho-a4">
           <div class="cabecalho-a4-topo">
@@ -1522,9 +1746,14 @@
         <div class="legenda-siglas">
           <strong>Legenda:</strong> <strong>S</strong> = Sim &nbsp;|&nbsp; <strong>P</strong> = Parcialmente &nbsp;|&nbsp; <strong>N</strong> = Não
         </div>
+
+        <!-- 4 BLOCOS DE ASSINATURA (1 POR BIMESTRE) COM NOME DA PROFESSORA E DA COORDENADORA -->
+        <div class="grid-assinaturas-4bim">
+          ${assinaturas4BimHtml}
+        </div>
       </div>
 
-      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES DO PROFESSOR + ASSINATURAS -->
+      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES + ENCAMINHAMENTOS -->
       <div class="a4-pagina-2">
         <div class="indicador-pagina-2 no-print">Início da Página 2 na Impressão</div>
 
@@ -1533,9 +1762,9 @@
           ${obsHtml}
         </div>
 
-        <div class="a4-assinaturas">
-          <div class="a4-linha-assinatura">Assinatura da Professora</div>
-          <div class="a4-linha-assinatura">Assinatura da Coordenação</div>
+        <div class="a4-obs-box">
+          <strong>Encaminhamentos realizados ou sugestões:</strong>
+          ${encHtml}
         </div>
       </div>
     `;
