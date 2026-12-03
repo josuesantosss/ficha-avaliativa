@@ -34,7 +34,7 @@
     h1, h2, h3 { margin-top: 0; color: var(--primaria); }
     label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
 
-    input[type="text"], select, textarea {
+    input[type="text"], select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--borda);
@@ -43,8 +43,6 @@
       margin-bottom: 12px;
       background-color: #fff;
     }
-
-    textarea { resize: vertical; min-height: 100px; line-height: 1.45; }
 
     button {
       background: var(--primaria);
@@ -156,7 +154,9 @@
       margin-bottom: 0;
     }
 
-    /* Box de Observações do Professor */
+    /* ======================================================================
+       BOX DE OBSERVAÇÕES COM EDITOR RICO (NEGRITO, ITÁLICO, SUBLINHADO, TÓPICOS)
+       ====================================================================== */
     .box-observacoes-prof {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -164,6 +164,65 @@
       border-radius: 8px;
       padding: 16px;
       margin-top: 24px;
+    }
+    .editor-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #e2e8f0;
+      border: 1px solid var(--borda);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 6px 8px;
+    }
+    .btn-format {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 36px;
+    }
+    .btn-format:hover {
+      background: #eff6ff;
+      border-color: var(--primaria);
+      color: var(--primaria);
+    }
+    .btn-format.ativo {
+      background: var(--primaria);
+      color: #ffffff;
+      border-color: var(--primaria);
+    }
+    .editor-conteudo {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid var(--borda);
+      border-radius: 0 0 6px 6px;
+      background: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--texto);
+      outline: none;
+    }
+    .editor-conteudo:focus {
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
+    }
+    .editor-conteudo:empty:before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .editor-conteudo ul {
+      margin: 6px 0;
+      padding-left: 22px;
+    }
+    .editor-conteudo li {
+      margin-bottom: 3px;
     }
 
     /* Blocos de Perguntas (Gestão) */
@@ -293,6 +352,18 @@
       font-size: 0.84rem;
       min-height: 55px;
     }
+    .a4-obs-conteudo {
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .a4-obs-conteudo ul {
+      margin: 3px 0;
+      padding-left: 18px;
+    }
+    .a4-obs-conteudo li {
+      margin-bottom: 2px;
+    }
+
     .a4-assinaturas {
       display: flex;
       justify-content: space-around;
@@ -393,6 +464,17 @@
         font-size: 7pt !important;
         min-height: 14mm !important;
       }
+      .a4-obs-conteudo {
+        margin-top: 2px !important;
+        line-height: 1.15 !important;
+      }
+      .a4-obs-conteudo ul {
+        margin: 1px 0 !important;
+        padding-left: 14px !important;
+      }
+      .a4-obs-conteudo li {
+        margin-bottom: 0 !important;
+      }
 
       .a4-assinaturas {
         margin-top: 7mm !important;
@@ -482,7 +564,7 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + BOX OBSERVAÇÕES)
+       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + EDITOR RICO)
        ====================================================================== -->
   <section id="painel-professor" class="card oculto no-print">
     <h2>Formulário Pedagógico Bimestral</h2>
@@ -520,10 +602,35 @@
 
     <div id="container-formulario-prof"></div>
 
-    <!-- Box ao final do HTML para o professor digitar informações do aluno -->
+    <!-- Box com opções de formatação: Negrito, Itálico, Sublinhado e Tópicos -->
     <div id="container-obs-prof" class="box-observacoes-prof oculto">
       <label for="prof-observacoes">Informações e Observações Pedagógicas sobre o Aluno:</label>
-      <textarea id="prof-observacoes" placeholder="Digite aqui observações relevantes sobre o desenvolvimento, dificuldades, avanços ou comportamento do aluno neste bimestre..."></textarea>
+
+      <div class="editor-toolbar">
+        <button type="button" id="btn-cmd-bold" class="btn-format" title="Negrito"
+                onmousedown="event.preventDefault(); formatarObservacao('bold')">
+          <strong>B</strong>
+        </button>
+        <button type="button" id="btn-cmd-italic" class="btn-format" title="Itálico"
+                onmousedown="event.preventDefault(); formatarObservacao('italic')">
+          <em>I</em>
+        </button>
+        <button type="button" id="btn-cmd-underline" class="btn-format" title="Sublinhado"
+                onmousedown="event.preventDefault(); formatarObservacao('underline')">
+          <u>U</u>
+        </button>
+        <button type="button" id="btn-cmd-list" class="btn-format" title="Tópicos"
+                onmousedown="event.preventDefault(); formatarObservacao('insertUnorderedList')">
+          &bull; Tópicos
+        </button>
+      </div>
+
+      <div id="prof-observacoes"
+           class="editor-conteudo"
+           contenteditable="true"
+           data-placeholder="Digite aqui observações relevantes sobre o desenvolvimento, dificuldades, avanços ou comportamento do aluno neste bimestre..."
+           onkeyup="atualizarEstadoToolbar()"
+           onmouseup="atualizarEstadoToolbar()"></div>
     </div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -708,6 +815,7 @@
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
     document.getElementById('input-cpf').value = '';
+    document.getElementById('prof-observacoes').innerHTML = '';
     document.getElementById('tela-boas-vindas').classList.add('oculto');
     document.getElementById('barra-navegacao').classList.add('oculto');
     document.getElementById('painel-gestao').classList.add('oculto');
@@ -810,8 +918,32 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + OBSERVAÇÕES)
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 2 COLUNAS + EDITOR RICO)
      ======================================================================== */
+  function formatarObservacao(comando) {
+    const editor = document.getElementById('prof-observacoes');
+    editor.focus();
+    document.execCommand(comando, false, null);
+    atualizarEstadoToolbar();
+  }
+
+  function atualizarEstadoToolbar() {
+    const comandos = [
+      { cmd: 'bold', id: 'btn-cmd-bold' },
+      { cmd: 'italic', id: 'btn-cmd-italic' },
+      { cmd: 'underline', id: 'btn-cmd-underline' },
+      { cmd: 'insertUnorderedList', id: 'btn-cmd-list' }
+    ];
+
+    comandos.forEach(item => {
+      const btn = document.getElementById(item.id);
+      if (btn) {
+        const ativo = document.queryCommandState(item.cmd);
+        btn.classList.toggle('ativo', ativo);
+      }
+    });
+  }
+
   async function inicializarPainelProfessor() {
     const container = document.getElementById('container-formulario-prof');
     const selectAluno = document.getElementById('prof-aluno');
@@ -917,7 +1049,8 @@
   async function enviarRespostasProfessor() {
     const nomeAluno = document.getElementById('prof-aluno').value;
     const bimestre = document.getElementById('prof-bimestre').value;
-    const observacao = document.getElementById('prof-observacoes').value;
+    const editorObs = document.getElementById('prof-observacoes');
+    const observacao = editorObs.innerText.trim() ? editorObs.innerHTML.trim() : '';
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
@@ -958,7 +1091,8 @@
 
       // Limpa campos para o próximo aluno
       selects.forEach(sel => sel.value = '');
-      document.getElementById('prof-observacoes').value = '';
+      editorObs.innerHTML = '';
+      atualizarEstadoToolbar();
       document.getElementById('prof-aluno').value = '';
       atualizarDestaqueAluno();
     } catch (err) {
@@ -975,7 +1109,6 @@
   async function prepararFiltrosConsulta() {
     const selEscola = document.getElementById('cons-escola');
 
-    // Se for professor, fixa a escola dele automaticamente
     if (usuarioLogado.perfil === 'professor' && usuarioLogado.escola) {
       const escUpper = usuarioLogado.escola.toUpperCase();
       let valorEscola = '';
@@ -1030,7 +1163,6 @@
         selTurma.appendChild(opt);
       });
 
-      // Se for professor, seleciona e trava a turma dele
       if (usuarioLogado.perfil === 'professor' && usuarioLogado.turma) {
         const turmaMatch = listaTurmas.find(
           t => t.toLowerCase().trim() === usuarioLogado.turma.toLowerCase().trim()
@@ -1161,10 +1293,10 @@
       <!-- AS 3 SESSÕES DE DISCIPLINAS -->
       ${sessoesHtml}
 
-      <!-- BOX DE INFORMAÇÕES / OBSERVAÇÕES DO PROFESSOR -->
+      <!-- BOX DE INFORMAÇÕES / OBSERVAÇÕES DO PROFESSOR (COM FORMATAÇÃO PRESERVADA) -->
       <div class="a4-obs-box">
         <strong>Informações e Observações do(a) Professor(a):</strong>
-        <div style="margin-top: 3px;">${observacao ? observacao : 'Nenhuma observação registrada.'}</div>
+        <div class="a4-obs-conteudo">${observacao ? observacao : 'Nenhuma observação registrada.'}</div>
       </div>
 
       <!-- ASSINATURAS -->
