@@ -208,12 +208,12 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO (10 PERGUNTAS POR SESSÃO)
+       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO (15 PERGUNTAS POR SESSÃO)
        ====================================================================== -->
   <section id="painel-gestao" class="card oculto">
     <h2>Cadastro de Perguntas (Coordenação / Supervisão)</h2>
     <p style="color:#475569; font-size:0.9rem;">
-      Selecione a série e a disciplina, cadastre até 10 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores.
+      Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores.
     </p>
 
     <div class="grid-2">
@@ -286,7 +286,7 @@
   /* ========================================================================
      BLOCO JS 1: ESTADO GLOBAL, API E UTILITÁRIOS
      ======================================================================== */
-  const TOTAL_PERGUNTAS_POR_SESSAO = 10;
+  const TOTAL_PERGUNTAS_POR_SESSAO = 15;
   let usuarioLogado = null;
   let serieAtualProfessor = '';
 
@@ -370,7 +370,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO (10 PERGUNTAS + 3 BOXES)
+     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO (15 PERGUNTAS + 3 BOXES)
      ======================================================================== */
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
