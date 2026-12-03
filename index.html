@@ -166,7 +166,6 @@
     .alerta-sucesso { background: #dcfce7; color: var(--sucesso); }
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
-    /* Responsividade para celulares */
     @media (max-width: 720px) {
       .barra-topo-professor,
       .linha-pergunta-prof {
@@ -245,12 +244,11 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA + LAYOUT EM 2 COLUNAS)
+       SESSÃO 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA POR ESCOLA + 2 COLUNAS)
        ====================================================================== -->
   <section id="painel-professor" class="card oculto">
     <h2>Formulário Pedagógico</h2>
 
-    <!-- Turma vinda da Coluna E do LOGIN + Seletor de Aluno -->
     <div class="barra-topo-professor">
       <div class="info-turma-fixa">
         <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
@@ -265,12 +263,10 @@
       </div>
     </div>
 
-    <!-- Banner no topo do questionário exibindo o nome do aluno selecionado -->
     <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
       <div><strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span></div>
     </div>
 
-    <!-- Container onde as perguntas (Coluna 1) e dropdowns (Coluna 2) serão carregados -->
     <div id="container-formulario-prof"></div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -464,7 +460,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA + 2 COLUNAS)
+     BLOCO JS 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA POR ESCOLA + 2 COLUNAS)
      ======================================================================== */
   async function inicializarPainelProfessor() {
     const container = document.getElementById('container-formulario-prof');
@@ -478,7 +474,8 @@
 
     try {
       const res = await chamarAPI('carregarDadosIniciaisProfessor', {
-        turma: usuarioLogado.turma
+        turma: usuarioLogado.turma,
+        escola: usuarioLogado.escola
       });
 
       if (!res.sucesso) {
@@ -492,7 +489,6 @@
       document.getElementById('prof-turma-texto').innerText = res.turma;
       document.getElementById('prof-serie-texto').innerText = res.serie;
 
-      // Preenche dropdown de alunos apenas com os alunos da turma do professor
       selectAluno.innerHTML = '<option value="">-- Selecione o aluno --</option>';
       (res.alunos || []).forEach(nome => {
         const opt = document.createElement('option');
