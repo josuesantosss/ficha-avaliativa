@@ -132,7 +132,7 @@
     }
     .destaque-aluno strong { color: var(--primaria); }
 
-    /* Layout Desktop em 2 Colunas: Coluna 1 (Pergunta) | Coluna 2 (Dropdown) */
+    /* Layout Desktop em 2 Colunas (Tela do Professor): Coluna 1 (Pergunta) | Coluna 2 (Dropdown) */
     .linha-pergunta-prof {
       display: grid;
       grid-template-columns: 1fr 300px;
@@ -264,14 +264,15 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (TELA E IMPRESSÃO)
+       ESTILOS DA FICHA A4 (TELA E IMPRESSÃO - FONTE MÍNIMA 12PT / 1 COLUNA)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
       border: 1px solid #94a3b8;
-      padding: 16px;
+      padding: 20px;
       margin-top: 16px;
       color: #0f172a;
+      font-size: 12pt;
     }
 
     /* Cabeçalho obrigatório de 4cm no topo da página */
@@ -281,35 +282,48 @@
       max-height: 4cm;
       border: 1px solid #334155;
       border-radius: 4px;
-      padding: 10px 16px;
-      margin-bottom: 10px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #f8fafc;
+      font-size: 12pt;
     }
     .cabecalho-a4-topo {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
+      gap: 10px;
     }
     .cabecalho-a4 h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 13pt;
       color: #0f172a;
       text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .cabecalho-a4-sub {
+      font-size: 12pt;
+      color: #334155;
+    }
+    .cabecalho-a4-topo-dir {
+      text-align: right;
+      font-size: 12pt;
+      white-space: nowrap;
     }
     .cabecalho-a4-dados {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
-      gap: 6px 12px;
-      font-size: 0.85rem;
+      gap: 4px 12px;
+      font-size: 12pt;
+      line-height: 1.25;
     }
 
     .a4-sessao {
-      margin-bottom: 10px;
+      margin-bottom: 14px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       overflow: hidden;
@@ -318,81 +332,102 @@
       background: #e2e8f0;
       color: #0f172a;
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 4px 8px;
+      font-size: 12.5pt;
+      padding: 6px 12px;
       border-bottom: 1px solid #cbd5e1;
     }
+
+    /* Lista em coluna única: respostas uma embaixo da outra */
     .a4-lista-perguntas {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 10px;
-      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      padding: 4px 12px;
     }
     .a4-item {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.8rem;
-      padding: 3px 0;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12pt;
+      line-height: 1.4;
+      padding: 8px 0;
       border-bottom: 1px dashed #cbd5e1;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-    .a4-item-perg { flex: 1; }
+    .a4-item:last-child {
+      border-bottom: none;
+    }
+    .a4-item-perg {
+      font-size: 12pt;
+      color: #0f172a;
+    }
     .a4-item-resp {
+      font-size: 12pt;
       font-weight: 700;
-      white-space: nowrap;
       color: #1e3a8a;
+      padding-left: 16px;
     }
 
     .a4-obs-box {
       border: 1px solid #64748b;
       border-radius: 4px;
-      padding: 8px 10px;
-      margin-top: 8px;
-      font-size: 0.84rem;
-      min-height: 55px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 12pt;
+      line-height: 1.45;
+      min-height: 70px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .a4-obs-conteudo {
-      margin-top: 4px;
-      line-height: 1.35;
+      margin-top: 6px;
+      font-size: 12pt;
+      line-height: 1.45;
     }
     .a4-obs-conteudo ul {
-      margin: 3px 0;
-      padding-left: 18px;
+      margin: 4px 0;
+      padding-left: 22px;
     }
     .a4-obs-conteudo li {
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      font-size: 12pt;
     }
 
     .a4-assinaturas {
       display: flex;
       justify-content: space-around;
-      margin-top: 24px;
-      font-size: 0.82rem;
+      margin-top: 32px;
+      font-size: 12pt;
       text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .a4-linha-assinatura {
       border-top: 1px solid #334155;
-      width: 240px;
-      padding-top: 4px;
+      width: 260px;
+      padding-top: 6px;
+      font-size: 12pt;
     }
 
     @media (max-width: 780px) {
       .barra-topo-professor,
       .linha-pergunta-prof,
-      .a4-lista-perguntas,
       .cabecalho-a4-dados {
         grid-template-columns: 1fr;
+      }
+      .cabecalho-a4 {
+        height: auto;
+        max-height: none;
       }
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO: FORÇA TUDO EM 1 ÚNICA PÁGINA A4 COM HEADER 4CM
+       REGRAS DE IMPRESSÃO A4: RESPOSTAS UMA EMBAIXO DA OUTRA + FONTE >= 12PT
        ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 4mm 6mm;
+        margin: 10mm 10mm;
       }
 
       html, body {
@@ -400,7 +435,7 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        height: 100% !important;
+        font-size: 12pt !important;
       }
 
       .no-print {
@@ -421,67 +456,79 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        font-size: 12pt !important;
       }
 
-      /* Mantém exatamente 4cm no topo da página impressa */
+      /* Cabeçalho de 4cm no topo da página impressa */
       .cabecalho-a4 {
         height: 4cm !important;
         min-height: 4cm !important;
         max-height: 4cm !important;
-        padding: 6px 10px !important;
-        margin-bottom: 4px !important;
+        padding: 6px 12px !important;
+        margin-bottom: 10px !important;
         background: #fff !important;
+        font-size: 12pt !important;
       }
-      .cabecalho-a4 h3 { font-size: 9.5pt !important; }
-      .cabecalho-a4-dados { font-size: 7.5pt !important; gap: 2px 8px !important; }
+      .cabecalho-a4 h3 { font-size: 13pt !important; }
+      .cabecalho-a4-sub,
+      .cabecalho-a4-topo-dir,
+      .cabecalho-a4-dados { font-size: 12pt !important; }
 
       .a4-sessao {
-        margin-bottom: 4px !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        margin-bottom: 12px !important;
       }
       .a4-sessao-titulo {
-        font-size: 7.5pt !important;
-        padding: 2px 6px !important;
+        font-size: 12.5pt !important;
+        padding: 5px 10px !important;
       }
+
+      /* Respostas empilhadas uma embaixo da outra */
       .a4-lista-perguntas {
-        grid-template-columns: 1fr 1fr !important;
-        column-gap: 8px !important;
-        padding: 2px 6px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 4px 10px !important;
       }
       .a4-item {
-        font-size: 6.6pt !important;
-        line-height: 1.12 !important;
-        padding: 1.5px 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        font-size: 12pt !important;
+        line-height: 1.38 !important;
+        padding: 6px 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
-      .a4-item-resp { font-size: 6.6pt !important; }
+      .a4-item-perg {
+        font-size: 12pt !important;
+      }
+      .a4-item-resp {
+        font-size: 12pt !important;
+        padding-left: 14px !important;
+        color: #000 !important;
+      }
 
       .a4-obs-box {
-        margin-top: 4px !important;
-        padding: 4px 6px !important;
-        font-size: 7pt !important;
-        min-height: 14mm !important;
+        margin-top: 10px !important;
+        padding: 8px 10px !important;
+        font-size: 12pt !important;
+        line-height: 1.4 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
-      .a4-obs-conteudo {
-        margin-top: 2px !important;
-        line-height: 1.15 !important;
-      }
-      .a4-obs-conteudo ul {
-        margin: 1px 0 !important;
-        padding-left: 14px !important;
-      }
+      .a4-obs-conteudo,
       .a4-obs-conteudo li {
-        margin-bottom: 0 !important;
+        font-size: 12pt !important;
+        line-height: 1.4 !important;
       }
 
       .a4-assinaturas {
-        margin-top: 7mm !important;
-        font-size: 7pt !important;
+        margin-top: 16mm !important;
+        font-size: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .a4-linha-assinatura {
-        width: 65mm !important;
+        width: 72mm !important;
+        font-size: 12pt !important;
       }
     }
   </style>
@@ -647,7 +694,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <h2 style="margin:0;">Consulta de Avaliações e Impressão (A4)</h2>
         <button id="btn-imprimir-a4" class="imprimir oculto" onclick="window.print()">
-          Imprimir Ficha (1 Página A4)
+          Imprimir Ficha (A4)
         </button>
       </div>
 
@@ -690,7 +737,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Área formatada para caber em 1 página A4 com cabeçalho de 4cm -->
+    <!-- Área formatada com cabeçalho de 4cm, fonte >= 12pt e respostas empilhadas -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -1104,7 +1151,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO EM 1 FOLHA A4 (HEADER 4CM)
+     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (RESPOSTAS EMPILHADAS >= 12PT)
      ======================================================================== */
   async function prepararFiltrosConsulta() {
     const selEscola = document.getElementById('cons-escola');
@@ -1254,13 +1301,13 @@
       `;
 
       if (itens.length === 0) {
-        sessoesHtml += `<div class="a4-item"><span>Sem registros nesta sessão.</span></div>`;
+        sessoesHtml += `<div class="a4-item"><span class="a4-item-perg">Sem registros nesta sessão.</span></div>`;
       } else {
         itens.forEach((item, idx) => {
           sessoesHtml += `
             <div class="a4-item">
-              <span class="a4-item-perg">${idx + 1}. ${item.pergunta}</span>
-              <span class="a4-item-resp">${item.resposta}</span>
+              <div class="a4-item-perg">${idx + 1}. ${item.pergunta}</div>
+              <div class="a4-item-resp">Resposta: ${item.resposta}</div>
             </div>
           `;
         });
@@ -1275,9 +1322,9 @@
         <div class="cabecalho-a4-topo">
           <div>
             <h3>${meta.escola}</h3>
-            <div style="font-size: 0.78rem; color: #475569;">Ficha Individual de Acompanhamento Pedagógico</div>
+            <div class="cabecalho-a4-sub">Ficha Individual de Acompanhamento Pedagógico</div>
           </div>
-          <div style="text-align: right; font-size: 0.8rem;">
+          <div class="cabecalho-a4-topo-dir">
             <strong>${meta.bimestre}</strong><br>
             <span>Data: ${meta.data}</span>
           </div>
@@ -1290,10 +1337,10 @@
         </div>
       </header>
 
-      <!-- AS 3 SESSÕES DE DISCIPLINAS -->
+      <!-- AS 3 SESSÕES DE DISCIPLINAS (EMPILHADAS UMA EMBAIXO DA OUTRA) -->
       ${sessoesHtml}
 
-      <!-- BOX DE INFORMAÇÕES / OBSERVAÇÕES DO PROFESSOR (COM FORMATAÇÃO PRESERVADA) -->
+      <!-- BOX DE INFORMAÇÕES / OBSERVAÇÕES DO PROFESSOR -->
       <div class="a4-obs-box">
         <strong>Informações e Observações do(a) Professor(a):</strong>
         <div class="a4-obs-conteudo">${observacao ? observacao : 'Nenhuma observação registrada.'}</div>
