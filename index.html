@@ -259,7 +259,7 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (TABELA 4 BIMESTRES + HEADER 4CM + FONTE >= 12PT)
+       ESTILOS DA FICHA A4 (PÁGINA 1: TABELA COMPACTA S/N/P | PÁGINA 2: OBS)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
@@ -267,7 +267,6 @@
       padding: 18px;
       margin-top: 16px;
       color: #0f172a;
-      font-size: 12pt;
     }
 
     /* Cabeçalho obrigatório de 4cm no topo da página 1 */
@@ -278,12 +277,11 @@
       border: 1px solid #334155;
       border-radius: 4px;
       padding: 8px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #f8fafc;
-      font-size: 12pt;
     }
     .cabecalho-a4-topo {
       display: flex;
@@ -295,35 +293,35 @@
     }
     .cabecalho-a4 h3 {
       margin: 0;
-      font-size: 13pt;
+      font-size: 1.05rem;
       color: #0f172a;
       text-transform: uppercase;
       line-height: 1.2;
     }
     .cabecalho-a4-sub {
-      font-size: 12pt;
+      font-size: 0.85rem;
       color: #334155;
     }
     .cabecalho-a4-topo-dir {
       text-align: right;
-      font-size: 12pt;
+      font-size: 0.85rem;
       white-space: nowrap;
     }
     .cabecalho-a4-dados {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       gap: 4px 12px;
-      font-size: 12pt;
+      font-size: 0.9rem;
       line-height: 1.25;
     }
 
-    /* Tabela por Disciplina: Pergunta | 1º Bim | 2º Bim | 3º Bim | 4º Bim */
+    /* Tabela por Disciplina com colunas estreitas para S, N, P */
     .tabela-a4 {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      margin-bottom: 14px;
-      font-size: 12pt;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
     }
     .tabela-a4 thead {
       display: table-header-group;
@@ -335,12 +333,9 @@
     .tabela-a4 th,
     .tabela-a4 td {
       border: 1px solid #475569;
-      padding: 5px 8px;
-      font-size: 12pt;
+      padding: 4px 6px;
       line-height: 1.25;
       vertical-align: middle;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
     }
     .tabela-a4 th {
       background: #e2e8f0;
@@ -348,22 +343,38 @@
       font-weight: 700;
     }
     .tabela-a4 th.col-perg-header {
-      width: 44%;
+      width: 72%;
       text-align: left;
-      font-size: 12.5pt;
+      font-size: 0.92rem;
     }
     .tabela-a4 th.col-bim-header {
-      width: 14%;
+      width: 7%;
       text-align: center;
+      padding: 4px 2px;
+      font-size: 0.82rem;
+      white-space: nowrap;
     }
     .tabela-a4 td.col-perg {
       text-align: left;
       color: #0f172a;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
     .tabela-a4 td.col-bim {
       text-align: center;
-      font-weight: 600;
+      font-weight: 700;
+      padding: 4px 2px;
       color: #1e3a8a;
+    }
+
+    .legenda-siglas {
+      font-size: 0.84rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 5px 10px;
+      margin-top: 4px;
     }
 
     /* Bloco da Página 2 (Observações + Assinaturas) */
@@ -385,15 +396,14 @@
       border: 1px solid #475569;
       border-radius: 4px;
       padding: 12px 14px;
-      font-size: 12pt;
+      font-size: 0.95rem;
       line-height: 1.45;
-      min-height: 140px;
+      min-height: 160px;
     }
     .a4-obs-item {
       margin-top: 8px;
       padding-top: 6px;
       border-top: 1px dashed #cbd5e1;
-      font-size: 12pt;
     }
     .a4-obs-item:first-of-type {
       border-top: none;
@@ -401,7 +411,6 @@
     }
     .a4-obs-conteudo {
       margin-top: 3px;
-      font-size: 12pt;
       line-height: 1.45;
     }
     .a4-obs-conteudo ul {
@@ -410,14 +419,13 @@
     }
     .a4-obs-conteudo li {
       margin-bottom: 3px;
-      font-size: 12pt;
     }
 
     .a4-assinaturas {
       display: flex;
       justify-content: space-around;
-      margin-top: 40px;
-      font-size: 12pt;
+      margin-top: 44px;
+      font-size: 0.95rem;
       text-align: center;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -426,7 +434,6 @@
       border-top: 1px solid #334155;
       width: 260px;
       padding-top: 6px;
-      font-size: 12pt;
     }
 
     @media (max-width: 780px) {
@@ -445,12 +452,12 @@
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS) | PÁGINA 2 (OBS + ASSINATURAS)
+       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELA COMPLETA) | PÁGINA 2 (OBS + ASSIN.)
        ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm 8mm;
+        margin: 6mm 8mm;
       }
 
       html, body {
@@ -458,7 +465,6 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        font-size: 12pt !important;
       }
 
       .no-print {
@@ -480,81 +486,98 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        font-size: 12pt !important;
       }
 
-      /* Cabeçalho de 4cm no topo da página 1 */
+      /* Página 1 compacta para caber o cabeçalho de 4cm + todas as 3 tabelas */
+      .a4-pagina-1 {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
       .cabecalho-a4 {
         height: 4cm !important;
         min-height: 4cm !important;
         max-height: 4cm !important;
         padding: 6px 12px !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 4px !important;
         background: #fff !important;
-        font-size: 12pt !important;
       }
-      .cabecalho-a4 h3 { font-size: 13pt !important; }
-      .cabecalho-a4-sub,
-      .cabecalho-a4-topo-dir,
-      .cabecalho-a4-dados { font-size: 12pt !important; }
+      .cabecalho-a4 h3 { font-size: 11pt !important; }
+      .cabecalho-a4-sub { font-size: 9pt !important; }
+      .cabecalho-a4-topo-dir { font-size: 9pt !important; }
+      .cabecalho-a4-dados { font-size: 9.5pt !important; gap: 2px 10px !important; }
 
       .tabela-a4 {
         width: 100% !important;
-        margin-bottom: 8px !important;
-        font-size: 12pt !important;
+        margin-bottom: 4px !important;
+        font-size: 8.5pt !important;
       }
       .tabela-a4 th {
         background: #e2e8f0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        font-size: 12pt !important;
-        padding: 4px 6px !important;
+        padding: 2px 4px !important;
       }
       .tabela-a4 th.col-perg-header {
-        font-size: 12.5pt !important;
+        width: 72% !important;
+        font-size: 9pt !important;
+      }
+      .tabela-a4 th.col-bim-header {
+        width: 7% !important;
+        font-size: 8pt !important;
+        padding: 2px 1px !important;
       }
       .tabela-a4 td {
-        font-size: 12pt !important;
-        padding: 3.5px 6px !important;
-        line-height: 1.2 !important;
+        padding: 1.5px 4px !important;
+        line-height: 1.12 !important;
+        font-size: 8.5pt !important;
       }
       .tabela-a4 td.col-bim {
+        padding: 1.5px 1px !important;
+        font-size: 8.5pt !important;
         color: #000 !important;
       }
 
-      /* Força Observações e Assinaturas obrigatoriamente na Página 2 */
+      .legenda-siglas {
+        font-size: 8pt !important;
+        padding: 2px 6px !important;
+        margin-top: 2px !important;
+        background: #fff !important;
+      }
+
+      /* Página 2 obrigatória: Observações do Professor + Assinaturas */
       .a4-pagina-2 {
         display: block !important;
         break-before: page !important;
         page-break-before: always !important;
         margin-top: 0 !important;
-        padding-top: 0 !important;
+        padding-top: 4mm !important;
         border-top: none !important;
       }
 
       .a4-obs-box {
         margin-top: 0 !important;
         padding: 12px 14px !important;
-        font-size: 12pt !important;
+        font-size: 11pt !important;
         line-height: 1.45 !important;
-        min-height: 160mm !important;
+        min-height: 190mm !important;
       }
       .a4-obs-item,
       .a4-obs-conteudo,
       .a4-obs-conteudo li {
-        font-size: 12pt !important;
+        font-size: 11pt !important;
         line-height: 1.45 !important;
       }
 
       .a4-assinaturas {
-        margin-top: 25mm !important;
-        font-size: 12pt !important;
+        margin-top: 24mm !important;
+        font-size: 11pt !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       .a4-linha-assinatura {
         width: 72mm !important;
-        font-size: 12pt !important;
+        font-size: 11pt !important;
       }
     }
   </style>
@@ -753,7 +776,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Área formatada: Página 1 (Cabeçalho 4cm + Tabelas) | Página 2 (Observações + Assinaturas) -->
+    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: Observações + Assinaturas -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -788,6 +811,28 @@
 
   function limparMensagem(idElemento) {
     document.getElementById(idElemento).innerHTML = '';
+  }
+
+  // Converte respostas completas para as siglas S, N ou P
+  function abreviarRespostaSNP(valor) {
+    const texto = String(valor || '').trim();
+    if (!texto || texto === '-') return '-';
+
+    const norm = texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    if (norm === 's' || norm.startsWith('sim') || norm.startsWith('desenvolveu') || norm.startsWith('atingiu')) {
+      return 'S';
+    }
+    if (norm === 'n' || norm.startsWith('nao')) {
+      return 'N';
+    }
+    if (norm === 'p' || norm.startsWith('parcial') || norm.startsWith('em desenvolvimento')) {
+      return 'P';
+    }
+    return texto.charAt(0).toUpperCase();
   }
 
   /* ========================================================================
@@ -905,15 +950,15 @@
           <div class="grid-3">
             <div>
               <label for="op1-${i}" style="font-size:0.82rem;">Opção Dropdown 1</label>
-              <input type="text" id="op1-${i}" placeholder="Ex: Desenvolveu">
+              <input type="text" id="op1-${i}" placeholder="Ex: Sim">
             </div>
             <div>
               <label for="op2-${i}" style="font-size:0.82rem;">Opção Dropdown 2</label>
-              <input type="text" id="op2-${i}" placeholder="Ex: Em desenvolvimento">
+              <input type="text" id="op2-${i}" placeholder="Ex: Parcialmente">
             </div>
             <div>
               <label for="op3-${i}" style="font-size:0.82rem;">Opção Dropdown 3</label>
-              <input type="text" id="op3-${i}" placeholder="Ex: Não desenvolveu">
+              <input type="text" id="op3-${i}" placeholder="Ex: Não">
             </div>
           </div>
         </div>
@@ -1166,7 +1211,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (PÁGINA 1 E PÁGINA 2)
+     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (PÁGINA 1 S/N/P | PÁGINA 2 OBS)
      ======================================================================== */
   async function prepararFiltrosConsulta() {
     const selEscola = document.getElementById('cons-escola');
@@ -1331,10 +1376,10 @@
         `;
       } else {
         itens.forEach((item, idx) => {
-          const r1 = item.respostas['1º Bimestre'] || '-';
-          const r2 = item.respostas['2º Bimestre'] || '-';
-          const r3 = item.respostas['3º Bimestre'] || '-';
-          const r4 = item.respostas['4º Bimestre'] || '-';
+          const r1 = abreviarRespostaSNP(item.respostas['1º Bimestre']);
+          const r2 = abreviarRespostaSNP(item.respostas['2º Bimestre']);
+          const r3 = abreviarRespostaSNP(item.respostas['3º Bimestre']);
+          const r4 = abreviarRespostaSNP(item.respostas['4º Bimestre']);
 
           tabelasHtml += `
             <tr>
@@ -1369,7 +1414,7 @@
     }
 
     areaA4.innerHTML = `
-      <!-- PÁGINA 1: CABEÇALHO DE 4CM + TABELAS DAS 3 DISCIPLINAS -->
+      <!-- PÁGINA 1: CABEÇALHO DE 4CM + TABELAS DAS 3 DISCIPLINAS EM 1 PÁGINA -->
       <div class="a4-pagina-1">
         <header class="cabecalho-a4">
           <div class="cabecalho-a4-topo">
@@ -1390,6 +1435,10 @@
         </header>
 
         ${tabelasHtml}
+
+        <div class="legenda-siglas">
+          <strong>Legenda:</strong> <strong>S</strong> = Sim &nbsp;|&nbsp; <strong>P</strong> = Parcialmente &nbsp;|&nbsp; <strong>N</strong> = Não
+        </div>
       </div>
 
       <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES DO PROFESSOR + ASSINATURAS -->
@@ -1402,8 +1451,8 @@
         </div>
 
         <div class="a4-assinaturas">
-          <div class="a4-linha-assinatura">Assinatura do(a) Professor(a)</div>
-          <div class="a4-linha-assinatura">Coordenação / Supervisão Pedagógica</div>
+          <div class="a4-linha-assinatura">Assinatura da Professora</div>
+          <div class="a4-linha-assinatura">Assinatura da Coordenação</div>
         </div>
       </div>
     `;
