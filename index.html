@@ -19,7 +19,7 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--fundo); color: var(--texto); padding: 20px; }
 
-    .container { max-width: 900px; margin: 0 auto; }
+    .container { max-width: 1050px; margin: 0 auto; }
     .card {
       background: var(--card);
       border-radius: 10px;
@@ -41,6 +41,7 @@
       border-radius: 6px;
       font-size: 0.95rem;
       margin-bottom: 12px;
+      background-color: #fff;
     }
 
     button {
@@ -54,9 +55,11 @@
       cursor: pointer;
     }
     button:hover { background: var(--primaria-hover); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     button.secundario { background: #64748b; }
     button.secundario:hover { background: #475569; }
 
+    /* Cabeçalho de Boas-Vindas */
     .header-boas-vindas {
       display: flex;
       justify-content: space-between;
@@ -76,6 +79,28 @@
       text-transform: uppercase;
     }
 
+    /* Info da Turma do Professor + Seletor de Aluno */
+    .barra-topo-professor {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+      align-items: end;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .info-turma-fixa {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+    .info-turma-fixa strong { color: var(--primaria); }
+
+    /* Banner com o nome do aluno no topo do questionário */
     .destaque-aluno {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -86,6 +111,29 @@
     }
     .destaque-aluno strong { color: var(--primaria); }
 
+    /* Layout Desktop em 2 Colunas: Coluna 1 (Pergunta) | Coluna 2 (Dropdown) */
+    .linha-pergunta-prof {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .linha-pergunta-prof .col-pergunta {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--texto);
+    }
+    .linha-pergunta-prof .col-dropdown select {
+      margin-bottom: 0;
+    }
+
+    /* Blocos de Perguntas (Gestão) */
     .bloco-pergunta {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -106,7 +154,7 @@
 
     .sessao-disciplina {
       border-top: 3px solid var(--primaria);
-      margin-top: 20px;
+      margin-top: 22px;
       padding-top: 16px;
     }
     .alerta {
@@ -117,6 +165,15 @@
     }
     .alerta-sucesso { background: #dcfce7; color: var(--sucesso); }
     .alerta-erro { background: #fee2e2; color: var(--erro); }
+
+    /* Responsividade para celulares */
+    @media (max-width: 720px) {
+      .barra-topo-professor,
+      .linha-pergunta-prof {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -152,12 +209,12 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO
+       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO (10 PERGUNTAS POR SESSÃO)
        ====================================================================== -->
   <section id="painel-gestao" class="card oculto">
     <h2>Cadastro de Perguntas (Coordenação / Supervisão)</h2>
     <p style="color:#475569; font-size:0.9rem;">
-      Selecione a série e a disciplina, cadastre até 5 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores.
+      Selecione a série e a disciplina, cadastre até 10 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores.
     </p>
 
     <div class="grid-2">
@@ -188,47 +245,32 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (SELEÇÃO DE TURMA, ALUNO E QUESTIONÁRIO)
+       SESSÃO 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA + LAYOUT EM 2 COLUNAS)
        ====================================================================== -->
   <section id="painel-professor" class="card oculto">
     <h2>Formulário Pedagógico</h2>
 
-    <!-- Filtros no topo do questionário -->
-    <div class="grid-3">
-      <div>
-        <label for="prof-serie">Série</label>
-        <select id="prof-serie" onchange="aoMudarSerieProfessor()">
-          <option value="1º Ano">1º Ano</option>
-          <option value="2º Ano">2º Ano</option>
-          <option value="3º Ano">3º Ano</option>
-          <option value="4º Ano">4º Ano</option>
-          <option value="5º Ano">5º Ano</option>
-        </select>
+    <!-- Turma vinda da Coluna E do LOGIN + Seletor de Aluno -->
+    <div class="barra-topo-professor">
+      <div class="info-turma-fixa">
+        <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
+        <div style="margin-top: 4px;"><strong>Série:</strong> <span id="prof-serie-texto">-</span></div>
       </div>
 
       <div>
-        <label for="prof-turma">Turma</label>
-        <select id="prof-turma" onchange="atualizarListaAlunos()">
-          <option value="">Carregando turmas...</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="prof-aluno">Nome do Aluno</label>
-        <select id="prof-aluno" onchange="atualizarDestaqueAluno()">
-          <option value="">-- Selecione a turma primeiro --</option>
+        <label for="prof-aluno" style="margin-bottom: 6px;">Selecione o Aluno:</label>
+        <select id="prof-aluno" onchange="atualizarDestaqueAluno()" style="margin-bottom: 0;">
+          <option value="">Carregando alunos...</option>
         </select>
       </div>
     </div>
 
-    <!-- Banner no topo do questionário exibindo o aluno selecionado -->
+    <!-- Banner no topo do questionário exibindo o nome do aluno selecionado -->
     <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
       <div><strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span></div>
-      <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">
-        <strong>Turma:</strong> <span id="texto-turma-selecionada"></span>
-      </div>
     </div>
 
+    <!-- Container onde as perguntas (Coluna 1) e dropdowns (Coluna 2) serão carregados -->
     <div id="container-formulario-prof"></div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -241,15 +283,16 @@
 
 <script>
   /* ========================================================================
-     COLE AQUI A URL DO SEU APP DA WEB DO GOOGLE APPS SCRIPT (termina em /exec)
+     URL DA API DO GOOGLE APPS SCRIPT
      ======================================================================== */
   const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
 
   /* ========================================================================
      BLOCO JS 1: ESTADO GLOBAL, API E UTILITÁRIOS
      ======================================================================== */
+  const TOTAL_PERGUNTAS_POR_SESSAO = 10;
   let usuarioLogado = null;
-  let baseAlunos = []; // Armazena { turma, serie, nome } vindos da aba TURMA
+  let serieAtualProfessor = '';
 
   async function chamarAPI(acao, dados = {}) {
     const response = await fetch(API_URL, {
@@ -293,7 +336,7 @@
       usuarioLogado = res.usuario;
       await abrirSistema();
     } catch (err) {
-      mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique a URL.', 'erro');
+      mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique sua conexão.', 'erro');
     } finally {
       btn.disabled = false;
       btn.innerText = 'Entrar';
@@ -314,24 +357,13 @@
       carregarPerguntasGestao();
     } else {
       document.getElementById('painel-professor').classList.remove('oculto');
-      const selectSerie = document.getElementById('prof-serie');
-
-      if (usuarioLogado.serie && ['1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'].includes(usuarioLogado.serie)) {
-        selectSerie.value = usuarioLogado.serie;
-        selectSerie.disabled = true;
-      } else {
-        selectSerie.disabled = false;
-      }
-
-      // Carrega a lista de turmas e alunos da aba TURMA uma única vez
-      await carregarBaseTurmas();
-      await aoMudarSerieProfessor();
+      await inicializarPainelProfessor();
     }
   }
 
   function sair() {
     usuarioLogado = null;
-    baseAlunos = [];
+    serieAtualProfessor = '';
     document.getElementById('input-cpf').value = '';
     document.getElementById('tela-boas-vindas').classList.add('oculto');
     document.getElementById('painel-gestao').classList.add('oculto');
@@ -342,13 +374,13 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO
+     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO (10 PERGUNTAS + 3 BOXES)
      ======================================================================== */
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
     let html = '';
 
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
       html += `
         <div class="bloco-pergunta">
           <label for="perg-${i}">Pergunta ${i}</label>
@@ -378,7 +410,7 @@
     const sessao = document.getElementById('gestao-sessao').value;
     limparMensagem('msg-gestao');
 
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
       document.getElementById(`perg-${i}`).value = '';
       document.getElementById(`op1-${i}`).value = '';
       document.getElementById(`op2-${i}`).value = '';
@@ -389,7 +421,7 @@
       const lista = await chamarAPI('buscarPerguntasPorSerieESessao', { serie, sessao });
       lista.forEach((item, idx) => {
         const n = idx + 1;
-        if (n <= 5) {
+        if (n <= TOTAL_PERGUNTAS_POR_SESSAO) {
           document.getElementById(`perg-${n}`).value = item.pergunta || '';
           document.getElementById(`op1-${n}`).value = item.op1 || '';
           document.getElementById(`op2-${n}`).value = item.op2 || '';
@@ -408,7 +440,7 @@
     limparMensagem('msg-gestao');
 
     const lista = [];
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
       lista.push({
         pergunta: document.getElementById(`perg-${i}`).value,
         op1: document.getElementById(`op1-${i}`).value,
@@ -432,146 +464,108 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (TURMAS, ALUNOS E QUESTIONÁRIO)
+     BLOCO JS 4: PAINEL PROFESSOR (TURMA AUTOMÁTICA + 2 COLUNAS)
      ======================================================================== */
-  async function carregarBaseTurmas() {
-    try {
-      const res = await chamarAPI('carregarTurmasEAlunos');
-      if (res.sucesso) {
-        baseAlunos = res.alunos || [];
-      } else {
-        mostrarMensagem('msg-professor', res.mensagem || 'Erro ao carregar aba TURMA.', 'erro');
-      }
-    } catch (err) {
-      mostrarMensagem('msg-professor', 'Erro ao buscar alunos na planilha.', 'erro');
-    }
-  }
-
-  async function aoMudarSerieProfessor() {
-    atualizarListaTurmas();
-    await carregarFormularioProf();
-  }
-
-  function atualizarListaTurmas() {
-    const serieSelecionada = document.getElementById('prof-serie').value;
-    const numSerie = (serieSelecionada.match(/\d+/) || [''])[0]; // Ex: extrai "1" de "1º Ano"
-    const selectTurma = document.getElementById('prof-turma');
-
-    // Filtra turmas da série selecionada (caso a coluna Serie na aba TURMA tenha o número da série)
-    let filtrados = baseAlunos.filter(a => {
-      const numAluno = (String(a.serie).match(/\d+/) || [''])[0];
-      return numSerie && numAluno === numSerie;
-    });
-
-    // Se não houver correspondência exata na coluna Serie, exibe todas as turmas disponíveis
-    if (filtrados.length === 0) {
-      filtrados = baseAlunos;
-    }
-
-    const turmasUnicas = [...new Set(filtrados.map(a => a.turma).filter(Boolean))].sort();
-
-    selectTurma.innerHTML = '<option value="">-- Selecione a turma --</option>';
-    turmasUnicas.forEach(turma => {
-      const opt = document.createElement('option');
-      opt.value = turma;
-      opt.textContent = turma;
-      selectTurma.appendChild(opt);
-    });
-
-    atualizarListaAlunos();
-  }
-
-  function atualizarListaAlunos() {
-    const turmaSelecionada = document.getElementById('prof-turma').value;
+  async function inicializarPainelProfessor() {
+    const container = document.getElementById('container-formulario-prof');
     const selectAluno = document.getElementById('prof-aluno');
+    limparMensagem('msg-professor');
 
-    selectAluno.innerHTML = '<option value="">-- Selecione o aluno --</option>';
+    document.getElementById('prof-turma-texto').innerText = usuarioLogado.turma || 'Não informada';
+    document.getElementById('prof-serie-texto').innerText = 'Carregando...';
+    container.innerHTML = '<p>Carregando alunos da turma e questionário...</p>';
+    document.getElementById('btn-enviar-respostas').style.display = 'none';
 
-    if (turmaSelecionada) {
-      const alunosDaTurma = baseAlunos
-        .filter(a => a.turma === turmaSelecionada)
-        .sort((a, b) => a.nome.localeCompare(b.nome));
+    try {
+      const res = await chamarAPI('carregarDadosIniciaisProfessor', {
+        turma: usuarioLogado.turma
+      });
 
-      alunosDaTurma.forEach(a => {
+      if (!res.sucesso) {
+        mostrarMensagem('msg-professor', res.mensagem, 'erro');
+        container.innerHTML = '';
+        selectAluno.innerHTML = '<option value="">-- Indisponível --</option>';
+        return;
+      }
+
+      serieAtualProfessor = res.serie;
+      document.getElementById('prof-turma-texto').innerText = res.turma;
+      document.getElementById('prof-serie-texto').innerText = res.serie;
+
+      // Preenche dropdown de alunos apenas com os alunos da turma do professor
+      selectAluno.innerHTML = '<option value="">-- Selecione o aluno --</option>';
+      (res.alunos || []).forEach(nome => {
         const opt = document.createElement('option');
-        opt.value = a.nome;
-        opt.textContent = a.nome;
+        opt.value = nome;
+        opt.textContent = nome;
         selectAluno.appendChild(opt);
       });
-    }
 
-    atualizarDestaqueAluno();
+      renderizarFormularioProfessor(res.formulario);
+    } catch (err) {
+      container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar dados da turma.</p>';
+    }
   }
 
   function atualizarDestaqueAluno() {
-    const turma = document.getElementById('prof-turma').value;
     const aluno = document.getElementById('prof-aluno').value;
     const banner = document.getElementById('banner-aluno-selecionado');
 
     if (aluno) {
       document.getElementById('texto-aluno-selecionado').innerText = aluno;
-      document.getElementById('texto-turma-selecionada').innerText = turma;
       banner.classList.remove('oculto');
     } else {
       banner.classList.add('oculto');
     }
   }
 
-  async function carregarFormularioProf() {
-    const serie = document.getElementById('prof-serie').value;
+  function renderizarFormularioProfessor(estrutura) {
     const container = document.getElementById('container-formulario-prof');
-    limparMensagem('msg-professor');
-    container.innerHTML = '<p>Carregando perguntas da série ' + serie + '...</p>';
+    let html = '';
+    let totalPerguntas = 0;
 
-    try {
-      const estrutura = await chamarAPI('carregarFormularioProfessor', { serie });
-      let html = '';
-      let totalPerguntas = 0;
+    Object.keys(estrutura).forEach(nomeSessao => {
+      const perguntas = estrutura[nomeSessao];
+      html += `<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`;
 
-      Object.keys(estrutura).forEach(nomeSessao => {
-        const perguntas = estrutura[nomeSessao];
-        html += `<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`;
+      if (perguntas.length === 0) {
+        html += `<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`;
+      } else {
+        perguntas.forEach((p, idx) => {
+          totalPerguntas++;
+          const optionsHtml = p.opcoes
+            .map(op => `<option value="${op}">${op}</option>`)
+            .join('');
 
-        if (perguntas.length === 0) {
-          html += `<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`;
-        } else {
-          perguntas.forEach((p, idx) => {
-            totalPerguntas++;
-            const optionsHtml = p.opcoes
-              .map(op => `<option value="${op}">${op}</option>`)
-              .join('');
-
-            html += `
-              <div class="bloco-pergunta">
-                <label>${idx + 1}. ${p.pergunta}</label>
+          html += `
+            <div class="linha-pergunta-prof">
+              <div class="col-pergunta">${idx + 1}. ${p.pergunta}</div>
+              <div class="col-dropdown">
                 <select class="resposta-prof" data-sessao="${nomeSessao}" data-pergunta="${p.pergunta}">
-                  <option value="">-- Selecione uma resposta --</option>
+                  <option value="">-- Selecione --</option>
                   ${optionsHtml}
                 </select>
               </div>
-            `;
-          });
-        }
+            </div>
+          `;
+        });
+      }
 
-        html += `</div>`;
-      });
+      html += `</div>`;
+    });
 
-      container.innerHTML = html;
-      document.getElementById('btn-enviar-respostas').style.display = totalPerguntas > 0 ? 'inline-block' : 'none';
-    } catch (err) {
-      container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar o formulário.</p>';
-    }
+    container.innerHTML = html;
+    document.getElementById('btn-enviar-respostas').style.display = totalPerguntas > 0 ? 'inline-block' : 'none';
   }
 
   async function enviarRespostasProfessor() {
-    const serie = document.getElementById('prof-serie').value;
     const nomeAluno = document.getElementById('prof-aluno').value;
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
 
     if (!nomeAluno) {
-      mostrarMensagem('msg-professor', 'Selecione a turma e o nome do aluno antes de enviar.', 'erro');
+      mostrarMensagem('msg-professor', 'Selecione o nome do aluno antes de enviar.', 'erro');
       return;
     }
 
@@ -596,13 +590,13 @@
     try {
       const res = await chamarAPI('salvarRespostasProfessor', {
         usuario: usuarioLogado,
-        serie,
+        serie: serieAtualProfessor,
         nomeAluno,
         respostas
       });
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
-      // Limpa as respostas e o aluno para agilizar o próximo preenchimento
+      // Limpa as respostas e o aluno para o próximo preenchimento
       selects.forEach(sel => sel.value = '');
       document.getElementById('prof-aluno').value = '';
       atualizarDestaqueAluno();
