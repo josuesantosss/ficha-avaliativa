@@ -156,15 +156,20 @@
     }
 
     /* ======================================================================
-       BOXES DE OBSERVAÇÕES E ENCAMINHAMENTOS COM EDITOR RICO
+       4 BOXES DE OBSERVAÇÕES (1 POR BIMESTRE) COM EDITOR RICO + CONTADOR
        ====================================================================== */
+    .secao-observacoes-bimestres {
+      border-top: 3px solid var(--primaria);
+      margin-top: 26px;
+      padding-top: 18px;
+    }
     .box-observacoes-prof {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 5px solid var(--primaria);
       border-radius: 8px;
-      padding: 16px;
-      margin-top: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
     .editor-toolbar {
       display: flex;
@@ -194,13 +199,13 @@
     }
     .editor-conteudo {
       width: 100%;
-      min-height: 110px;
-      padding: 12px;
+      min-height: 95px;
+      padding: 10px 12px;
       border: 1px solid var(--borda);
       border-radius: 0 0 6px 6px;
       background: #ffffff;
-      font-size: 0.96rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.45;
       color: var(--texto);
       outline: none;
     }
@@ -214,14 +219,25 @@
       pointer-events: none;
     }
     .editor-conteudo ul {
-      margin: 6px 0;
+      margin: 5px 0;
       padding-left: 22px;
     }
     .editor-conteudo li {
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+    }
+    .contador-regressivo {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+      transition: color 0.15s ease;
+    }
+    .contador-regressivo.alerta-limite {
+      color: #dc2626;
+      font-weight: 700;
     }
 
-    /* Blocos de Perguntas (Supervisão / Coordenação) */
+    /* Blocos de Perguntas (Supervisão) */
     .bloco-pergunta {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -275,7 +291,7 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS | PÁGINA 2: OBS + ASSINATURAS)
+       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS | PÁGINA 2: 4 BOXES + 1 ASSINATURA)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
@@ -331,7 +347,7 @@
       line-height: 1.25;
     }
 
-    /* Tabela por Disciplina com fontes ampliadas e colunas estreitas para S, N, P */
+    /* Tabela por Disciplina com colunas estreitas para S, N, P */
     .tabela-a4 {
       width: 100%;
       border-collapse: collapse;
@@ -393,7 +409,7 @@
       margin-top: 6px;
     }
 
-    /* Bloco da Página 2 (Observações + Encaminhamentos + Assinaturas com altura ampla) */
+    /* Bloco da Página 2 (4 Boxes de Observações + 1 Assinatura Única) */
     .a4-pagina-2 {
       margin-top: 24px;
       padding-top: 20px;
@@ -407,74 +423,61 @@
       margin-bottom: 8px;
       letter-spacing: 0.5px;
     }
+    .titulo-secao-pag2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
 
-    .a4-obs-box {
+    .a4-bim-obs-card {
       border: 1px solid #475569;
       border-radius: 4px;
-      padding: 12px 14px;
-      font-size: 1.02rem;
-      line-height: 1.4;
-      min-height: 120px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
     }
-    .a4-obs-item {
-      margin-top: 6px;
-      padding-top: 5px;
-      border-top: 1px dashed #cbd5e1;
+    .a4-bim-obs-header {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-bottom: 1px solid #475569;
     }
-    .a4-obs-item:first-of-type {
-      border-top: none;
-      padding-top: 0;
+    .a4-bim-obs-body {
+      padding: 8px 12px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      min-height: 85px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
-    .a4-obs-conteudo {
-      margin-top: 2px;
-      line-height: 1.4;
+    .a4-bim-obs-body ul {
+      margin: 3px 0;
+      padding-left: 20px;
     }
-    .a4-obs-conteudo ul {
-      margin: 4px 0;
-      padding-left: 22px;
-    }
-    .a4-obs-conteudo li {
-      margin-bottom: 3px;
+    .a4-bim-obs-body li {
+      margin-bottom: 2px;
     }
 
-    /* Grade 2x2 de Assinaturas dos 4 Bimestres na Página 2 com espaço amplo para assinar */
-    .grid-assinaturas-4bim {
+    /* Assinatura única no final da Página 2 */
+    .a4-assinatura-unica {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 28px;
+      padding: 0 16px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .box-assinatura-bim {
-      border: 1px solid #475569;
-      border-radius: 4px;
-      padding: 8px 12px 10px 12px;
-      background: #ffffff;
-    }
-    .titulo-assinatura-bim {
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-align: center;
-      background: #e2e8f0;
-      padding: 4px 6px;
-      margin: -8px -12px 0 -12px;
-      border-bottom: 1px solid #475569;
-    }
-    .assinaturas-dupla {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .linha-ass-item {
+    .linha-ass-unica {
       border-top: 1px solid #334155;
-      margin-top: 58px; /* Espaço em branco amplo acima da linha para assinatura */
-      padding-top: 4px;
+      margin-top: 64px; /* Espaço amplo para assinar */
+      padding-top: 6px;
       text-align: center;
-      font-size: 0.88rem;
-      line-height: 1.25;
-      word-wrap: break-word;
+      font-size: 0.95rem;
+      line-height: 1.3;
     }
 
     /* Modo de simulação para medir a altura exata da Página 1 antes de imprimir */
@@ -524,8 +527,7 @@
       .barra-topo-professor,
       .linha-pergunta-prof,
       .cabecalho-a4-dados,
-      .grid-assinaturas-4bim,
-      .assinaturas-dupla {
+      .a4-assinatura-unica {
         grid-template-columns: 1fr;
       }
       .cabecalho-a4 {
@@ -538,12 +540,12 @@
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS) | PÁGINA 2 (OBS + ASSINATURAS)
+       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS) | PÁGINA 2 (4 BOXES + 1 ASSIN.)
        ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 5mm 7mm;
+        margin: 6mm 7mm;
       }
 
       html, body {
@@ -631,58 +633,66 @@
         background: #fff !important;
       }
 
-      /* Página 2 obrigatória: Observações + Encaminhamentos + Assinaturas com altura ampla */
+      /* Página 2 obrigatória: 4 Caixas de Observações + 1 Assinatura Única */
       .a4-pagina-2 {
         display: block !important;
         break-before: page !important;
         page-break-before: always !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
         margin-top: 0 !important;
-        padding-top: 3mm !important;
+        padding-top: 1mm !important;
         border-top: none !important;
       }
 
-      .a4-obs-box {
-        margin-top: 0 !important;
-        margin-bottom: 5mm !important;
-        padding: 8px 12px !important;
+      .titulo-secao-pag2 {
         font-size: 11pt !important;
-        line-height: 1.35 !important;
-        min-height: 68mm !important;
-      }
-      .a4-obs-item,
-      .a4-obs-conteudo,
-      .a4-obs-conteudo li {
-        font-size: 11pt !important;
-        line-height: 1.35 !important;
+        margin-bottom: 3mm !important;
       }
 
-      .grid-assinaturas-4bim {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 6mm !important;
-        margin-top: 6mm !important;
+      .a4-bim-obs-card {
+        margin-bottom: 3mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
-      .box-assinatura-bim {
-        padding: 5px 10px 8px 10px !important;
-      }
-      .titulo-assinatura-bim {
+      .a4-bim-obs-header {
         background: #e2e8f0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         font-size: 10pt !important;
-        padding: 3px 4px !important;
-        margin: -5px -10px 0 -10px !important;
+        padding: 2.5px 8px !important;
       }
-      .assinaturas-dupla {
+      .a4-bim-obs-body {
+        padding: 5px 8px !important;
+        font-size: 10.5pt !important;
+        line-height: 1.3 !important;
+        min-height: 44mm !important;
+        max-height: 48mm !important;
+        overflow: hidden !important;
+      }
+      .a4-bim-obs-body ul {
+        margin: 2px 0 !important;
+        padding-left: 16px !important;
+      }
+      .a4-bim-obs-body li {
+        font-size: 10.5pt !important;
+        line-height: 1.28 !important;
+        margin-bottom: 1px !important;
+      }
+
+      /* Assinatura única no rodapé da Página 2 */
+      .a4-assinatura-unica {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
-        gap: 10px !important;
+        gap: 16mm !important;
+        margin-top: 4mm !important;
+        padding: 0 6mm !important;
       }
-      .linha-ass-item {
-        margin-top: 16mm !important; /* 1,6cm de espaço livre acima da linha para assinatura */
+      .linha-ass-unica {
+        margin-top: 18mm !important; /* 1,8cm livres para assinatura */
         padding-top: 3px !important;
-        font-size: 9.5pt !important;
-        line-height: 1.2 !important;
+        font-size: 10pt !important;
+        line-height: 1.25 !important;
       }
     }
   </style>
@@ -780,7 +790,7 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + OBSERVAÇÕES + ENCAMINHAMENTOS)
+       SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES DE OBSERVAÇÃO)
        ====================================================================== -->
   <section id="painel-professor" class="card oculto no-print">
     <h2>Formulário Pedagógico Bimestral</h2>
@@ -792,7 +802,7 @@
       </div>
 
       <div>
-        <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre:</label>
+        <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre das Respostas:</label>
         <select id="prof-bimestre" onchange="atualizarDestaqueAluno()" style="margin-bottom: 0;">
           <option value="1º Bimestre">1º Bimestre</option>
           <option value="2º Bimestre">2º Bimestre</option>
@@ -803,7 +813,7 @@
 
       <div>
         <label for="prof-aluno" style="margin-bottom: 6px;">Selecione o Aluno:</label>
-        <select id="prof-aluno" onchange="atualizarDestaqueAluno()" style="margin-bottom: 0;">
+        <select id="prof-aluno" onchange="aoSelecionarAlunoProfessor()" style="margin-bottom: 0;">
           <option value="">Carregando alunos...</option>
         </select>
       </div>
@@ -818,63 +828,91 @@
 
     <div id="container-formulario-prof"></div>
 
-    <!-- Box 1: Observações Pedagógicas -->
-    <div id="container-obs-prof" class="oculto">
-      <div class="box-observacoes-prof">
-        <label for="prof-observacoes">Informações e Observações Pedagógicas sobre o Aluno:</label>
+    <!-- 4 Boxes de Observações (1 para cada bimestre, um embaixo do outro) -->
+    <div id="container-obs-prof" class="secao-observacoes-bimestres oculto">
+      <h3>Informações e Observações do(a) Professor(a):</h3>
+      <p style="color:#475569; font-size:0.88rem; margin-top:-6px; margin-bottom:14px;">
+        Preencha o campo correspondente ao bimestre avaliado (limite máximo de <strong>600 caracteres</strong> por bimestre para ajuste na folha A4).
+      </p>
 
+      <!-- Box 1º Bimestre -->
+      <div class="box-observacoes-prof">
+        <label for="prof-obs-1">1º Bimestre:</label>
         <div class="editor-toolbar">
           <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'bold')">
-            <strong>B</strong>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'bold')"><strong>B</strong></button>
           <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'italic')">
-            <em>I</em>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'italic')"><em>I</em></button>
           <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'underline')">
-            <u>U</u>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'underline')"><u>U</u></button>
           <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-observacoes', 'insertUnorderedList')">
-            &bull; Tópicos
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'insertUnorderedList')">&bull; Tópicos</button>
         </div>
-
-        <div id="prof-observacoes"
+        <div id="prof-obs-1"
              class="editor-conteudo"
              contenteditable="true"
-             data-placeholder="Digite aqui observações relevantes sobre o desenvolvimento, dificuldades, avanços ou comportamento do aluno neste bimestre..."></div>
+             data-placeholder="Observações pedagógicas do 1º Bimestre..."></div>
+        <div id="contador-obs-1" class="contador-regressivo">600 caracteres restantes</div>
       </div>
 
-      <!-- Box 2: Encaminhamentos realizados ou sugestões -->
+      <!-- Box 2º Bimestre -->
       <div class="box-observacoes-prof">
-        <label for="prof-encaminhamentos">Encaminhamentos realizados ou sugestões:</label>
-
+        <label for="prof-obs-2">2º Bimestre:</label>
         <div class="editor-toolbar">
           <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'bold')">
-            <strong>B</strong>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'bold')"><strong>B</strong></button>
           <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'italic')">
-            <em>I</em>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'italic')"><em>I</em></button>
           <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'underline')">
-            <u>U</u>
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'underline')"><u>U</u></button>
           <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-encaminhamentos', 'insertUnorderedList')">
-            &bull; Tópicos
-          </button>
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'insertUnorderedList')">&bull; Tópicos</button>
         </div>
-
-        <div id="prof-encaminhamentos"
+        <div id="prof-obs-2"
              class="editor-conteudo"
              contenteditable="true"
-             data-placeholder="Registre aqui os encaminhamentos realizados (atendimento especializado, reunião com responsáveis, reforço escolar) ou sugestões pedagógicas..."></div>
+             data-placeholder="Observações pedagógicas do 2º Bimestre..."></div>
+        <div id="contador-obs-2" class="contador-regressivo">600 caracteres restantes</div>
+      </div>
+
+      <!-- Box 3º Bimestre -->
+      <div class="box-observacoes-prof">
+        <label for="prof-obs-3">3º Bimestre:</label>
+        <div class="editor-toolbar">
+          <button type="button" class="btn-format" title="Negrito"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'bold')"><strong>B</strong></button>
+          <button type="button" class="btn-format" title="Itálico"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'italic')"><em>I</em></button>
+          <button type="button" class="btn-format" title="Sublinhado"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'underline')"><u>U</u></button>
+          <button type="button" class="btn-format" title="Tópicos"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'insertUnorderedList')">&bull; Tópicos</button>
+        </div>
+        <div id="prof-obs-3"
+             class="editor-conteudo"
+             contenteditable="true"
+             data-placeholder="Observações pedagógicas do 3º Bimestre..."></div>
+        <div id="contador-obs-3" class="contador-regressivo">600 caracteres restantes</div>
+      </div>
+
+      <!-- Box 4º Bimestre -->
+      <div class="box-observacoes-prof">
+        <label for="prof-obs-4">4º Bimestre:</label>
+        <div class="editor-toolbar">
+          <button type="button" class="btn-format" title="Negrito"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'bold')"><strong>B</strong></button>
+          <button type="button" class="btn-format" title="Itálico"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'italic')"><em>I</em></button>
+          <button type="button" class="btn-format" title="Sublinhado"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'underline')"><u>U</u></button>
+          <button type="button" class="btn-format" title="Tópicos"
+                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'insertUnorderedList')">&bull; Tópicos</button>
+        </div>
+        <div id="prof-obs-4"
+             class="editor-conteudo"
+             contenteditable="true"
+             data-placeholder="Observações pedagógicas do 4º Bimestre..."></div>
+        <div id="contador-obs-4" class="contador-regressivo">600 caracteres restantes</div>
       </div>
     </div>
 
@@ -902,19 +940,9 @@
           <label for="cons-escola">Escola</label>
           <select id="cons-escola" onchange="aoMudarEscolaConsulta()">
             <option value="">-- Selecione a Escola --</option>
-            <option value="AURELIANO">EMEF Cel. AURELIANO JUNQUEIRA FRANCO</option>
-            <option value="VILLARINHO">EMEB Manoel Villarinho Rodrigues Jr.</option>
-            <option value="ALZIRA">EMEF. Profa. Alzira De Freitas Casseb</option>
-            <option value="ANTONIA">CEMEI Profa. Antonia Tomazella Sevilhano</option>
-            <option value="ALICE">EMEC Prof. Alice Neves Garcia Ferreira</option>
-            <option value="HENRIQUE">EMEC Prof. Henrique da Costa Garcia</option>
-            <option value="EDIR">CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO</option>
-            <option value="MELICA">CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA</option>
-            <option value="MARGARIDA">CEMEI MARGARIDA DE OLIVEIRA DEL ARCO</option>
-            <option value="MARGARIDA">CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO </option>
-            <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
-            <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA </option>
-            <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA </option>
+            <option value="AURELIANO">AURELIANO</option>
+            <option value="VILLARINHO">VILLARINHO</option>
+            <option value="ALZIRA">ALZIRA</option>
           </select>
         </div>
 
@@ -936,7 +964,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: Obs + Encaminhamentos + Assinaturas -->
+    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: 4 Boxes + 1 Assinatura -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -949,17 +977,21 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
 
   /* ========================================================================
-     BLOCO JS 1: ESTADO GLOBAL, PERSISTÊNCIA DE LOGIN E UTILITÁRIOS
+     BLOCO JS 1: ESTADO GLOBAL, CONSTANTES E PERSISTÊNCIA DE LOGIN
      ======================================================================== */
   const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
   const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
+  const MAX_CHARS_OBS = 600;
+  const ALERTA_CHARS_RESTANTES = 20;
 
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
 
   window.addEventListener('DOMContentLoaded', async function() {
+    inicializarContadoresObservacoes();
+
     const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
     if (salvo) {
       try {
@@ -1132,8 +1164,7 @@
     localStorage.removeItem(STORAGE_KEY_ABA);
 
     document.getElementById('input-cpf').value = '';
-    document.getElementById('prof-observacoes').innerHTML = '';
-    document.getElementById('prof-encaminhamentos').innerHTML = '';
+    limparCaixasObservacoes();
     document.getElementById('tela-boas-vindas').classList.add('oculto');
     document.getElementById('barra-navegacao').classList.add('oculto');
     document.getElementById('painel-supervisao').classList.add('oculto');
@@ -1276,12 +1307,91 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + OBSERVAÇÕES + ENCAMINHAMENTOS)
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES COM LIMITE E CONTADOR)
      ======================================================================== */
+  function getTamanhoTextoEditor(editor) {
+    return (editor.innerText || '').replace(/\n/g, '').length;
+  }
+
+  function atualizarContadorObs(numBim) {
+    const editor = document.getElementById(`prof-obs-${numBim}`);
+    const contador = document.getElementById(`contador-obs-${numBim}`);
+    if (!editor || !contador) return;
+
+    const usados = getTamanhoTextoEditor(editor);
+    const restantes = Math.max(0, MAX_CHARS_OBS - usados);
+
+    contador.innerText = `${restantes} ${restantes === 1 ? 'caracter restante' : 'caracteres restantes'}`;
+
+    if (restantes <= ALERTA_CHARS_RESTANTES) {
+      contador.classList.add('alerta-limite');
+    } else {
+      contador.classList.remove('alerta-limite');
+    }
+  }
+
+  function limparCaixasObservacoes() {
+    for (let b = 1; b <= 4; b++) {
+      const ed = document.getElementById(`prof-obs-${b}`);
+      if (ed) ed.innerHTML = '';
+      atualizarContadorObs(b);
+    }
+  }
+
+  function inicializarContadoresObservacoes() {
+    for (let b = 1; b <= 4; b++) {
+      const editor = document.getElementById(`prof-obs-${b}`);
+      if (!editor) continue;
+
+      // Bloqueia digitação além de 600 caracteres (mantendo teclas de controle e seleção)
+      editor.addEventListener('keydown', function(e) {
+        const teclasPermitidas = [
+          'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+          'Home', 'End', 'Tab', 'Escape'
+        ];
+        if (teclasPermitidas.includes(e.key) || e.ctrlKey || e.metaKey) {
+          return;
+        }
+
+        const selecao = window.getSelection();
+        const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
+        const tamanhoAtual = getTamanhoTextoEditor(editor);
+
+        if (tamanhoAtual - tamanhoSelecionado >= MAX_CHARS_OBS) {
+          e.preventDefault();
+        }
+      });
+
+      // Controla colagem (Ctrl+V) para não ultrapassar o limite
+      editor.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const textoColado = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+        const selecao = window.getSelection();
+        const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
+        const tamanhoAtual = getTamanhoTextoEditor(editor);
+        const espacoLivre = Math.max(0, MAX_CHARS_OBS - (tamanhoAtual - tamanhoSelecionado));
+
+        if (espacoLivre > 0) {
+          const textoCortado = textoColado.slice(0, espacoLivre);
+          document.execCommand('insertText', false, textoCortado);
+        }
+        atualizarContadorObs(b);
+      });
+
+      editor.addEventListener('input', function() {
+        atualizarContadorObs(b);
+      });
+
+      atualizarContadorObs(b);
+    }
+  }
+
   function formatarEditor(idEditor, comando) {
     const editor = document.getElementById(idEditor);
     editor.focus();
     document.execCommand(comando, false, null);
+    const numBim = idEditor.replace('prof-obs-', '');
+    atualizarContadorObs(numBim);
   }
 
   async function inicializarPainelProfessor() {
@@ -1340,6 +1450,36 @@
     }
   }
 
+  // Ao selecionar um aluno, atualiza o banner e carrega suas observações já registradas nos 4 bimestres
+  async function aoSelecionarAlunoProfessor() {
+    atualizarDestaqueAluno();
+    limparCaixasObservacoes();
+
+    const nomeAluno = document.getElementById('prof-aluno').value;
+    if (!nomeAluno) return;
+
+    try {
+      const res = await chamarAPI('buscarObservacoesAluno', {
+        escola: usuarioLogado.escola,
+        turma: usuarioLogado.turma,
+        nomeAluno
+      });
+
+      if (res && res.sucesso && res.observacoes) {
+        for (let b = 1; b <= 4; b++) {
+          const chaveBim = `${b}º Bimestre`;
+          const editor = document.getElementById(`prof-obs-${b}`);
+          if (editor && res.observacoes[chaveBim]) {
+            editor.innerHTML = res.observacoes[chaveBim];
+            atualizarContadorObs(b);
+          }
+        }
+      }
+    } catch (e) {
+      // Silencioso caso ainda não existam observações
+    }
+  }
+
   function renderizarFormularioProfessor(estrutura) {
     const container = document.getElementById('container-formulario-prof');
     let html = '';
@@ -1389,12 +1529,6 @@
   async function enviarRespostasProfessor() {
     const nomeAluno = document.getElementById('prof-aluno').value;
     const bimestre = document.getElementById('prof-bimestre').value;
-    const editorObs = document.getElementById('prof-observacoes');
-    const editorEnc = document.getElementById('prof-encaminhamentos');
-
-    const observacao = editorObs.innerText.trim() ? editorObs.innerHTML.trim() : '';
-    const encaminhamentos = editorEnc.innerText.trim() ? editorEnc.innerHTML.trim() : '';
-
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
@@ -1418,6 +1552,14 @@
       return;
     }
 
+    // Coleta os 4 boxes de observações (1º ao 4º Bimestre)
+    const observacoesPorBimestre = {};
+    for (let b = 1; b <= 4; b++) {
+      const editor = document.getElementById(`prof-obs-${b}`);
+      observacoesPorBimestre[`${b}º Bimestre`] =
+        editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+    }
+
     const btn = document.getElementById('btn-enviar-respostas');
     btn.disabled = true;
     btn.innerText = 'Salvando...';
@@ -1429,14 +1571,12 @@
         bimestre,
         nomeAluno,
         respostas,
-        observacao,
-        encaminhamentos
+        observacoesPorBimestre
       });
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
       selects.forEach(sel => sel.value = '');
-      editorObs.innerHTML = '';
-      editorEnc.innerHTML = '';
+      limparCaixasObservacoes();
       document.getElementById('prof-aluno').value = '';
       atualizarDestaqueAluno();
     } catch (err) {
@@ -1622,7 +1762,7 @@
   window.addEventListener('beforeprint', ajustarFonteImpressaoPagina1);
 
   function renderizarFichaA4(dados) {
-    const { meta, sessoes, observacoes, encaminhamentos } = dados;
+    const { meta, sessoes, observacoes } = dados;
     const areaA4 = document.getElementById('area-impressao-a4');
 
     let tabelasHtml = '';
@@ -1672,53 +1812,21 @@
       tabelasHtml += `</tbody></table>`;
     });
 
+    // 4 caixas de observações empilhadas na Página 2 (1º ao 4º Bimestre)
     const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
+    const caixasObs4BimHtml = listaBimestres.map(bim => {
+      const conteudo = observacoes && observacoes[bim] ? observacoes[bim] : '';
+      return `
+        <div class="a4-bim-obs-card">
+          <div class="a4-bim-obs-header">${bim}</div>
+          <div class="a4-bim-obs-body">${conteudo}</div>
+        </div>
+      `;
+    }).join('');
 
-    // 4 blocos de assinatura na Página 2 (grade 2x2) com espaço amplo acima das linhas
+    // Assinatura única no final da Página 2 (Professora + Coordenação)
     const nomeProf = meta.professora || 'Professora';
     const nomeCoord = meta.coordenadora || 'Coordenação Pedagógica';
-
-    const assinaturas4BimHtml = listaBimestres.map(bim => `
-      <div class="box-assinatura-bim">
-        <div class="titulo-assinatura-bim">${bim}</div>
-        <div class="assinaturas-dupla">
-          <div class="linha-ass-item"><strong>Profª:</strong> ${nomeProf}</div>
-          <div class="linha-ass-item"><strong>Coord.:</strong> ${nomeCoord}</div>
-        </div>
-      </div>
-    `).join('');
-
-    // Observações por bimestre (Página 2)
-    let obsHtml = '';
-    listaBimestres.forEach(bim => {
-      if (observacoes && observacoes[bim]) {
-        obsHtml += `
-          <div class="a4-obs-item">
-            <strong>${bim}:</strong>
-            <div class="a4-obs-conteudo">${observacoes[bim]}</div>
-          </div>
-        `;
-      }
-    });
-    if (!obsHtml) {
-      obsHtml = `<div class="a4-obs-conteudo">Nenhuma observação registrada.</div>`;
-    }
-
-    // Encaminhamentos realizados ou sugestões por bimestre (Página 2)
-    let encHtml = '';
-    listaBimestres.forEach(bim => {
-      if (encaminhamentos && encaminhamentos[bim]) {
-        encHtml += `
-          <div class="a4-obs-item">
-            <strong>${bim}:</strong>
-            <div class="a4-obs-conteudo">${encaminhamentos[bim]}</div>
-          </div>
-        `;
-      }
-    });
-    if (!encHtml) {
-      encHtml = `<div class="a4-obs-conteudo">Nenhum encaminhamento ou sugestão registrada.</div>`;
-    }
 
     areaA4.innerHTML = `
       <!-- PÁGINA 1: CABEÇALHO 4CM + TABELAS DAS 3 DISCIPLINAS + LEGENDA -->
@@ -1748,23 +1856,23 @@
         </div>
       </div>
 
-      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES + ENCAMINHAMENTOS + ASSINATURAS AMPLAS -->
+      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): 4 CAIXAS DE OBSERVAÇÕES + ASSINATURA ÚNICA -->
       <div class="a4-pagina-2">
         <div class="indicador-pagina-2 no-print">Início da Página 2 na Impressão</div>
+        <div class="titulo-secao-pag2">Informações e Observações do(a) Professor(a):</div>
 
-        <div class="a4-obs-box">
-          <strong>Informações e Observações do(a) Professor(a):</strong>
-          ${obsHtml}
-        </div>
+        ${caixasObs4BimHtml}
 
-        <div class="a4-obs-box">
-          <strong>Encaminhamentos realizados ou sugestões:</strong>
-          ${encHtml}
-        </div>
-
-        <!-- 4 BLOCOS DE ASSINATURA (1 POR BIMESTRE) COM ESPAÇO AMPLO PARA ASSINAR -->
-        <div class="grid-assinaturas-4bim">
-          ${assinaturas4BimHtml}
+        <!-- ASSINATURA ÚNICA DO DOCUMENTO -->
+        <div class="a4-assinatura-unica">
+          <div class="linha-ass-unica">
+            <strong>Assinatura da Professora</strong><br>
+            ${nomeProf}
+          </div>
+          <div class="linha-ass-unica">
+            <strong>Assinatura da Coordenação</strong><br>
+            ${nomeCoord}
+          </div>
         </div>
       </div>
     `;
