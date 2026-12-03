@@ -14,7 +14,7 @@
       --borda: #cbd5e1;
       --sucesso: #15803d;
       --erro: #b91c1c;
-      --print-table-font: 10pt;
+      --print-table-font: 10.5pt;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -275,7 +275,7 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS + 4 ASSINATURAS | PÁGINA 2: OBS)
+       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS | PÁGINA 2: OBS + ASSINATURAS)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
@@ -293,7 +293,7 @@
       border: 1px solid #334155;
       border-radius: 4px;
       padding: 8px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -336,8 +336,8 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      margin-bottom: 8px;
-      font-size: 0.98rem;
+      margin-bottom: 10px;
+      font-size: 1rem;
     }
     .tabela-a4 thead {
       display: table-header-group;
@@ -361,13 +361,13 @@
     .tabela-a4 th.col-perg-header {
       width: 72%;
       text-align: left;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
     }
     .tabela-a4 th.col-bim-header {
       width: 7%;
       text-align: center;
       padding: 5px 2px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
     .tabela-a4 td.col-perg {
@@ -384,52 +384,16 @@
     }
 
     .legenda-siglas {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: #1e293b;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      padding: 5px 10px;
-      margin-top: 4px;
+      padding: 6px 10px;
+      margin-top: 6px;
     }
 
-    /* Bloco de Assinaturas dos 4 Bimestres (abaixo das tabelas) */
-    .grid-assinaturas-4bim {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .box-assinatura-bim {
-      border: 1px solid #475569;
-      border-radius: 4px;
-      padding: 6px 8px;
-      text-align: center;
-      background: #ffffff;
-    }
-    .titulo-assinatura-bim {
-      font-weight: 700;
-      font-size: 0.88rem;
-      background: #e2e8f0;
-      padding: 2px 4px;
-      margin: -6px -8px 18px -8px;
-      border-bottom: 1px solid #475569;
-    }
-    .linha-ass-item {
-      border-top: 1px solid #334155;
-      margin-top: 22px;
-      padding-top: 2px;
-      font-size: 0.8rem;
-      line-height: 1.15;
-      word-wrap: break-word;
-    }
-    .linha-ass-item:first-of-type {
-      margin-top: 16px;
-    }
-
-    /* Bloco da Página 2 (Observações + Encaminhamentos) */
+    /* Bloco da Página 2 (Observações + Encaminhamentos + Assinaturas com altura ampla) */
     .a4-pagina-2 {
       margin-top: 24px;
       padding-top: 20px;
@@ -447,15 +411,15 @@
     .a4-obs-box {
       border: 1px solid #475569;
       border-radius: 4px;
-      padding: 14px 16px;
-      font-size: 1.05rem;
-      line-height: 1.45;
-      min-height: 140px;
+      padding: 12px 14px;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      min-height: 120px;
       margin-bottom: 14px;
     }
     .a4-obs-item {
-      margin-top: 8px;
-      padding-top: 6px;
+      margin-top: 6px;
+      padding-top: 5px;
       border-top: 1px dashed #cbd5e1;
     }
     .a4-obs-item:first-of-type {
@@ -463,8 +427,8 @@
       padding-top: 0;
     }
     .a4-obs-conteudo {
-      margin-top: 3px;
-      line-height: 1.45;
+      margin-top: 2px;
+      line-height: 1.4;
     }
     .a4-obs-conteudo ul {
       margin: 4px 0;
@@ -472,6 +436,45 @@
     }
     .a4-obs-conteudo li {
       margin-bottom: 3px;
+    }
+
+    /* Grade 2x2 de Assinaturas dos 4 Bimestres na Página 2 com espaço amplo para assinar */
+    .grid-assinaturas-4bim {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box-assinatura-bim {
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 8px 12px 10px 12px;
+      background: #ffffff;
+    }
+    .titulo-assinatura-bim {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      background: #e2e8f0;
+      padding: 4px 6px;
+      margin: -8px -12px 0 -12px;
+      border-bottom: 1px solid #475569;
+    }
+    .assinaturas-dupla {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .linha-ass-item {
+      border-top: 1px solid #334155;
+      margin-top: 58px; /* Espaço em branco amplo acima da linha para assinatura */
+      padding-top: 4px;
+      text-align: center;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      word-wrap: break-word;
     }
 
     /* Modo de simulação para medir a altura exata da Página 1 antes de imprimir */
@@ -485,59 +488,44 @@
       min-height: 4cm !important;
       max-height: 4cm !important;
       padding: 6px 12px !important;
-      margin-bottom: 4px !important;
+      margin-bottom: 5px !important;
     }
-    .folha-a4.medindo-impressao .cabecalho-a4 h3 { font-size: 11.5pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4 h3 { font-size: 12pt !important; }
     .folha-a4.medindo-impressao .cabecalho-a4-sub,
-    .folha-a4.medindo-impressao .cabecalho-a4-topo-dir { font-size: 9pt !important; }
-    .folha-a4.medindo-impressao .cabecalho-a4-dados { font-size: 10pt !important; gap: 2px 10px !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
     .folha-a4.medindo-impressao .tabela-a4 {
-      margin-bottom: 4px !important;
+      margin-bottom: 5px !important;
       font-size: var(--print-table-font) !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 th {
-      padding: 2px 4px !important;
+      padding: 2.5px 5px !important;
       font-size: var(--print-table-font) !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 th.col-bim-header {
       font-size: 8.5pt !important;
-      padding: 2px 1px !important;
+      padding: 2.5px 1px !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 td {
-      padding: 1.5px 4px !important;
-      line-height: 1.1 !important;
+      padding: 2px 5px !important;
+      line-height: 1.15 !important;
       font-size: var(--print-table-font) !important;
     }
     .folha-a4.medindo-impressao .tabela-a4 td.col-bim {
-      padding: 1.5px 1px !important;
+      padding: 2px 1px !important;
     }
     .folha-a4.medindo-impressao .legenda-siglas {
-      font-size: 8.5pt !important;
-      padding: 2px 6px !important;
-      margin-top: 2px !important;
-    }
-    .folha-a4.medindo-impressao .grid-assinaturas-4bim {
-      gap: 4px !important;
-      margin-top: 4px !important;
-    }
-    .folha-a4.medindo-impressao .box-assinatura-bim {
-      padding: 3px 4px !important;
-    }
-    .folha-a4.medindo-impressao .titulo-assinatura-bim {
-      font-size: 8pt !important;
-      margin: -3px -4px 10px -4px !important;
-      padding: 1px 2px !important;
-    }
-    .folha-a4.medindo-impressao .linha-ass-item {
-      margin-top: 12px !important;
-      font-size: 7pt !important;
+      font-size: 9pt !important;
+      padding: 3px 6px !important;
+      margin-top: 3px !important;
     }
 
     @media (max-width: 780px) {
       .barra-topo-professor,
       .linha-pergunta-prof,
       .cabecalho-a4-dados,
-      .grid-assinaturas-4bim {
+      .grid-assinaturas-4bim,
+      .assinaturas-dupla {
         grid-template-columns: 1fr;
       }
       .cabecalho-a4 {
@@ -550,7 +538,7 @@
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS + 4 ASSIN.) | PÁGINA 2 (OBS + ENC.)
+       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS) | PÁGINA 2 (OBS + ASSINATURAS)
        ====================================================================== */
     @media print {
       @page {
@@ -586,6 +574,7 @@
         width: 100% !important;
       }
 
+      /* Página 1: Cabeçalho de 4cm + Tabelas das 3 Disciplinas + Legenda */
       .a4-pagina-1 {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
@@ -596,25 +585,25 @@
         min-height: 4cm !important;
         max-height: 4cm !important;
         padding: 6px 12px !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 5px !important;
         background: #fff !important;
       }
-      .cabecalho-a4 h3 { font-size: 11.5pt !important; }
-      .cabecalho-a4-sub { font-size: 9pt !important; }
-      .cabecalho-a4-topo-dir { font-size: 9pt !important; }
-      .cabecalho-a4-dados { font-size: 10pt !important; gap: 2px 10px !important; }
+      .cabecalho-a4 h3 { font-size: 12pt !important; }
+      .cabecalho-a4-sub { font-size: 9.5pt !important; }
+      .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
+      .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
 
       .tabela-a4 {
         width: 100% !important;
-        margin-bottom: 4px !important;
-        font-size: var(--print-table-font, 10pt) !important;
+        margin-bottom: 5px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
       }
       .tabela-a4 th {
         background: #e2e8f0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        padding: 2px 4px !important;
-        font-size: var(--print-table-font, 10pt) !important;
+        padding: 2.5px 5px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
       }
       .tabela-a4 th.col-perg-header {
         width: 72% !important;
@@ -622,72 +611,78 @@
       .tabela-a4 th.col-bim-header {
         width: 7% !important;
         font-size: 8.5pt !important;
-        padding: 2px 1px !important;
+        padding: 2.5px 1px !important;
       }
       .tabela-a4 td {
-        padding: 1.5px 4px !important;
-        line-height: 1.1 !important;
-        font-size: var(--print-table-font, 10pt) !important;
+        padding: 2px 5px !important;
+        line-height: 1.15 !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
       }
       .tabela-a4 td.col-bim {
-        padding: 1.5px 1px !important;
-        font-size: var(--print-table-font, 10pt) !important;
+        padding: 2px 1px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
         color: #000 !important;
       }
 
       .legenda-siglas {
-        font-size: 8.5pt !important;
-        padding: 2px 6px !important;
-        margin-top: 2px !important;
+        font-size: 9pt !important;
+        padding: 3px 6px !important;
+        margin-top: 3px !important;
         background: #fff !important;
       }
 
-      /* Assinaturas dos 4 Bimestres abaixo das tabelas */
-      .grid-assinaturas-4bim {
-        display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 4px !important;
-        margin-top: 4px !important;
-      }
-      .box-assinatura-bim {
-        padding: 3px 4px !important;
-      }
-      .titulo-assinatura-bim {
-        background: #e2e8f0 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-size: 8pt !important;
-        margin: -3px -4px 10px -4px !important;
-        padding: 1px 2px !important;
-      }
-      .linha-ass-item {
-        margin-top: 12px !important;
-        font-size: 7pt !important;
-      }
-
-      /* Página 2 obrigatória: Observações + Encaminhamentos realizados ou sugestões */
+      /* Página 2 obrigatória: Observações + Encaminhamentos + Assinaturas com altura ampla */
       .a4-pagina-2 {
         display: block !important;
         break-before: page !important;
         page-break-before: always !important;
         margin-top: 0 !important;
-        padding-top: 4mm !important;
+        padding-top: 3mm !important;
         border-top: none !important;
       }
 
       .a4-obs-box {
         margin-top: 0 !important;
-        margin-bottom: 12mm !important;
-        padding: 12px 14px !important;
-        font-size: 12pt !important;
-        line-height: 1.45 !important;
-        min-height: 120mm !important;
+        margin-bottom: 5mm !important;
+        padding: 8px 12px !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+        min-height: 68mm !important;
       }
       .a4-obs-item,
       .a4-obs-conteudo,
       .a4-obs-conteudo li {
-        font-size: 12pt !important;
-        line-height: 1.45 !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .grid-assinaturas-4bim {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6mm !important;
+        margin-top: 6mm !important;
+      }
+      .box-assinatura-bim {
+        padding: 5px 10px 8px 10px !important;
+      }
+      .titulo-assinatura-bim {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 10pt !important;
+        padding: 3px 4px !important;
+        margin: -5px -10px 0 -10px !important;
+      }
+      .assinaturas-dupla {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+      .linha-ass-item {
+        margin-top: 16mm !important; /* 1,6cm de espaço livre acima da linha para assinatura */
+        padding-top: 3px !important;
+        font-size: 9.5pt !important;
+        line-height: 1.2 !important;
       }
     }
   </style>
@@ -931,7 +926,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P + 4 Assinaturas | Página 2: Obs + Encaminhamentos -->
+    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: Obs + Encaminhamentos + Assinaturas -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -954,7 +949,6 @@
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
 
-  // Restaura automaticamente o login ao atualizar (F5) a página
   window.addEventListener('DOMContentLoaded', async function() {
     const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
     if (salvo) {
@@ -1054,7 +1048,6 @@
     const tituloConsulta = document.getElementById('titulo-painel-consulta');
     const btnImprimir = document.getElementById('btn-imprimir-a4');
 
-    // Garante que o botão de imprimir nunca apareça para Professor
     btnImprimir.classList.add('oculto');
 
     if (usuarioLogado.perfil === 'supervisao') {
@@ -1076,7 +1069,6 @@
       renderizarCardsSalasCoordenacao();
 
     } else {
-      // Perfil Professor: sem opção de imprimir, mas com consulta aos bimestres anteriores
       btnTabPrincipal.innerText = 'Responder Questionário';
       btnTabConsulta.innerText = 'Consultar Bimestres Anteriores';
       tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
@@ -1464,11 +1456,10 @@
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       if (valorEscola) {
         selEscola.value = valorEscola;
-        selEscola.disabled = true; // Coordenação e Professor só veem a própria escola
+        selEscola.disabled = true;
         await aoMudarEscolaConsulta();
       }
     } else {
-      // Supervisão tem acesso livre a todas as escolas
       selEscola.disabled = false;
       selTurma.disabled = false;
       selEscola.value = '';
@@ -1512,7 +1503,6 @@
       });
 
       if (usuarioLogado.perfil === 'professor' && usuarioLogado.turma) {
-        // Professor vê apenas sua própria turma
         const turmaMatch = listaTurmas.find(
           t => t.toLowerCase().trim() === usuarioLogado.turma.toLowerCase().trim()
         );
@@ -1522,7 +1512,6 @@
           aoMudarTurmaConsulta();
         }
       } else {
-        // Coordenação (todas as salas da sua escola) e Supervisão (todas as salas)
         selTurma.disabled = false;
       }
     } catch (err) {
@@ -1583,7 +1572,6 @@
       renderizarFichaA4(res);
       ajustarFonteImpressaoPagina1();
 
-      // Apenas Coordenação e Supervisão têm o botão de imprimir
       if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
         btnImprimir.classList.remove('oculto');
       } else {
@@ -1676,15 +1664,17 @@
 
     const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
 
-    // 4 blocos de assinatura abaixo das tabelas (1 por bimestre) com nome da Professora e da Coordenadora
+    // 4 blocos de assinatura na Página 2 (grade 2x2) com espaço amplo acima das linhas
     const nomeProf = meta.professora || 'Professora';
     const nomeCoord = meta.coordenadora || 'Coordenação Pedagógica';
 
     const assinaturas4BimHtml = listaBimestres.map(bim => `
       <div class="box-assinatura-bim">
         <div class="titulo-assinatura-bim">${bim}</div>
-        <div class="linha-ass-item"><strong>Profª:</strong> ${nomeProf}</div>
-        <div class="linha-ass-item"><strong>Coord.:</strong> ${nomeCoord}</div>
+        <div class="assinaturas-dupla">
+          <div class="linha-ass-item"><strong>Profª:</strong> ${nomeProf}</div>
+          <div class="linha-ass-item"><strong>Coord.:</strong> ${nomeCoord}</div>
+        </div>
       </div>
     `).join('');
 
@@ -1721,7 +1711,7 @@
     }
 
     areaA4.innerHTML = `
-      <!-- PÁGINA 1: CABEÇALHO 4CM + TABELAS + LEGENDA + 4 ASSINATURAS -->
+      <!-- PÁGINA 1: CABEÇALHO 4CM + TABELAS DAS 3 DISCIPLINAS + LEGENDA -->
       <div class="a4-pagina-1">
         <header class="cabecalho-a4">
           <div class="cabecalho-a4-topo">
@@ -1746,14 +1736,9 @@
         <div class="legenda-siglas">
           <strong>Legenda:</strong> <strong>S</strong> = Sim &nbsp;|&nbsp; <strong>P</strong> = Parcialmente &nbsp;|&nbsp; <strong>N</strong> = Não
         </div>
-
-        <!-- 4 BLOCOS DE ASSINATURA (1 POR BIMESTRE) COM NOME DA PROFESSORA E DA COORDENADORA -->
-        <div class="grid-assinaturas-4bim">
-          ${assinaturas4BimHtml}
-        </div>
       </div>
 
-      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES + ENCAMINHAMENTOS -->
+      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): OBSERVAÇÕES + ENCAMINHAMENTOS + ASSINATURAS AMPLAS -->
       <div class="a4-pagina-2">
         <div class="indicador-pagina-2 no-print">Início da Página 2 na Impressão</div>
 
@@ -1765,6 +1750,11 @@
         <div class="a4-obs-box">
           <strong>Encaminhamentos realizados ou sugestões:</strong>
           ${encHtml}
+        </div>
+
+        <!-- 4 BLOCOS DE ASSINATURA (1 POR BIMESTRE) COM ESPAÇO AMPLO PARA ASSINAR -->
+        <div class="grid-assinaturas-4bim">
+          ${assinaturas4BimHtml}
         </div>
       </div>
     `;
