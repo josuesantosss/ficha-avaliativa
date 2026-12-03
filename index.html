@@ -19,7 +19,7 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--fundo); color: var(--texto); padding: 20px; }
 
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     .card {
       background: var(--card);
       border-radius: 10px;
@@ -233,15 +233,10 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     .grid-2 {
       display: grid;
@@ -264,12 +259,12 @@
     .alerta-erro { background: #fee2e2; color: var(--erro); }
 
     /* ======================================================================
-       ESTILOS DA FICHA A4 (TELA E IMPRESSÃO - FONTE MÍNIMA 12PT / 1 COLUNA)
+       ESTILOS DA FICHA A4 (TABELA 4 BIMESTRES + HEADER 4CM + FONTE >= 12PT)
        ====================================================================== */
     .folha-a4 {
       background: #ffffff;
       border: 1px solid #94a3b8;
-      padding: 20px;
+      padding: 18px;
       margin-top: 16px;
       color: #0f172a;
       font-size: 12pt;
@@ -322,67 +317,80 @@
       line-height: 1.25;
     }
 
-    .a4-sessao {
-      margin-bottom: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .a4-sessao-titulo {
-      background: #e2e8f0;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 12.5pt;
-      padding: 6px 12px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-
-    /* Lista em coluna única: respostas uma embaixo da outra */
-    .a4-lista-perguntas {
-      display: flex;
-      flex-direction: column;
-      padding: 4px 12px;
-    }
-    .a4-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    /* Tabela por Disciplina: Pergunta | 1º Bim | 2º Bim | 3º Bim | 4º Bim */
+    .tabela-a4 {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 16px;
       font-size: 12pt;
-      line-height: 1.4;
-      padding: 8px 0;
-      border-bottom: 1px dashed #cbd5e1;
+    }
+    .tabela-a4 thead {
+      display: table-header-group;
+    }
+    .tabela-a4 tr {
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .a4-item:last-child {
-      border-bottom: none;
-    }
-    .a4-item-perg {
+    .tabela-a4 th,
+    .tabela-a4 td {
+      border: 1px solid #475569;
+      padding: 6px 8px;
       font-size: 12pt;
+      line-height: 1.3;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .tabela-a4 th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .tabela-a4 th.col-perg-header {
+      width: 44%;
+      text-align: left;
+      font-size: 12.5pt;
+    }
+    .tabela-a4 th.col-bim-header {
+      width: 14%;
+      text-align: center;
+    }
+    .tabela-a4 td.col-perg {
+      text-align: left;
       color: #0f172a;
     }
-    .a4-item-resp {
-      font-size: 12pt;
-      font-weight: 700;
+    .tabela-a4 td.col-bim {
+      text-align: center;
+      font-weight: 600;
       color: #1e3a8a;
-      padding-left: 16px;
     }
 
     .a4-obs-box {
-      border: 1px solid #64748b;
+      border: 1px solid #475569;
       border-radius: 4px;
       padding: 10px 12px;
       margin-top: 12px;
       font-size: 12pt;
-      line-height: 1.45;
+      line-height: 1.4;
       min-height: 70px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .a4-obs-conteudo {
+    .a4-obs-item {
       margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #cbd5e1;
       font-size: 12pt;
-      line-height: 1.45;
+    }
+    .a4-obs-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .a4-obs-conteudo {
+      margin-top: 2px;
+      font-size: 12pt;
+      line-height: 1.4;
     }
     .a4-obs-conteudo ul {
       margin: 4px 0;
@@ -419,15 +427,18 @@
         height: auto;
         max-height: none;
       }
+      .folha-a4 {
+        overflow-x: auto;
+      }
     }
 
     /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: RESPOSTAS UMA EMBAIXO DA OUTRA + FONTE >= 12PT
+       REGRAS DE IMPRESSÃO A4: TABELA 4 BIMESTRES + HEADER 4CM + FONTE >= 12PT
        ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm 10mm;
+        margin: 8mm 8mm;
       }
 
       html, body {
@@ -474,35 +485,27 @@
       .cabecalho-a4-topo-dir,
       .cabecalho-a4-dados { font-size: 12pt !important; }
 
-      .a4-sessao {
+      .tabela-a4 {
+        width: 100% !important;
         margin-bottom: 12px !important;
+        font-size: 12pt !important;
       }
-      .a4-sessao-titulo {
+      .tabela-a4 th {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 12pt !important;
+        padding: 5px 6px !important;
+      }
+      .tabela-a4 th.col-perg-header {
         font-size: 12.5pt !important;
-        padding: 5px 10px !important;
       }
-
-      /* Respostas empilhadas uma embaixo da outra */
-      .a4-lista-perguntas {
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 4px 10px !important;
-      }
-      .a4-item {
-        display: flex !important;
-        flex-direction: column !important;
+      .tabela-a4 td {
         font-size: 12pt !important;
-        line-height: 1.38 !important;
-        padding: 6px 0 !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        padding: 5px 6px !important;
+        line-height: 1.25 !important;
       }
-      .a4-item-perg {
-        font-size: 12pt !important;
-      }
-      .a4-item-resp {
-        font-size: 12pt !important;
-        padding-left: 14px !important;
+      .tabela-a4 td.col-bim {
         color: #000 !important;
       }
 
@@ -510,14 +513,15 @@
         margin-top: 10px !important;
         padding: 8px 10px !important;
         font-size: 12pt !important;
-        line-height: 1.4 !important;
+        line-height: 1.35 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
+      .a4-obs-item,
       .a4-obs-conteudo,
       .a4-obs-conteudo li {
         font-size: 12pt !important;
-        line-height: 1.4 !important;
+        line-height: 1.35 !important;
       }
 
       .a4-assinaturas {
@@ -698,7 +702,7 @@
         </button>
       </div>
 
-      <div class="grid-4">
+      <div class="grid-3">
         <div>
           <label for="cons-escola">Escola</label>
           <select id="cons-escola" onchange="aoMudarEscolaConsulta()">
@@ -717,16 +721,6 @@
         </div>
 
         <div>
-          <label for="cons-bimestre">Bimestre</label>
-          <select id="cons-bimestre" onchange="carregarFichaConsulta()">
-            <option value="1º Bimestre">1º Bimestre</option>
-            <option value="2º Bimestre">2º Bimestre</option>
-            <option value="3º Bimestre">3º Bimestre</option>
-            <option value="4º Bimestre">4º Bimestre</option>
-          </select>
-        </div>
-
-        <div>
           <label for="cons-aluno">Aluno</label>
           <select id="cons-aluno" onchange="carregarFichaConsulta()">
             <option value="">-- Selecione o Aluno --</option>
@@ -737,7 +731,7 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Área formatada com cabeçalho de 4cm, fonte >= 12pt e respostas empilhadas -->
+    <!-- Área formatada com cabeçalho de 4cm, fonte >= 12pt e tabela dos 4 bimestres -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -1136,7 +1130,6 @@
       });
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
-      // Limpa campos para o próximo aluno
       selects.forEach(sel => sel.value = '');
       editorObs.innerHTML = '';
       atualizarEstadoToolbar();
@@ -1151,7 +1144,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (RESPOSTAS EMPILHADAS >= 12PT)
+     BLOCO JS 5: PÁGINA DE CONSULTA E IMPRESSÃO A4 (TABELA DOS 4 BIMESTRES)
      ======================================================================== */
   async function prepararFiltrosConsulta() {
     const selEscola = document.getElementById('cons-escola');
@@ -1250,7 +1243,6 @@
   async function carregarFichaConsulta() {
     const escola = document.getElementById('cons-escola').value;
     const turma = document.getElementById('cons-turma').value;
-    const bimestre = document.getElementById('cons-bimestre').value;
     const nomeAluno = document.getElementById('cons-aluno').value;
 
     const areaA4 = document.getElementById('area-impressao-a4');
@@ -1269,7 +1261,6 @@
       const res = await chamarAPI('consultarFichaAluno', {
         escola,
         turma,
-        bimestre,
         nomeAluno
       });
 
@@ -1288,33 +1279,74 @@
   }
 
   function renderizarFichaA4(dados) {
-    const { meta, sessoes, observacao } = dados;
+    const { meta, sessoes, observacoes } = dados;
     const areaA4 = document.getElementById('area-impressao-a4');
 
-    let sessoesHtml = '';
+    let tabelasHtml = '';
     Object.keys(sessoes).forEach(nomeSessao => {
-      const itens = sessoes[nomeSessao];
-      sessoesHtml += `
-        <div class="a4-sessao">
-          <div class="a4-sessao-titulo">${nomeSessao}</div>
-          <div class="a4-lista-perguntas">
+      const itens = sessoes[nomeSessao] || [];
+      // Remove prefixo "Sessão X: " para exibir o nome limpo no cabeçalho da tabela
+      const tituloDisciplina = nomeSessao.replace(/^Sessão\s*\d+\s*:\s*/i, '');
+
+      tabelasHtml += `
+        <table class="tabela-a4">
+          <thead>
+            <tr>
+              <th class="col-perg-header">${tituloDisciplina}</th>
+              <th class="col-bim-header">1º Bim</th>
+              <th class="col-bim-header">2º Bim</th>
+              <th class="col-bim-header">3º Bim</th>
+              <th class="col-bim-header">4º Bim</th>
+            </tr>
+          </thead>
+          <tbody>
       `;
 
       if (itens.length === 0) {
-        sessoesHtml += `<div class="a4-item"><span class="a4-item-perg">Sem registros nesta sessão.</span></div>`;
+        tabelasHtml += `
+          <tr>
+            <td colspan="5" style="text-align:center; color:#64748b;">Nenhuma pergunta cadastrada para esta disciplina.</td>
+          </tr>
+        `;
       } else {
         itens.forEach((item, idx) => {
-          sessoesHtml += `
-            <div class="a4-item">
-              <div class="a4-item-perg">${idx + 1}. ${item.pergunta}</div>
-              <div class="a4-item-resp">Resposta: ${item.resposta}</div>
-            </div>
+          const r1 = item.respostas['1º Bimestre'] || '-';
+          const r2 = item.respostas['2º Bimestre'] || '-';
+          const r3 = item.respostas['3º Bimestre'] || '-';
+          const r4 = item.respostas['4º Bimestre'] || '-';
+
+          tabelasHtml += `
+            <tr>
+              <td class="col-perg">${idx + 1}. ${item.pergunta}</td>
+              <td class="col-bim">${r1}</td>
+              <td class="col-bim">${r2}</td>
+              <td class="col-bim">${r3}</td>
+              <td class="col-bim">${r4}</td>
+            </tr>
           `;
         });
       }
 
-      sessoesHtml += `</div></div>`;
+      tabelasHtml += `</tbody></table>`;
     });
+
+    // Monta as observações dos bimestres preenchidos
+    const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
+    let obsHtml = '';
+    listaBimestres.forEach(bim => {
+      if (observacoes && observacoes[bim]) {
+        obsHtml += `
+          <div class="a4-obs-item">
+            <strong>${bim}:</strong>
+            <div class="a4-obs-conteudo">${observacoes[bim]}</div>
+          </div>
+        `;
+      }
+    });
+
+    if (!obsHtml) {
+      obsHtml = `<div class="a4-obs-conteudo">Nenhuma observação registrada.</div>`;
+    }
 
     areaA4.innerHTML = `
       <!-- CABEÇALHO DE 4CM NO TOPO DA PÁGINA A4 -->
@@ -1325,8 +1357,7 @@
             <div class="cabecalho-a4-sub">Ficha Individual de Acompanhamento Pedagógico</div>
           </div>
           <div class="cabecalho-a4-topo-dir">
-            <strong>${meta.bimestre}</strong><br>
-            <span>Data: ${meta.data}</span>
+            <span>Emissão: ${meta.data}</span>
           </div>
         </div>
         <div class="cabecalho-a4-dados">
@@ -1337,13 +1368,13 @@
         </div>
       </header>
 
-      <!-- AS 3 SESSÕES DE DISCIPLINAS (EMPILHADAS UMA EMBAIXO DA OUTRA) -->
-      ${sessoesHtml}
+      <!-- TABELAS DAS 3 DISCIPLINAS COM COLUNAS 1º, 2º, 3º E 4º BIMESTRE -->
+      ${tabelasHtml}
 
       <!-- BOX DE INFORMAÇÕES / OBSERVAÇÕES DO PROFESSOR -->
       <div class="a4-obs-box">
         <strong>Informações e Observações do(a) Professor(a):</strong>
-        <div class="a4-obs-conteudo">${observacao ? observacao : 'Nenhuma observação registrada.'}</div>
+        ${obsHtml}
       </div>
 
       <!-- ASSINATURAS -->
