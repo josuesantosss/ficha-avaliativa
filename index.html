@@ -26,13 +26,16 @@
       --shadow: 0 10px 25px -5px rgba(0, 20, 40, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
       --radius-card: 28px;
       --radius-element: 16px;
+      --green: #2e7d32;
+      --yellow: #f9a825;
+      --red: #c62828;
     }
 
     body {
       background: linear-gradient(145deg, #e2ecf5 0%, #d0e0ed 100%);
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       padding: 16px;
     }
@@ -40,7 +43,7 @@
     /* ===== CONTAINER PRINCIPAL ===== */
     .app-container {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       background: var(--card-bg);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow);
@@ -68,6 +71,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .school-header h1 span {
@@ -96,7 +100,6 @@
       display: flex;
       flex-direction: column;
       gap: 22px;
-      transition: opacity 0.25s ease;
     }
 
     .login-view h2 {
@@ -127,11 +130,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .cpf-field label i {
-      font-style: normal;
-      font-size: 1.2rem;
     }
 
     .cpf-input-wrapper {
@@ -200,7 +198,7 @@
     .sala-view {
       display: none;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
     }
 
     .professor-bar {
@@ -210,7 +208,6 @@
       background: #eaf1f9;
       padding: 14px 18px;
       border-radius: 20px;
-      margin-bottom: 4px;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -248,10 +245,6 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.1);
     }
 
-    .sala-badge i {
-      font-style: normal;
-    }
-
     .logout-btn {
       background: transparent;
       border: 2px solid var(--border-light);
@@ -277,112 +270,161 @@
       transform: scale(0.96);
     }
 
-    /* ---- PERGUNTAS ---- */
-    .perguntas-container {
+    /* ---- SELEÇÃO DE ALUNO ---- */
+    .aluno-selector {
+      background: #fff8e7;
+      border: 2px solid var(--accent-soft);
+      border-radius: var(--radius-element);
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 8px;
     }
 
-    .pergunta-card {
-      background: var(--bg-light);
-      border-radius: var(--radius-element);
-      padding: 18px 18px 20px;
-      transition: all 0.1s;
-      border: 1px solid rgba(255,255,255,0.7);
-    }
-
-    .pergunta-card label {
-      display: block;
+    .aluno-selector label {
       font-weight: 600;
-      color: var(--text-dark);
-      font-size: 1.02rem;
-      margin-bottom: 14px;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-    }
-
-    .pergunta-card label .num {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      margin-right: 8px;
-      letter-spacing: 0.3px;
-    }
-
-    /* Estilo dos inputs de resposta */
-    .resposta-group {
+      color: var(--primary);
+      font-size: 0.95rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      align-items: center;
-    }
-
-    .resposta-group input[type="radio"] {
-      display: none;
-    }
-
-    .resposta-group label {
-      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: white;
-      padding: 10px 18px;
-      border-radius: 60px;
-      border: 1.5px solid var(--border-light);
-      font-weight: 500;
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      cursor: pointer;
-      transition: all 0.15s;
-      margin-bottom: 0;
-      flex: 1 0 auto;
-      justify-content: center;
-      min-width: 100px;
     }
 
-    .resposta-group input[type="radio"]:checked + label {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: white;
-      font-weight: 600;
-      box-shadow: 0 4px 10px rgba(30, 74, 107, 0.25);
-    }
-
-    .resposta-group input[type="radio"]:hover + label {
-      background: #e3edf7;
-      border-color: var(--primary-light);
-    }
-
-    .resposta-group input[type="radio"]:checked:hover + label {
-      background: var(--primary);
-      color: white;
-    }
-
-    /* Campo de texto (caso exista) */
-    .campo-texto {
+    .aluno-selector select {
       width: 100%;
       padding: 14px 16px;
-      border: 1.5px solid var(--border-light);
-      border-radius: 20px;
-      font-size: 0.98rem;
+      border-radius: 14px;
+      border: 2px solid var(--border-light);
       background: white;
-      resize: vertical;
-      transition: border 0.15s, box-shadow 0.15s;
-      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e4a6b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 44px;
     }
 
-    .campo-texto:focus {
+    .aluno-selector select:focus {
       outline: none;
       border-color: var(--primary-light);
       box-shadow: 0 0 0 4px rgba(44, 107, 143, 0.15);
     }
 
-    /* Botão de enviar respostas */
+    /* ---- ÁREAS DE CONHECIMENTO ---- */
+    .perguntas-container {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .area-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .area-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 8px 4px 8px 14px;
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(90deg, #eef4fa 0%, transparent 90%);
+      border-radius: 0 10px 10px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .pergunta-card {
+      background: var(--bg-light);
+      border-radius: var(--radius-element);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .pergunta-card .pergunta-texto {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 0.96rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .pergunta-card .pergunta-texto .num {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      border-radius: 30px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      margin-right: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .resposta-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-light);
+      background: white;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231e4a6b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    .resposta-select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(44, 107, 143, 0.15);
+    }
+
+    .resposta-select.opcao-S {
+      color: var(--green);
+      border-color: #a5d6a7;
+      background-color: #f1f8f1;
+    }
+    .resposta-select.opcao-AV {
+      color: var(--yellow);
+      border-color: #ffe082;
+      background-color: #fffbf0;
+    }
+    .resposta-select.opcao-NT {
+      color: var(--red);
+      border-color: #ef9a9a;
+      background-color: #fdf3f3;
+    }
+
+    .legenda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      padding: 10px 14px;
+      background: #f0f5fa;
+      border-radius: 14px;
+      justify-content: center;
+    }
+    .legenda span { display: inline-flex; align-items: center; gap: 4px; }
+    .legenda b { font-weight: 700; }
+    .legenda .s { color: var(--green); }
+    .legenda .av { color: var(--yellow); }
+    .legenda .nt { color: var(--red); }
+
     .btn-enviar {
       background: var(--accent);
       color: var(--primary);
@@ -403,16 +445,9 @@
       gap: 8px;
     }
 
-    .btn-enviar:hover {
-      background: #f5c15c;
-      box-shadow: 0 10px 22px -6px rgba(243, 179, 61, 0.7);
-    }
+    .btn-enviar:hover { background: #f5c15c; }
+    .btn-enviar:active { transform: scale(0.98); }
 
-    .btn-enviar:active {
-      transform: scale(0.98);
-    }
-
-    /* Feedback de envio */
     .feedback-msg {
       background: #dff0e0;
       color: #1a5a2e;
@@ -423,22 +458,14 @@
       font-size: 0.95rem;
       border: 1px solid #b6dab6;
       display: none;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     /* ===== RESPONSIVIDADE FINA ===== */
     @media (max-width: 420px) {
-      .school-header h1 {
-        font-size: 1.4rem;
-        flex-wrap: wrap;
-      }
-      .school-header h1 span {
-        font-size: 0.75rem;
-        padding: 2px 10px;
-      }
-      .dynamic-content {
-        padding: 20px 16px 22px;
-      }
+      .school-header h1 { font-size: 1.4rem; }
+      .school-header h1 span { font-size: 0.75rem; padding: 2px 10px; }
+      .dynamic-content { padding: 20px 16px 22px; }
       .cpf-input-wrapper {
         flex-wrap: wrap;
         background: transparent;
@@ -455,33 +482,14 @@
         border-color: var(--primary-light);
         background: white;
       }
-      .cpf-input-wrapper button {
-        width: 100%;
-        margin: 0;
-      }
-      .resposta-group label {
-        min-width: 80px;
-        padding: 9px 12px;
-        font-size: 0.9rem;
-      }
-      .professor-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .sala-badge {
-        align-self: flex-start;
-      }
-    }
-
-    /* util */
-    .hidden {
-      display: none !important;
+      .cpf-input-wrapper button { width: 100%; margin: 0; }
+      .professor-bar { flex-direction: column; align-items: flex-start; }
+      .sala-badge { align-self: flex-start; }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- CABEÇALHO FIXO -->
     <header class="school-header">
       <h1>
         📚 Escola Municipal
@@ -490,94 +498,62 @@
       <p>EMEF Prof. João Ferreira · Rede Municipal</p>
     </header>
 
-    <!-- CONTEÚDO DINÂMICO -->
     <div class="dynamic-content">
-      <!-- TELA DE LOGIN (visível inicialmente) -->
+      <!-- TELA DE LOGIN -->
       <div id="loginView" class="login-view">
         <h2>
           Acesse sua sala
           <small>Use o CPF para entrar</small>
         </h2>
         <div class="cpf-field">
-          <label for="cpfInput">
-            <i>🆔</i> CPF do professor
-          </label>
+          <label for="cpfInput">🆔 CPF do professor</label>
           <div class="cpf-input-wrapper">
             <input type="text" id="cpfInput" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" autocomplete="off">
             <button id="btnEntrar">Entrar</button>
           </div>
         </div>
         <div class="login-hint">
-          ⚡ Digite seu CPF (somente números) para visualizar a sala e responder às perguntas.
+          ⚡ Digite seu CPF (somente números) para visualizar a sala e responder às perguntas.<br>
+          <strong>CPF de teste: 123.456.789-01</strong>
         </div>
       </div>
 
-      <!-- TELA DA SALA (aparece após login) -->
+      <!-- TELA DA SALA -->
       <div id="salaView" class="sala-view">
-        <!-- Barra do professor com nome e sala -->
         <div class="professor-bar">
           <div class="professor-info">
             <span class="label">Professor(a)</span>
             <span class="nome-prof" id="nomeProfessor">Carregando...</span>
           </div>
-          <div class="sala-badge">
-            <i>🏫</i> <span id="salaInfo">Sala 3º Ano B</span>
-          </div>
-          <button class="logout-btn" id="btnLogout">
-            <span>⏻</span> Sair
-          </button>
+          <div class="sala-badge">🏫 <span id="salaInfo">Sala</span></div>
+          <button class="logout-btn" id="btnLogout"><span>⏻</span> Sair</button>
         </div>
 
-        <!-- PERGUNTAS PRÉ-MONTADAS (SERÃO SUBSTITUÍDAS PELO GOOGLE PLANILHAS) -->
+        <!-- Seletor de aluno -->
+        <div class="aluno-selector">
+          <label for="alunoSelect">👦 Selecione o aluno</label>
+          <select id="alunoSelect">
+            <option value="" selected disabled>— Escolha um aluno —</option>
+            <!-- Preenchido dinamicamente via JS -->
+          </select>
+        </div>
+
+        <!-- Legenda de respostas -->
+        <div class="legenda">
+          <span><b class="s">S</b> = Sim / Sim, desenvolveu</span>
+          <span><b class="av">AV</b> = Às Vezes / Parcialmente</span>
+          <span><b class="nt">NT</b> = Não / Não desenvolveu</span>
+        </div>
+
+        <!-- Áreas e perguntas -->
         <div class="perguntas-container" id="perguntasContainer">
-          <!-- Pergunta 1 - múltipla escolha -->
-          <div class="pergunta-card" data-pergunta-id="1">
-            <label>
-              <span class="num">1</span> Como você avalia a participação da turma nesta semana?
-            </label>
-            <div class="resposta-group">
-              <input type="radio" name="pergunta1" id="p1_otimo" value="Ótimo">
-              <label for="p1_otimo">Ótimo</label>
-              <input type="radio" name="pergunta1" id="p1_bom" value="Bom">
-              <label for="p1_bom">Bom</label>
-              <input type="radio" name="pergunta1" id="p1_regular" value="Regular">
-              <label for="p1_regular">Regular</label>
-              <input type="radio" name="pergunta1" id="p1_ruim" value="Ruim">
-              <label for="p1_ruim">Ruim</label>
-            </div>
-          </div>
-
-          <!-- Pergunta 2 - múltipla escolha -->
-          <div class="pergunta-card" data-pergunta-id="2">
-            <label>
-              <span class="num">2</span> Os alunos entregaram as atividades propostas?
-            </label>
-            <div class="resposta-group">
-              <input type="radio" name="pergunta2" id="p2_todos" value="Todos">
-              <label for="p2_todos">Todos</label>
-              <input type="radio" name="pergunta2" id="p2_maioria" value="Maioria">
-              <label for="p2_maioria">Maioria</label>
-              <input type="radio" name="pergunta2" id="p2_metade" value="Metade">
-              <label for="p2_metade">Metade</label>
-              <input type="radio" name="pergunta2" id="p2_poucos" value="Poucos">
-              <label for="p2_poucos">Poucos</label>
-            </div>
-          </div>
-
-          <!-- Pergunta 3 - texto (opcional, para variedade) -->
-          <div class="pergunta-card" data-pergunta-id="3">
-            <label>
-              <span class="num">3</span> Observações ou necessidades da sala (opcional):
-            </label>
-            <textarea class="campo-texto" name="pergunta3" id="p3_texto" rows="3" placeholder="Escreva aqui..."></textarea>
-          </div>
-
-          <!-- Botão de enviar -->
-          <button class="btn-enviar" id="btnEnviarRespostas">
-            <span>✏️</span> Enviar respostas
-          </button>
-          <div class="feedback-msg" id="feedbackMsg">✅ Respostas enviadas com sucesso! (simulação)</div>
+          <!-- Preenchido dinamicamente via JS -->
         </div>
+
+        <button class="btn-enviar" id="btnEnviarRespostas">
+          <span>✏️</span> Enviar avaliação
+        </button>
+        <div class="feedback-msg" id="feedbackMsg"></div>
       </div>
     </div>
   </div>
@@ -585,31 +561,61 @@
   <script>
     (function() {
       // ============================================================
-      //  DADOS SIMULADOS (POSTERIORMENTE VIRÃO DO GOOGLE PLANILHAS)
+      //  DADOS — futuramente virão do Google Planilhas
       // ============================================================
+
+      // Professores (mock)
       const professoresMock = {
-        // CPF formatado ou apenas números? Vamos normalizar para somente dígitos.
-        '12345678901': {
-          nome: 'Ana Paula Ribeiro',
-          sala: '3º Ano B',
-          disciplina: 'Polivalente'
-        },
-        '98765432100': {
-          nome: 'Carlos Eduardo Mendes',
-          sala: '5º Ano A',
-          disciplina: 'Matemática'
-        },
-        '11122233344': {
-          nome: 'Juliana Santos',
-          sala: '2º Ano C',
-          disciplina: 'Alfabetização'
-        }
+        '12345678901': { nome: 'Ana Paula Ribeiro', sala: '3º Ano B' },
+        '98765432100': { nome: 'Carlos Eduardo Mendes', sala: '5º Ano A' },
+        '11122233344': { nome: 'Juliana Santos', sala: '2º Ano C' }
       };
 
-      // CPF de teste adicional para facilitar: '12345678901'
-      // ============================================================
+      // Lista de alunos (mock) — posteriormente virá da planilha
+      const alunosMock = [
+        'Alice Ferreira Lima',
+        'Bruno Costa Almeida',
+        'Carla Souza Nogueira',
+        'Daniel Oliveira Santos',
+        'Eduarda Martins Rocha',
+        'Felipe Andrade Pereira',
+        'Gabriela Rodrigues Silva',
+        'Henrique Barbosa Melo',
+        'Isabela Cardoso Reis',
+        'João Pedro Araújo'
+      ];
 
-      // Elementos DOM
+      // Perguntas agrupadas por área — posteriormente virão da planilha
+      const areasMock = [
+        {
+          area: 'Língua Portuguesa (Alfabetização e Letramento)',
+          perguntas: [
+            'Lê diferentes gêneros textuais com autonomia, entonação e ritmo.',
+            'Localiza informações explícitas e implícitas em textos lidos.',
+            'Produz textos estruturados, atentando-se à ortografia e pontuação.'
+          ]
+        },
+        {
+          area: 'Matemática',
+          perguntas: [
+            'Domina os fatos básicos da adição, subtração e multiplicação.',
+            'Resolve situações-problema envolvendo as quatro operações fundamentais.',
+            'Compreende noções de medidas (tempo, comprimento, massa e capacidade).'
+          ]
+        },
+        {
+          area: 'Aspectos Socioemocionais e Atitudinais',
+          perguntas: [
+            'Demonstra responsabilidade com prazos e entregas de trabalhos.',
+            'Trabalha bem em grupo, respeitando diferentes pontos de vista.',
+            'Apresenta postura investigativa e curiosidade em Ciências, História e Geografia.'
+          ]
+        }
+      ];
+
+      // ============================================================
+      //  ELEMENTOS DOM
+      // ============================================================
       const loginView = document.getElementById('loginView');
       const salaView = document.getElementById('salaView');
       const cpfInput = document.getElementById('cpfInput');
@@ -620,67 +626,109 @@
       const btnEnviarRespostas = document.getElementById('btnEnviarRespostas');
       const feedbackMsg = document.getElementById('feedbackMsg');
       const perguntasContainer = document.getElementById('perguntasContainer');
+      const alunoSelect = document.getElementById('alunoSelect');
 
-      // Variável para armazenar dados do professor logado
       let professorAtual = null;
+      let perguntaContador = 0;
 
-      // ---------- FUNÇÕES AUXILIARES ----------
-      function limparCPF(cpf) {
-        return cpf.replace(/\D/g, '');
+      // ============================================================
+      //  FUNÇÕES
+      // ============================================================
+      function limparCPF(cpf) { return cpf.replace(/\D/g, ''); }
+      function cpfValido(cpf) { return limparCPF(cpf).length === 11; }
+
+      // Preenche o select de alunos
+      function preencherAlunos(alunos) {
+        alunoSelect.innerHTML = '<option value="" selected disabled>— Escolha um aluno —</option>';
+        alunos.forEach((nome, i) => {
+          const opt = document.createElement('option');
+          opt.value = nome;
+          opt.textContent = nome;
+          alunoSelect.appendChild(opt);
+        });
       }
 
-      // Formata CPF para exibição (opcional)
-      function formatarCPF(cpf) {
-        const numeros = limparCPF(cpf);
-        if (numeros.length <= 11) {
-          return numeros
-            .replace(/(\d{3})(\d)/, '$1.$2')
-            .replace(/(\d{3})(\d)/, '$1.$2')
-            .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-        }
-        return cpf;
+      // Renderiza as áreas e perguntas com dropdown S/AV/NT
+      function renderizarPerguntas(areas) {
+        perguntasContainer.innerHTML = '';
+        perguntaContador = 0;
+
+        areas.forEach(areaObj => {
+          // Bloco da área
+          const areaBlock = document.createElement('div');
+          areaBlock.className = 'area-block';
+
+          const areaTitle = document.createElement('h3');
+          areaTitle.className = 'area-title';
+          areaTitle.textContent = areaObj.area;
+          areaBlock.appendChild(areaTitle);
+
+          // Perguntas da área
+          areaObj.perguntas.forEach(textoPergunta => {
+            perguntaContador++;
+            const card = document.createElement('div');
+            card.className = 'pergunta-card';
+
+            const texto = document.createElement('div');
+            texto.className = 'pergunta-texto';
+            texto.innerHTML = `<span class="num">${perguntaContador}</span> ${textoPergunta}`;
+
+            const select = document.createElement('select');
+            select.className = 'resposta-select';
+            select.dataset.perguntaId = perguntaContador;
+            select.dataset.area = areaObj.area;
+            select.dataset.texto = textoPergunta;
+            select.innerHTML = `
+              <option value="" selected disabled>— Selecione —</option>
+              <option value="S">S — Sim</option>
+              <option value="AV">AV — Às Vezes</option>
+              <option value="NT">NT — Não</option>
+            `;
+
+            // Colore a select conforme escolha
+            select.addEventListener('change', (e) => {
+              select.classList.remove('opcao-S', 'opcao-AV', 'opcao-NT');
+              if (e.target.value === 'S') select.classList.add('opcao-S');
+              if (e.target.value === 'AV') select.classList.add('opcao-AV');
+              if (e.target.value === 'NT') select.classList.add('opcao-NT');
+            });
+
+            card.appendChild(texto);
+            card.appendChild(select);
+            areaBlock.appendChild(card);
+          });
+
+          perguntasContainer.appendChild(areaBlock);
+        });
       }
 
-      // Valida CPF (apenas formato básico: 11 dígitos)
-      function cpfValido(cpf) {
-        const numeros = limparCPF(cpf);
-        return numeros.length === 11;
-      }
-
-      // Mostra a sala (esconde login)
       function mostrarSala(professor) {
         professorAtual = professor;
         nomeProfessorSpan.textContent = professor.nome;
         salaInfoSpan.textContent = professor.sala;
         loginView.style.display = 'none';
         salaView.style.display = 'flex';
-        // Limpa feedback antigo
         feedbackMsg.style.display = 'none';
-        // Opcional: recarregar perguntas do Google Planilhas (mock estático por enquanto)
+
+        // Preenche alunos e perguntas (mock — posteriormente via planilha)
+        preencherAlunos(alunosMock);
+        renderizarPerguntas(areasMock);
       }
 
-      // Mostra o login (esconde sala)
       function mostrarLogin() {
         professorAtual = null;
         salaView.style.display = 'none';
         loginView.style.display = 'flex';
         cpfInput.value = '';
         cpfInput.focus();
-        // resetar feedback e possíveis respostas? (não obrigatório)
         feedbackMsg.style.display = 'none';
+        alunoSelect.value = '';
       }
 
-      // Valida e realiza login
       function fazerLogin() {
         const cpfDigitado = cpfInput.value.trim();
-        if (!cpfDigitado) {
-          alert('Por favor, informe o CPF.');
-          return;
-        }
-        if (!cpfValido(cpfDigitado)) {
-          alert('CPF inválido. Digite os 11 números.');
-          return;
-        }
+        if (!cpfDigitado) { alert('Por favor, informe o CPF.'); return; }
+        if (!cpfValido(cpfDigitado)) { alert('CPF inválido. Digite os 11 números.'); return; }
 
         const cpfNumerico = limparCPF(cpfDigitado);
         const professor = professoresMock[cpfNumerico];
@@ -688,48 +736,35 @@
         if (professor) {
           mostrarSala(professor);
         } else {
-          alert('CPF não encontrado. Verifique e tente novamente.\n\nDica: use 123.456.789-01 (CPF de teste)');
+          alert('CPF não encontrado.\n\nDica: use 123.456.789-01 (CPF de teste)');
           cpfInput.value = '';
           cpfInput.focus();
         }
       }
 
-      // ---------- EVENTOS ----------
-      // Login ao clicar no botão
+      // ============================================================
+      //  EVENTOS
+      // ============================================================
       btnEntrar.addEventListener('click', fazerLogin);
-
-      // Login ao pressionar Enter no input
       cpfInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          fazerLogin();
-        }
+        if (e.key === 'Enter') { e.preventDefault(); fazerLogin(); }
       });
 
-      // Máscara de CPF simples (opcional, apenas para digitação)
+      // Máscara CPF
       cpfInput.addEventListener('input', (e) => {
-        let value = e.target.value.replace(/\D/g, '');
-        if (value.length > 11) value = value.slice(0, 11);
-        if (value.length >= 4) {
-          value = value.replace(/(\d{3})(\d)/, '$1.$2');
-        }
-        if (value.length >= 8) {
-          value = value.replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
-        }
-        if (value.length >= 12) {
-          value = value.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/, '$1.$2.$3-$4');
-        }
-        e.target.value = value;
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 11) v = v.slice(0, 11);
+        if (v.length >= 4) v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        if (v.length >= 8) v = v.replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
+        if (v.length >= 12) v = v.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/, '$1.$2.$3-$4');
+        e.target.value = v;
       });
 
-      // Logout
       btnLogout.addEventListener('click', () => {
-        if (confirm('Sair da sala do professor?')) {
-          mostrarLogin();
-        }
+        if (confirm('Sair da sala do professor?')) mostrarLogin();
       });
 
-      // Envio de respostas (simulação — futuro integração com Google Planilhas)
+      // Envio
       btnEnviarRespostas.addEventListener('click', () => {
         if (!professorAtual) {
           alert('Sessão expirada. Faça login novamente.');
@@ -737,68 +772,76 @@
           return;
         }
 
-        // Coletar respostas (exemplo simples)
-        const respostas = {};
-        // Pergunta 1 (radio)
-        const p1Selecionado = document.querySelector('input[name="pergunta1"]:checked');
-        respostas.pergunta1 = p1Selecionado ? p1Selecionado.value : null;
-        // Pergunta 2 (radio)
-        const p2Selecionado = document.querySelector('input[name="pergunta2"]:checked');
-        respostas.pergunta2 = p2Selecionado ? p2Selecionado.value : null;
-        // Pergunta 3 (texto)
-        const p3Texto = document.getElementById('p3_texto');
-        respostas.pergunta3 = p3Texto ? p3Texto.value : '';
-
-        // Validação simples: exigir pelo menos as duas primeiras respostas? (Opcional)
-        if (!respostas.pergunta1 || !respostas.pergunta2) {
-          alert('Por favor, responda as perguntas 1 e 2 antes de enviar.');
+        const aluno = alunoSelect.value;
+        if (!aluno) {
+          alert('Por favor, selecione um aluno antes de enviar.');
+          alunoSelect.focus();
           return;
         }
 
-        // Aqui futuramente enviar para o Google Sheets via fetch
-        console.log('Respostas a enviar:', {
-          professor: professorAtual.nome,
-          sala: professorAtual.sala,
-          cpf: '***', // omitir
-          respostas: respostas,
-          timestamp: new Date().toISOString()
+        // Coleta todas as respostas
+        const selects = perguntasContainer.querySelectorAll('.resposta-select');
+        const respostas = [];
+        let todasRespondidas = true;
+
+        selects.forEach(sel => {
+          if (!sel.value) {
+            todasRespondidas = false;
+            sel.style.borderColor = '#ef9a9a';
+          } else {
+            sel.style.borderColor = '';
+            respostas.push({
+              area: sel.dataset.area,
+              pergunta: sel.dataset.texto,
+              resposta: sel.value
+            });
+          }
         });
 
-        // Exibir feedback
+        if (!todasRespondidas) {
+          alert('Por favor, responda TODAS as perguntas antes de enviar.');
+          return;
+        }
+
+        // Payload (aqui futuramente será enviado ao Google Sheets via fetch)
+        const payload = {
+          professor: professorAtual.nome,
+          sala: professorAtual.sala,
+          aluno: aluno,
+          respostas: respostas,
+          timestamp: new Date().toISOString()
+        };
+
+        console.log('Payload de envio (futuro Google Planilhas):', payload);
+
+        // Feedback
         feedbackMsg.style.display = 'block';
-        feedbackMsg.textContent = `✅ Respostas enviadas com sucesso! (${professorAtual.nome} · ${professorAtual.sala})`;
-
-        // Esconder feedback após 4 segundos
-        setTimeout(() => {
-          feedbackMsg.style.display = 'none';
-        }, 4000);
-
-        // (Opcional) desmarcar respostas? Deixar como está para conferência.
+        feedbackMsg.textContent = `✅ Avaliação de "${aluno}" enviada com sucesso!`;
+        setTimeout(() => { feedbackMsg.style.display = 'none'; }, 4500);
       });
 
-      // ---------- INICIALIZAÇÃO ----------
-      // Garantir que a tela de login comece visível
+      // ============================================================
+      //  INICIALIZAÇÃO
+      // ============================================================
       mostrarLogin();
 
-      // Foco inicial no campo CPF
-      window.addEventListener('load', () => {
-        cpfInput.focus();
-      });
-
-      // ---------- PREPARAÇÃO PARA DADOS DINÂMICOS DO GOOGLE PLANILHAS ----------
-      // Função que poderá ser chamada depois para renderizar perguntas a partir de JSON
-      // Exemplo: window.renderizarPerguntas = function(perguntasArray) { ... }
-      // Mas mantemos o mock atual como fallback.
+      // API pública para futura integração com Google Planilhas
       window.escolaMunicipal = {
-        // Future: carregar perguntas da planilha
-        setPerguntas: function(perguntas) {
-          if (!Array.isArray(perguntas) || perguntas.length === 0) return;
-          // Implementação futura: substituir o conteúdo de #perguntasContainer
-          console.log('Função para renderizar perguntas dinâmicas (Google Planilhas)');
-          // Esta função será preenchida posteriormente
+        setAlunos: function(alunos) {
+          if (Array.isArray(alunos) && alunos.length) {
+            preencherAlunos(alunos);
+          }
         },
-        // Dados de professores mock (pode ser substituído)
-        professores: professoresMock
+        setPerguntas: function(areas) {
+          if (Array.isArray(areas) && areas.length) {
+            renderizarPerguntas(areas);
+          }
+        },
+        setProfessores: function(profs) {
+          if (profs && typeof profs === 'object') {
+            Object.assign(professoresMock, profs);
+          }
+        }
       };
     })();
   </script>
