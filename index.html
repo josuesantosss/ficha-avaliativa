@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Pedagógico</title>
   <style>
-    /* ======================================================================
-       BLOCO DE ESTILOS (CSS) - FÁCIL PERSONALIZAÇÃO
-       ====================================================================== */
     :root {
       --primaria: #1e40af;
       --primaria-hover: #1d4ed8;
@@ -60,7 +57,6 @@
     button.secundario { background: #64748b; }
     button.secundario:hover { background: #475569; }
 
-    /* Cabeçalho de Boas-Vindas */
     .header-boas-vindas {
       display: flex;
       justify-content: space-between;
@@ -80,7 +76,6 @@
       text-transform: uppercase;
     }
 
-    /* Blocos de Perguntas (Gestão) */
     .bloco-pergunta {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -99,7 +94,6 @@
       gap: 16px;
     }
 
-    /* Sessões do Professor */
     .sessao-disciplina {
       border-top: 3px solid var(--primaria);
       margin-top: 20px;
@@ -119,9 +113,7 @@
 
 <div class="container">
 
-  <!-- ======================================================================
-       SESSÃO 1: TELA DE LOGIN (CPF)
-       ====================================================================== -->
+  <!-- SESSÃO 1: LOGIN -->
   <section id="tela-login" class="card" style="max-width: 440px; margin: 60px auto;">
     <h2>Acesso ao Sistema</h2>
     <p style="color:#475569; font-size:0.9rem;">Digite seu CPF cadastrado para continuar.</p>
@@ -133,9 +125,7 @@
     <div id="msg-login"></div>
   </section>
 
-  <!-- ======================================================================
-       SESSÃO 2: TELA DE BOAS-VINDAS (COMUM A TODOS OS PERFIS)
-       ====================================================================== -->
+  <!-- SESSÃO 2: BOAS-VINDAS -->
   <section id="tela-boas-vindas" class="card header-boas-vindas oculto">
     <div>
       <span id="bv-cargo" class="badge"></span>
@@ -147,9 +137,7 @@
     </div>
   </section>
 
-  <!-- ======================================================================
-       SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO (CADASTRO DE PERGUNTAS)
-       ====================================================================== -->
+  <!-- SESSÃO 3: PAINEL COORDENAÇÃO / SUPERVISÃO -->
   <section id="painel-gestao" class="card oculto">
     <h2>Cadastro de Perguntas (Coordenação / Supervisão)</h2>
     <p style="color:#475569; font-size:0.9rem;">
@@ -177,16 +165,13 @@
       </div>
     </div>
 
-    <!-- Container onde os 5 blocos de perguntas são gerados dinamicamente -->
     <div id="container-campos-gestao"></div>
 
     <button id="btn-salvar-gestao" onclick="salvarPerguntas()">Salvar Perguntas na Planilha</button>
     <div id="msg-gestao"></div>
   </section>
 
-  <!-- ======================================================================
-       SESSÃO 4: PAINEL PROFESSOR (RESPONDER PERGUNTAS DA SUA SÉRIE)
-       ====================================================================== -->
+  <!-- SESSÃO 4: PAINEL PROFESSOR -->
   <section id="painel-professor" class="card oculto">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <h2 style="margin:0;">Formulário Pedagógico</h2>
@@ -202,7 +187,6 @@
       </div>
     </div>
 
-    <!-- Container onde as 3 sessões com dropdowns serão carregadas -->
     <div id="container-formulario-prof"></div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -215,13 +199,26 @@
 
 <script>
   /* ========================================================================
-     BLOCO JS 1: ESTADO GLOBAL E UTILITÁRIOS
+     COLE AQUI A URL DO SEU APP DA WEB DO GOOGLE APPS SCRIPT (termina em /exec)
+     ======================================================================== */
+  const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
+
+  /* ========================================================================
+     BLOCO JS 1: COMUNICAÇÃO COM A API E UTILITÁRIOS
      ======================================================================== */
   let usuarioLogado = null;
 
+  async function chamarAPI(acao, dados = {}) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ acao, dados })
+    });
+    return await response.json();
+  }
+
   function mostrarMensagem(idElemento, texto, tipo) {
-    const el = document.getElementById(idElemento);
-    el.innerHTML = `<div class="alerta alerta-${tipo}">${texto}</div>`;
+    document.getElementById(idElemento).innerHTML = `<div class="alerta alerta-${tipo}">${texto}</div>`;
   }
 
   function limparMensagem(idElemento) {
@@ -231,7 +228,7 @@
   /* ========================================================================
      BLOCO JS 2: CONTROLE DE LOGIN E NAVEGAÇÃO
      ======================================================================== */
-  function realizarLogin() {
+  async function realizarLogin() {
     const cpf = document.getElementById('input-cpf').value;
     const btn = document.getElementById('btn-entrar');
     limparMensagem('msg-login');
@@ -244,38 +241,30 @@
     btn.disabled = true;
     btn.innerText = 'Verificando...';
 
-    google.script.run
-      .withSuccessHandler(function(res) {
-        btn.disabled = false;
-        btn.innerText = 'Entrar';
-
-        if (!res.sucesso) {
-          mostrarMensagem('msg-login', res.mensagem, 'erro');
-          return;
-        }
-
-        usuarioLogado = res.usuario;
-        abrirSistema();
-      })
-      .withFailureHandler(function(err) {
-        btn.disabled = false;
-        btn.innerText = 'Entrar';
-        mostrarMensagem('msg-login', 'Erro ao conectar: ' + err.message, 'erro');
-      })
-      .autenticarUsuario(cpf);
+    try {
+      const res = await chamarAPI('autenticarUsuario', { cpf });
+      if (!res.sucesso) {
+        mostrarMensagem('msg-login', res.mensagem, 'erro');
+        return;
+      }
+      usuarioLogado = res.usuario;
+      abrirSistema();
+    } catch (err) {
+      mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique a URL.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Entrar';
+    }
   }
 
   function abrirSistema() {
-    // Oculta login e exibe boas-vindas
     document.getElementById('tela-login').classList.add('oculto');
     document.getElementById('tela-boas-vindas').classList.remove('oculto');
 
-    // Preenche dados da Coluna B, C e D
     document.getElementById('bv-cargo').innerText = usuarioLogado.cargo;
     document.getElementById('bv-nome').innerText = usuarioLogado.nome;
     document.getElementById('bv-escola').innerText = usuarioLogado.escola;
 
-    // Direciona para o painel correto conforme o perfil
     if (usuarioLogado.perfil === 'gestao') {
       document.getElementById('painel-gestao').classList.remove('oculto');
       montarCamposGestao();
@@ -284,7 +273,6 @@
       document.getElementById('painel-professor').classList.remove('oculto');
       const selectSerie = document.getElementById('prof-serie');
 
-      // Se a série já estiver cadastrada na Coluna E, seleciona e trava o campo
       if (usuarioLogado.serie && ['1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'].includes(usuarioLogado.serie)) {
         selectSerie.value = usuarioLogado.serie;
         selectSerie.disabled = true;
@@ -306,7 +294,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO (5 PERGUNTAS + 3 BOXES)
+     BLOCO JS 3: PAINEL COORDENAÇÃO E SUPERVISÃO
      ======================================================================== */
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
@@ -337,12 +325,11 @@
     container.innerHTML = html;
   }
 
-  function carregarPerguntasGestao() {
+  async function carregarPerguntasGestao() {
     const serie = document.getElementById('gestao-serie').value;
     const sessao = document.getElementById('gestao-sessao').value;
     limparMensagem('msg-gestao');
 
-    // Limpa os campos antes de carregar
     for (let i = 1; i <= 5; i++) {
       document.getElementById(`perg-${i}`).value = '';
       document.getElementById(`op1-${i}`).value = '';
@@ -350,22 +337,23 @@
       document.getElementById(`op3-${i}`).value = '';
     }
 
-    google.script.run
-      .withSuccessHandler(function(lista) {
-        lista.forEach((item, idx) => {
-          const n = idx + 1;
-          if (n <= 5) {
-            document.getElementById(`perg-${n}`).value = item.pergunta || '';
-            document.getElementById(`op1-${n}`).value = item.op1 || '';
-            document.getElementById(`op2-${n}`).value = item.op2 || '';
-            document.getElementById(`op3-${n}`).value = item.op3 || '';
-          }
-        });
-      })
-      .buscarPerguntasPorSerieESessao(serie, sessao);
+    try {
+      const lista = await chamarAPI('buscarPerguntasPorSerieESessao', { serie, sessao });
+      lista.forEach((item, idx) => {
+        const n = idx + 1;
+        if (n <= 5) {
+          document.getElementById(`perg-${n}`).value = item.pergunta || '';
+          document.getElementById(`op1-${n}`).value = item.op1 || '';
+          document.getElementById(`op2-${n}`).value = item.op2 || '';
+          document.getElementById(`op3-${n}`).value = item.op3 || '';
+        }
+      });
+    } catch (err) {
+      mostrarMensagem('msg-gestao', 'Erro ao carregar perguntas.', 'erro');
+    }
   }
 
-  function salvarPerguntas() {
+  async function salvarPerguntas() {
     const serie = document.getElementById('gestao-serie').value;
     const sessao = document.getElementById('gestao-sessao').value;
     const btn = document.getElementById('btn-salvar-gestao');
@@ -384,78 +372,74 @@
     btn.disabled = true;
     btn.innerText = 'Salvando...';
 
-    google.script.run
-      .withSuccessHandler(function(res) {
-        btn.disabled = false;
-        btn.innerText = 'Salvar Perguntas na Planilha';
-        mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
-      })
-      .withFailureHandler(function(err) {
-        btn.disabled = false;
-        btn.innerText = 'Salvar Perguntas na Planilha';
-        mostrarMensagem('msg-gestao', 'Erro ao salvar: ' + err.message, 'erro');
-      })
-      .salvarPerguntasGestao(serie, sessao, lista);
+    try {
+      const res = await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
+      mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
+    } catch (err) {
+      mostrarMensagem('msg-gestao', 'Erro ao salvar perguntas.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Salvar Perguntas na Planilha';
+    }
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (CARREGAR DROPDOWNS E ENVIAR RESPOSTAS)
+     BLOCO JS 4: PAINEL PROFESSOR
      ======================================================================== */
-  function carregarFormularioProf() {
+  async function carregarFormularioProf() {
     const serie = document.getElementById('prof-serie').value;
     const container = document.getElementById('container-formulario-prof');
     limparMensagem('msg-professor');
     container.innerHTML = '<p>Carregando perguntas da série ' + serie + '...</p>';
 
-    google.script.run
-      .withSuccessHandler(function(estrutura) {
-        let html = '';
-        let totalPerguntas = 0;
+    try {
+      const estrutura = await chamarAPI('carregarFormularioProfessor', { serie });
+      let html = '';
+      let totalPerguntas = 0;
 
-        Object.keys(estrutura).forEach(nomeSessao => {
-          const perguntas = estrutura[nomeSessao];
-          html += `<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`;
+      Object.keys(estrutura).forEach(nomeSessao => {
+        const perguntas = estrutura[nomeSessao];
+        html += `<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`;
 
-          if (perguntas.length === 0) {
-            html += `<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`;
-          } else {
-            perguntas.forEach((p, idx) => {
-              totalPerguntas++;
-              const optionsHtml = p.opcoes
-                .map(op => `<option value="${op}">${op}</option>`)
-                .join('');
+        if (perguntas.length === 0) {
+          html += `<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`;
+        } else {
+          perguntas.forEach((p, idx) => {
+            totalPerguntas++;
+            const optionsHtml = p.opcoes
+              .map(op => `<option value="${op}">${op}</option>`)
+              .join('');
 
-              html += `
-                <div class="bloco-pergunta">
-                  <label>${idx + 1}. ${p.pergunta}</label>
-                  <select class="resposta-prof" data-sessao="${nomeSessao}" data-pergunta="${p.pergunta}">
-                    <option value="">-- Selecione uma resposta --</option>
-                    ${optionsHtml}
-                  </select>
-                </div>
-              `;
-            });
-          }
+            html += `
+              <div class="bloco-pergunta">
+                <label>${idx + 1}. ${p.pergunta}</label>
+                <select class="resposta-prof" data-sessao="${nomeSessao}" data-pergunta="${p.pergunta}">
+                  <option value="">-- Selecione uma resposta --</option>
+                  ${optionsHtml}
+                </select>
+              </div>
+            `;
+          });
+        }
 
-          html += `</div>`;
-        });
+        html += `</div>`;
+      });
 
-        container.innerHTML = html;
-        document.getElementById('btn-enviar-respostas').style.display = totalPerguntas > 0 ? 'inline-block' : 'none';
-      })
-      .carregarFormularioProfessor(serie);
+      container.innerHTML = html;
+      document.getElementById('btn-enviar-respostas').style.display = totalPerguntas > 0 ? 'inline-block' : 'none';
+    } catch (err) {
+      container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar o formulário.</p>';
+    }
   }
 
-  function enviarRespostasProfessor() {
+  async function enviarRespostasProfessor() {
     const serie = document.getElementById('prof-serie').value;
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
 
     selects.forEach(sel => {
-      if (!sel.value) {
-        faltando = true;
-      }
+      if (!sel.value) faltando = true;
       respostas.push({
         sessao: sel.getAttribute('data-sessao'),
         pergunta: sel.getAttribute('data-pergunta'),
@@ -472,18 +456,19 @@
     btn.disabled = true;
     btn.innerText = 'Enviando...';
 
-    google.script.run
-      .withSuccessHandler(function(res) {
-        btn.disabled = false;
-        btn.innerText = 'Enviar Respostas';
-        mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
-      })
-      .withFailureHandler(function(err) {
-        btn.disabled = false;
-        btn.innerText = 'Enviar Respostas';
-        mostrarMensagem('msg-professor', 'Erro ao enviar: ' + err.message, 'erro');
-      })
-      .salvarRespostasProfessor(usuarioLogado, serie, respostas);
+    try {
+      const res = await chamarAPI('salvarRespostasProfessor', {
+        usuario: usuarioLogado,
+        serie,
+        respostas
+      });
+      mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
+    } catch (err) {
+      mostrarMensagem('msg-professor', 'Erro ao enviar respostas.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Enviar Respostas';
+    }
   }
 </script>
 
