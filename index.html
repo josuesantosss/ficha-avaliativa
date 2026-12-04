@@ -79,7 +79,81 @@
     button.trocar-escola:hover { background: #0369a1; }
 
     /* ======================================================================
-       POPUP DE SELEÇÃO DE ESCOLA / SALA (APENAS PROFESSORES COM +1 SALA)
+       CONTROLE DE BIMESTRES (SUPERVISÃO) + AVISO DE BLOQUEIO (PROFESSOR)
+       ====================================================================== */
+    .box-controle-bimestres {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .grid-bimestres-controle {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .card-bimestre-status {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status-liberado {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .status-travado {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    button.btn-travar {
+      background: #dc2626;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    button.btn-travar:hover { background: #b91c1c; }
+    button.btn-liberar {
+      background: #15803d;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    button.btn-liberar:hover { background: #166534; }
+
+    .aviso-bimestre-travado {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 5px solid #dc2626;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .editor-conteudo.bloqueado-visual {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* ======================================================================
+       POPUP MODAL: ESCOLHA DE ESCOLA/SALA (APENAS PROFESSORES COM +1 SALA)
        ====================================================================== */
     .modal-overlay {
       position: fixed;
@@ -318,7 +392,7 @@
       cursor: pointer;
       min-width: 36px;
     }
-    .btn-format:hover {
+    .btn-format:hover:not(:disabled) {
       background: #eff6ff;
       border-color: var(--primaria);
       color: var(--primaria);
@@ -344,13 +418,8 @@
       color: #94a3b8;
       pointer-events: none;
     }
-    .editor-conteudo ul {
-      margin: 5px 0;
-      padding-left: 22px;
-    }
-    .editor-conteudo li {
-      margin-bottom: 2px;
-    }
+    .editor-conteudo ul { margin: 5px 0; padding-left: 22px; }
+    .editor-conteudo li { margin-bottom: 2px; }
     .contador-regressivo {
       text-align: right;
       font-size: 0.78rem;
@@ -853,10 +922,22 @@
   </nav>
 
   <!-- ======================================================================
-       SESSÃO 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS POR SÉRIE)
+       SESSÃO 3A: PAINEL SUPERVISÃO (LIBERAÇÃO DE BIMESTRES + PERGUNTAS)
        ====================================================================== -->
   <section id="painel-supervisao" class="card oculto no-print">
-    <h2>Painel da Supervisão — Cadastro de Perguntas por Série</h2>
+    <h2>Painel da Supervisão</h2>
+
+    <!-- Controle para Liberar / Travar os Bimestres para todos os professores -->
+    <div class="box-controle-bimestres">
+      <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
+      <p style="margin: 0; color: #475569; font-size: 0.88rem;">
+        Ao travar ou liberar um bimestre, a regra aplica-se imediatamente a todos os professores (perguntas e caixas de observações).
+      </p>
+      <div id="grid-bimestres-supervisao" class="grid-bimestres-controle"></div>
+      <div id="msg-bimestres-supervisao"></div>
+    </div>
+
+    <h3>Cadastro de Perguntas por Série</h3>
     <p style="color:#475569; font-size:0.9rem;">
       Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores de todas as escolas.
     </p>
@@ -916,7 +997,7 @@
 
       <div>
         <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre das Respostas:</label>
-        <select id="prof-bimestre" onchange="atualizarDestaqueAluno()" style="margin-bottom: 0;">
+        <select id="prof-bimestre" onchange="aoMudarBimestreProfessor()" style="margin-bottom: 0;">
           <option value="1º Bimestre">1º Bimestre</option>
           <option value="2º Bimestre">2º Bimestre</option>
           <option value="3º Bimestre">3º Bimestre</option>
@@ -931,6 +1012,8 @@
         </select>
       </div>
     </div>
+
+    <div id="aviso-bimestre-bloqueado" class="aviso-bimestre-travado oculto"></div>
 
     <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
       <div>
@@ -1026,10 +1109,17 @@
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
   const MAX_CHARS_OBS = 600;
   const ALERTA_CHARS_RESTANTES = 20;
+  const LISTA_BIMESTRES = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
 
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
+  let statusBimestresGlobal = {
+    '1º Bimestre': true,
+    '2º Bimestre': true,
+    '3º Bimestre': true,
+    '4º Bimestre': true
+  };
 
   const cacheAPI = {
     perguntas: {},
@@ -1196,7 +1286,6 @@
     document.getElementById('bv-escola').innerText = usuarioLogado.escola;
     fecharModalSelecaoEscola();
 
-    // Limpa estado anterior da tela para carregar a escola/sala escolhida
     limparCaixasObservacoes();
     document.getElementById('banner-aluno-selecionado').classList.add('oculto');
     document.getElementById('area-impressao-a4').classList.add('oculto');
@@ -1264,12 +1353,13 @@
     alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
 
     if (usuarioLogado.perfil === 'supervisao') {
-      btnTabPrincipal.innerText = 'Supervisão (Cadastrar Perguntas)';
+      btnTabPrincipal.innerText = 'Supervisão (Bimestres e Perguntas)';
       btnTabConsulta.innerText = 'Consultar / Imprimir Todas as Escolas';
       tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — Rede Completa';
 
       montarCamposGestao();
       await Promise.all([
+        carregarStatusBimestresSupervisao(),
         carregarPerguntasGestao(),
         prepararFiltrosConsulta()
       ]);
@@ -1288,7 +1378,6 @@
       btnTabConsulta.innerText = 'Consultar Bimestres Anteriores';
       tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
 
-      // Se a professora tiver mais de uma sala e ainda não escolheu, abre o popup
       if (professorTemMultiplasSalas(usuarioLogado) && (!restaurandoSessao || !usuarioLogado.selecaoConfirmada)) {
         abrirModalSelecaoEscola(false);
         return;
@@ -1350,6 +1439,7 @@
     document.getElementById('painel-professor').classList.add('oculto');
     document.getElementById('painel-consulta').classList.add('oculto');
     document.getElementById('banner-aluno-selecionado').classList.add('oculto');
+    document.getElementById('aviso-bimestre-bloqueado').classList.add('oculto');
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
     document.getElementById('tela-login').classList.remove('oculto');
@@ -1357,8 +1447,75 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS COM CACHE)
+     BLOCO JS 3A: PAINEL SUPERVISÃO (LIBERAR/TRAVAR BIMESTRES + PERGUNTAS)
      ======================================================================== */
+  function renderizarCardsBimestresSupervisao(statusObj) {
+    statusBimestresGlobal = Object.assign({}, statusBimestresGlobal, statusObj || {});
+    const container = document.getElementById('grid-bimestres-supervisao');
+    if (!container) return;
+
+    container.innerHTML = LISTA_BIMESTRES.map((bim, idx) => {
+      const liberado = statusBimestresGlobal[bim] !== false;
+      const badgeClass = liberado ? 'status-liberado' : 'status-travado';
+      const badgeTexto = liberado ? 'Liberado' : 'Travado';
+      const btnClass = liberado ? 'btn-travar' : 'btn-liberar';
+      const btnTexto = liberado ? 'Travar Bimestre' : 'Liberar Bimestre';
+      const proximoEstado = liberado ? 'false' : 'true';
+
+      return `
+        <div class="card-bimestre-status">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>${bim}</strong>
+            <span class="status-pill ${badgeClass}">${badgeTexto}</span>
+          </div>
+          <button type="button" id="btn-bim-ctrl-${idx}" class="${btnClass}"
+                  onclick="alternarBimestreSupervisao('${bim}', ${proximoEstado}, ${idx})">
+            ${btnTexto}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function carregarStatusBimestresSupervisao() {
+    try {
+      const res = await chamarAPI('obterStatusBimestres');
+      if (res && res.sucesso && res.bimestres) {
+        renderizarCardsBimestresSupervisao(res.bimestres);
+      }
+    } catch (e) {
+      mostrarMensagem('msg-bimestres-supervisao', 'Erro ao consultar status dos bimestres.', 'erro');
+    }
+  }
+
+  async function alternarBimestreSupervisao(bimestre, novoEstadoBool, idxBtn) {
+    limparMensagem('msg-bimestres-supervisao');
+    const btn = document.getElementById(`btn-bim-ctrl-${idxBtn}`);
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Atualizando...';
+    }
+
+    try {
+      const res = await chamarAPI('alternarStatusBimestre', {
+        bimestre: bimestre,
+        liberado: novoEstadoBool,
+        usuarioNome: usuarioLogado ? usuarioLogado.nome : 'Supervisão'
+      });
+
+      if (res && res.sucesso) {
+        renderizarCardsBimestresSupervisao(res.bimestres);
+        mostrarMensagem('msg-bimestres-supervisao', res.mensagem, 'sucesso');
+      } else {
+        mostrarMensagem('msg-bimestres-supervisao', (res && res.mensagem) || 'Erro ao atualizar bimestre.', 'erro');
+      }
+    } catch (err) {
+      mostrarMensagem('msg-bimestres-supervisao', 'Erro ao comunicar com a planilha.', 'erro');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
     if (container.children.length > 0) return;
@@ -1491,7 +1648,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES COM LIMITE E CONTADOR)
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + BLOQUEIO DE PERGUNTAS E OBS)
      ======================================================================== */
   function montarBoxesObservacoes() {
     const container = document.getElementById('grid-boxes-observacoes');
@@ -1500,16 +1657,19 @@
     const boxes = [];
     for (let b = 1; b <= 4; b++) {
       boxes.push(`
-        <div class="box-observacoes-prof">
-          <label for="prof-obs-${b}">${b}º Bimestre:</label>
+        <div id="box-obs-container-${b}" class="box-observacoes-prof">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <label for="prof-obs-${b}" style="margin:0;">${b}º Bimestre:</label>
+            <span id="badge-status-obs-${b}" class="status-pill status-liberado">Liberado</span>
+          </div>
           <div class="editor-toolbar">
-            <button type="button" class="btn-format" title="Negrito"
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Negrito"
                     onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'bold')"><strong>B</strong></button>
-            <button type="button" class="btn-format" title="Itálico"
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Itálico"
                     onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'italic')"><em>I</em></button>
-            <button type="button" class="btn-format" title="Sublinhado"
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Sublinhado"
                     onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'underline')"><u>U</u></button>
-            <button type="button" class="btn-format" title="Tópicos"
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Tópicos"
                     onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'insertUnorderedList')">&bull; Tópicos</button>
           </div>
           <div id="prof-obs-${b}"
@@ -1521,6 +1681,74 @@
       `);
     }
     container.innerHTML = boxes.join('');
+  }
+
+  function atualizarSelectBimestresProfessor() {
+    const selBim = document.getElementById('prof-bimestre');
+    if (!selBim) return;
+
+    const valorAtual = selBim.value || '1º Bimestre';
+    selBim.innerHTML = LISTA_BIMESTRES.map(bim => {
+      const liberado = statusBimestresGlobal[bim] !== false;
+      const sufixo = liberado ? '' : ' (Travado)';
+      return `<option value="${bim}">${bim}${sufixo}</option>`;
+    }).join('');
+
+    selBim.value = valorAtual;
+  }
+
+  // Aplica bloqueio ou liberação nas perguntas, botão salvar e boxes de observações
+  function aplicarEstadoBloqueioProfessor() {
+    const bimestreSel = document.getElementById('prof-bimestre').value;
+    const bimestreLiberado = statusBimestresGlobal[bimestreSel] !== false;
+
+    const avisoEl = document.getElementById('aviso-bimestre-bloqueado');
+    const btnSalvar = document.getElementById('btn-enviar-respostas');
+    const selectsPerguntas = document.querySelectorAll('.resposta-prof');
+
+    if (!bimestreLiberado) {
+      avisoEl.innerText = `O ${bimestreSel} está TRAVADO pela Supervisão. O preenchimento das perguntas e das observações deste bimestre está bloqueado para todos os professores.`;
+      avisoEl.classList.remove('oculto');
+    } else {
+      avisoEl.classList.add('oculto');
+    }
+
+    selectsPerguntas.forEach(sel => {
+      sel.disabled = !bimestreLiberado;
+    });
+
+    if (btnSalvar) {
+      btnSalvar.disabled = !bimestreLiberado;
+      btnSalvar.title = bimestreLiberado ? '' : `${bimestreSel} travado pela Supervisão`;
+    }
+
+    // Cada box de observação segue o status de liberação do seu respectivo bimestre
+    for (let b = 1; b <= 4; b++) {
+      const chaveBim = `${b}º Bimestre`;
+      const obsLiberada = statusBimestresGlobal[chaveBim] !== false;
+      const editor = document.getElementById(`prof-obs-${b}`);
+      const badge = document.getElementById(`badge-status-obs-${b}`);
+      const botoesToolbar = document.querySelectorAll(`.btn-format[data-obs-bim="${b}"]`);
+
+      if (editor) {
+        editor.contentEditable = obsLiberada ? 'true' : 'false';
+        editor.classList.toggle('bloqueado-visual', !obsLiberada);
+      }
+
+      if (badge) {
+        badge.innerText = obsLiberada ? 'Liberado' : 'Travado';
+        badge.className = `status-pill ${obsLiberada ? 'status-liberado' : 'status-travado'}`;
+      }
+
+      botoesToolbar.forEach(btn => {
+        btn.disabled = !obsLiberada;
+      });
+    }
+  }
+
+  async function aoMudarBimestreProfessor() {
+    atualizarDestaqueAluno();
+    aplicarEstadoBloqueioProfessor();
   }
 
   function getTamanhoTextoEditor(editor) {
@@ -1558,6 +1786,11 @@
       if (!editor) continue;
 
       editor.addEventListener('keydown', function(e) {
+        if (editor.getAttribute('contenteditable') !== 'true') {
+          e.preventDefault();
+          return;
+        }
+
         const teclasPermitidas = [
           'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
           'Home', 'End', 'Tab', 'Escape'
@@ -1575,6 +1808,8 @@
 
       editor.addEventListener('paste', function(e) {
         e.preventDefault();
+        if (editor.getAttribute('contenteditable') !== 'true') return;
+
         const textoColado = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
         const selecao = window.getSelection();
         const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
@@ -1597,6 +1832,7 @@
 
   function formatarEditor(idEditor, comando) {
     const editor = document.getElementById(idEditor);
+    if (!editor || editor.getAttribute('contenteditable') !== 'true') return;
     editor.focus();
     document.execCommand(comando, false, null);
     atualizarContadorObs(idEditor.replace('prof-obs-', ''));
@@ -1618,6 +1854,11 @@
         escola: usuarioLogado.escola
       });
 
+      if (res && res.bimestres) {
+        statusBimestresGlobal = Object.assign({}, statusBimestresGlobal, res.bimestres);
+        atualizarSelectBimestresProfessor();
+      }
+
       if (!res.sucesso) {
         mostrarMensagem('msg-professor', res.mensagem, 'erro');
         container.innerHTML = '';
@@ -1631,6 +1872,7 @@
       const alunos = res.alunos || [];
       preencherSelect(selectAluno, '-- Selecione o aluno --', alunos);
       renderizarFormularioProfessor(res.formulario);
+      aplicarEstadoBloqueioProfessor();
 
       configurarConsultaProfessorLocal(res.turma, res.serie, alunos);
     } catch (err) {
@@ -1758,11 +2000,20 @@
       document.getElementById('container-obs-prof').classList.add('oculto');
       document.getElementById('btn-enviar-respostas').style.display = 'none';
     }
+
+    aplicarEstadoBloqueioProfessor();
   }
 
   async function enviarRespostasProfessor() {
     const nomeAluno = document.getElementById('prof-aluno').value;
     const bimestre = document.getElementById('prof-bimestre').value;
+    limparMensagem('msg-professor');
+
+    if (statusBimestresGlobal[bimestre] === false) {
+      mostrarMensagem('msg-professor', `O ${bimestre} está travado pela Supervisão e não pode ser salvo.`, 'erro');
+      return;
+    }
+
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
     let faltando = false;
@@ -1807,6 +2058,11 @@
         observacoesPorBimestre
       });
 
+      if (!res.sucesso) {
+        mostrarMensagem('msg-professor', res.mensagem, 'erro');
+        return;
+      }
+
       const chaveObs = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
       cacheAPI.observacoesAluno[chaveObs] = observacoesPorBimestre;
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
@@ -1823,6 +2079,7 @@
     } finally {
       btn.disabled = false;
       btn.innerText = 'Salvar Avaliação do Aluno';
+      aplicarEstadoBloqueioProfessor();
     }
   }
 
@@ -2053,8 +2310,7 @@
       tabelas.push(`</tbody></table>`);
     });
 
-    const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
-    const caixasObs4BimHtml = listaBimestres.map(bim => {
+    const caixasObs4BimHtml = LISTA_BIMESTRES.map(bim => {
       const conteudo = observacoes && observacoes[bim] ? observacoes[bim] : '';
       return `
         <div class="a4-bim-obs-card">
