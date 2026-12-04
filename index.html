@@ -28,6 +28,12 @@
       margin-bottom: 20px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       border: 1px solid #e2e8f0;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .oculto { display: none !important; }
@@ -43,6 +49,12 @@
       font-size: 0.95rem;
       margin-bottom: 12px;
       background-color: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
     }
 
     button {
@@ -54,13 +66,34 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
     }
     button:hover { background: var(--primaria-hover); }
+    button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
     button.secundario { background: #64748b; }
     button.secundario:hover { background: #475569; }
     button.imprimir { background: #0f766e; }
     button.imprimir:hover { background: #115e59; }
+
+    /* Indicador de carregamento fluido */
+    .loader-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #475569;
+      font-weight: 600;
+      padding: 12px 0;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #cbd5e1;
+      border-top-color: var(--primaria);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Cabeçalho de Boas-Vindas */
     .header-boas-vindas {
@@ -301,7 +334,6 @@
       color: #0f172a;
     }
 
-    /* Cabeçalho obrigatório de 4cm no topo da página 1 */
     .cabecalho-a4 {
       height: 4cm;
       min-height: 4cm;
@@ -347,7 +379,6 @@
       line-height: 1.25;
     }
 
-    /* Tabela por Disciplina com colunas estreitas para S, N, P */
     .tabela-a4 {
       width: 100%;
       border-collapse: collapse;
@@ -355,13 +386,8 @@
       margin-bottom: 10px;
       font-size: 1rem;
     }
-    .tabela-a4 thead {
-      display: table-header-group;
-    }
-    .tabela-a4 tr {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
+    .tabela-a4 thead { display: table-header-group; }
+    .tabela-a4 tr { break-inside: avoid; page-break-inside: avoid; }
     .tabela-a4 th,
     .tabela-a4 td {
       border: 1px solid #475569;
@@ -409,7 +435,6 @@
       margin-top: 6px;
     }
 
-    /* Bloco da Página 2 (4 Boxes de Observações + 1 Assinatura Única) */
     .a4-pagina-2 {
       margin-top: 24px;
       padding-top: 20px;
@@ -453,15 +478,9 @@
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
-    .a4-bim-obs-body ul {
-      margin: 3px 0;
-      padding-left: 20px;
-    }
-    .a4-bim-obs-body li {
-      margin-bottom: 2px;
-    }
+    .a4-bim-obs-body ul { margin: 3px 0; padding-left: 20px; }
+    .a4-bim-obs-body li { margin-bottom: 2px; }
 
-    /* Assinatura única no final da Página 2 */
     .a4-assinatura-unica {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -473,14 +492,13 @@
     }
     .linha-ass-unica {
       border-top: 1px solid #334155;
-      margin-top: 64px; /* Espaço amplo para assinar */
+      margin-top: 64px;
       padding-top: 6px;
       text-align: center;
       font-size: 0.95rem;
       line-height: 1.3;
     }
 
-    /* Modo de simulação para medir a altura exata da Página 1 antes de imprimir */
     .folha-a4.medindo-impressao {
       width: 196mm !important;
       padding: 0 !important;
@@ -514,9 +532,7 @@
       line-height: 1.15 !important;
       font-size: var(--print-table-font) !important;
     }
-    .folha-a4.medindo-impressao .tabela-a4 td.col-bim {
-      padding: 2px 1px !important;
-    }
+    .folha-a4.medindo-impressao .tabela-a4 td.col-bim { padding: 2px 1px !important; }
     .folha-a4.medindo-impressao .legenda-siglas {
       font-size: 9pt !important;
       padding: 3px 6px !important;
@@ -530,18 +546,10 @@
       .a4-assinatura-unica {
         grid-template-columns: 1fr;
       }
-      .cabecalho-a4 {
-        height: auto;
-        max-height: none;
-      }
-      .folha-a4 {
-        overflow-x: auto;
-      }
+      .cabecalho-a4 { height: auto; max-height: none; }
+      .folha-a4 { overflow-x: auto; }
     }
 
-    /* ======================================================================
-       REGRAS DE IMPRESSÃO A4: PÁGINA 1 (TABELAS) | PÁGINA 2 (4 BOXES + 1 ASSIN.)
-       ====================================================================== */
     @media print {
       @page {
         size: A4 portrait;
@@ -555,9 +563,7 @@
         width: 100% !important;
       }
 
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
 
       .container, #painel-consulta {
         max-width: 100% !important;
@@ -576,7 +582,6 @@
         width: 100% !important;
       }
 
-      /* Página 1: Cabeçalho de 4cm + Tabelas das 3 Disciplinas + Legenda */
       .a4-pagina-1 {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
@@ -607,9 +612,7 @@
         padding: 2.5px 5px !important;
         font-size: var(--print-table-font, 10.5pt) !important;
       }
-      .tabela-a4 th.col-perg-header {
-        width: 72% !important;
-      }
+      .tabela-a4 th.col-perg-header { width: 72% !important; }
       .tabela-a4 th.col-bim-header {
         width: 7% !important;
         font-size: 8.5pt !important;
@@ -633,7 +636,6 @@
         background: #fff !important;
       }
 
-      /* Página 2 obrigatória: 4 Caixas de Observações + 1 Assinatura Única */
       .a4-pagina-2 {
         display: block !important;
         break-before: page !important;
@@ -670,17 +672,13 @@
         max-height: 48mm !important;
         overflow: hidden !important;
       }
-      .a4-bim-obs-body ul {
-        margin: 2px 0 !important;
-        padding-left: 16px !important;
-      }
+      .a4-bim-obs-body ul { margin: 2px 0 !important; padding-left: 16px !important; }
       .a4-bim-obs-body li {
         font-size: 10.5pt !important;
         line-height: 1.28 !important;
         margin-bottom: 1px !important;
       }
 
-      /* Assinatura única no rodapé da Página 2 */
       .a4-assinatura-unica {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
@@ -689,7 +687,7 @@
         padding: 0 6mm !important;
       }
       .linha-ass-unica {
-        margin-top: 18mm !important; /* 1,8cm livres para assinatura */
+        margin-top: 18mm !important;
         padding-top: 3px !important;
         font-size: 10pt !important;
         line-height: 1.25 !important;
@@ -702,14 +700,14 @@
 <div class="container">
 
   <!-- ======================================================================
-       SESSÃO 1: TELA DE LOGIN (CPF)
+       SESSÃO 1: TELA DE LOGIN (CPF COM ENTER E MÁSCARA AUTOMÁTICA)
        ====================================================================== -->
   <section id="tela-login" class="card no-print" style="max-width: 440px; margin: 60px auto;">
     <h2>Acesso ao Sistema</h2>
     <p style="color:#475569; font-size:0.9rem;">Digite seu CPF cadastrado para continuar.</p>
 
     <label for="input-cpf">CPF</label>
-    <input type="text" id="input-cpf" placeholder="000.000.000-00" maxlength="14">
+    <input type="text" id="input-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
 
     <button id="btn-entrar" onclick="realizarLogin()" style="width: 100%;">Entrar</button>
     <div id="msg-login"></div>
@@ -739,7 +737,7 @@
   </nav>
 
   <!-- ======================================================================
-       SESSÃO 3A: PAINEL SUPERVISÃO (VISÃO GERAL DA REDE + CADASTRO DE PERGUNTAS)
+       SESSÃO 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS POR SÉRIE)
        ====================================================================== -->
   <section id="painel-supervisao" class="card oculto no-print">
     <h2>Painel da Supervisão — Cadastro de Perguntas por Série</h2>
@@ -775,7 +773,7 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 3B: PAINEL COORDENAÇÃO (ACESSO EXCLUSIVO ÀS SALAS DA SUA ESCOLA)
+       SESSÃO 3B: PAINEL COORDENAÇÃO (SALAS DA SUA ESCOLA)
        ====================================================================== -->
   <section id="painel-coordenacao" class="card oculto no-print">
     <h2>Painel da Coordenação Escolar</h2>
@@ -785,7 +783,7 @@
     </p>
 
     <div id="lista-salas-coordenacao" class="grid-salas-coord">
-      <p>Carregando salas da escola...</p>
+      <div class="loader-inline"><span class="spinner"></span> Carregando salas da escola...</div>
     </div>
   </section>
 
@@ -798,7 +796,6 @@
     <div class="barra-topo-professor">
       <div class="info-turma-fixa">
         <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
-        <!--  <div style="margin-top: 4px;"><strong>Série:</strong> <span id="prof-serie-texto">-</span></div> -->
       </div>
 
       <div>
@@ -835,85 +832,7 @@
         Preencha o campo correspondente ao bimestre avaliado (limite máximo de <strong>600 caracteres</strong> por bimestre para ajuste na folha A4).
       </p>
 
-      <!-- Box 1º Bimestre -->
-      <div class="box-observacoes-prof">
-        <label for="prof-obs-1">1º Bimestre:</label>
-        <div class="editor-toolbar">
-          <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'bold')"><strong>B</strong></button>
-          <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'italic')"><em>I</em></button>
-          <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'underline')"><u>U</u></button>
-          <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-1', 'insertUnorderedList')">&bull; Tópicos</button>
-        </div>
-        <div id="prof-obs-1"
-             class="editor-conteudo"
-             contenteditable="true"
-             data-placeholder="Observações pedagógicas do 1º Bimestre..."></div>
-        <div id="contador-obs-1" class="contador-regressivo">600 caracteres restantes</div>
-      </div>
-
-      <!-- Box 2º Bimestre -->
-      <div class="box-observacoes-prof">
-        <label for="prof-obs-2">2º Bimestre:</label>
-        <div class="editor-toolbar">
-          <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'bold')"><strong>B</strong></button>
-          <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'italic')"><em>I</em></button>
-          <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'underline')"><u>U</u></button>
-          <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-2', 'insertUnorderedList')">&bull; Tópicos</button>
-        </div>
-        <div id="prof-obs-2"
-             class="editor-conteudo"
-             contenteditable="true"
-             data-placeholder="Observações pedagógicas do 2º Bimestre..."></div>
-        <div id="contador-obs-2" class="contador-regressivo">600 caracteres restantes</div>
-      </div>
-
-      <!-- Box 3º Bimestre -->
-      <div class="box-observacoes-prof">
-        <label for="prof-obs-3">3º Bimestre:</label>
-        <div class="editor-toolbar">
-          <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'bold')"><strong>B</strong></button>
-          <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'italic')"><em>I</em></button>
-          <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'underline')"><u>U</u></button>
-          <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-3', 'insertUnorderedList')">&bull; Tópicos</button>
-        </div>
-        <div id="prof-obs-3"
-             class="editor-conteudo"
-             contenteditable="true"
-             data-placeholder="Observações pedagógicas do 3º Bimestre..."></div>
-        <div id="contador-obs-3" class="contador-regressivo">600 caracteres restantes</div>
-      </div>
-
-      <!-- Box 4º Bimestre -->
-      <div class="box-observacoes-prof">
-        <label for="prof-obs-4">4º Bimestre:</label>
-        <div class="editor-toolbar">
-          <button type="button" class="btn-format" title="Negrito"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'bold')"><strong>B</strong></button>
-          <button type="button" class="btn-format" title="Itálico"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'italic')"><em>I</em></button>
-          <button type="button" class="btn-format" title="Sublinhado"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'underline')"><u>U</u></button>
-          <button type="button" class="btn-format" title="Tópicos"
-                  onmousedown="event.preventDefault(); formatarEditor('prof-obs-4', 'insertUnorderedList')">&bull; Tópicos</button>
-        </div>
-        <div id="prof-obs-4"
-             class="editor-conteudo"
-             contenteditable="true"
-             data-placeholder="Observações pedagógicas do 4º Bimestre..."></div>
-        <div id="contador-obs-4" class="contador-regressivo">600 caracteres restantes</div>
-      </div>
+      <div id="grid-boxes-observacoes"></div>
     </div>
 
     <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
@@ -929,7 +848,6 @@
     <div class="no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <h2 id="titulo-painel-consulta" style="margin:0;">Consulta de Avaliações e Impressão (A4)</h2>
-        <!-- Visível apenas para Coordenação e Supervisão (oculto para Professor) -->
         <button id="btn-imprimir-a4" class="imprimir oculto" onclick="imprimirFichaA4()">
           Imprimir Ficha (A4)
         </button>
@@ -939,20 +857,19 @@
         <div>
           <label for="cons-escola">Escola</label>
           <select id="cons-escola" onchange="aoMudarEscolaConsulta()">
-              <option value="">-- Selecione a Escola --</option>
-              <option value="AURELIANO">EMEF Cel. AURELIANO JUNQUEIRA FRANCO</option>
-              <option value="VILLARINHO">EMEB Manoel Villarinho Rodrigues Jr.</option>
-              <option value="ALZIRA">EMEF. Profa. Alzira De Freitas Casseb</option>
-              <option value="ANTONIA">CEMEI Profa. Antonia Tomazella Sevilhano</option>
-              <option value="ALICE">EMEC Prof. Alice Neves Garcia Ferreira</option>
-              <option value="HENRIQUE">EMEC Prof. Henrique da Costa Garcia</option>
-              <option value="EDIR">CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO</option>
-              <option value="MELICA">CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA</option>
-              <option value="MARGARIDA">CEMEI MARGARIDA DE OLIVEIRA DEL ARCO</option>
-              <option value="MARGARIDA">CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO </option>
-              <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
-              <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA </option>
-              <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA </option>
+            <option value="">-- Selecione a Escola --</option>
+            <option value="AURELIANO">EMEF Cel. AURELIANO JUNQUEIRA FRANCO</option>
+            <option value="VILLARINHO">EMEB Manoel Villarinho Rodrigues Jr.</option>
+            <option value="ALZIRA">EMEF. Profa. Alzira De Freitas Casseb</option>
+            <option value="ANTONIA">CEMEI Profa. Antonia Tomazella Sevilhano</option>
+            <option value="ALICE">EMEC Prof. Alice Neves Garcia Ferreira</option>
+            <option value="HENRIQUE">EMEC Prof. Henrique da Costa Garcia</option>
+            <option value="EDIR">CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO</option>
+            <option value="MELICA">CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA</option>
+            <option value="MARGARIDA">CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO</option>
+            <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
+            <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA</option>
+            <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA</option>
           </select>
         </div>
 
@@ -974,7 +891,6 @@
       <div id="msg-consulta"></div>
     </div>
 
-    <!-- Página 1: Cabeçalho 4cm + Tabelas S/N/P | Página 2: 4 Boxes + 1 Assinatura -->
     <div id="area-impressao-a4" class="folha-a4 oculto"></div>
   </section>
 
@@ -987,7 +903,7 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
 
   /* ========================================================================
-     BLOCO JS 1: ESTADO GLOBAL, CONSTANTES E PERSISTÊNCIA DE LOGIN
+     BLOCO JS 1: ESTADO GLOBAL, CACHE EM MEMÓRIA E PERSISTÊNCIA DE LOGIN
      ======================================================================== */
   const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
   const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
@@ -999,8 +915,25 @@
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
 
+  // Cache local em memória para respostas instantâneas (0ms) ao navegar
+  const cacheAPI = {
+    perguntas: {},
+    turmasEscola: {},
+    observacoesAluno: {},
+    fichaAluno: {}
+  };
+
+  function limparCacheDados() {
+    cacheAPI.perguntas = {};
+    cacheAPI.turmasEscola = {};
+    cacheAPI.observacoesAluno = {};
+    cacheAPI.fichaAluno = {};
+  }
+
   window.addEventListener('DOMContentLoaded', async function() {
+    montarBoxesObservacoes();
     inicializarContadoresObservacoes();
+    configurarInputCPF();
 
     const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
     if (salvo) {
@@ -1015,6 +948,27 @@
     }
   });
 
+  function configurarInputCPF() {
+    const inputCpf = document.getElementById('input-cpf');
+    if (!inputCpf) return;
+
+    // Máscara automática e suporte à tecla Enter
+    inputCpf.addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    inputCpf.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        realizarLogin();
+      }
+    });
+  }
+
   async function chamarAPI(acao, dados = {}) {
     const response = await fetch(API_URL, {
       method: "POST",
@@ -1022,6 +976,10 @@
       body: JSON.stringify({ acao, dados })
     });
     return await response.json();
+  }
+
+  function htmlLoader(texto) {
+    return `<div class="loader-inline"><span class="spinner"></span> ${texto}</div>`;
   }
 
   function mostrarMensagem(idElemento, texto, tipo) {
@@ -1053,8 +1011,19 @@
     return texto.charAt(0).toUpperCase();
   }
 
+  // Preenche selects em lote (1 único reflow no DOM)
+  function preencherSelect(selectEl, placeholder, itens, getValue = x => x, getLabel = x => x) {
+    const options = [`<option value="">${placeholder}</option>`];
+    for (let i = 0; i < itens.length; i++) {
+      const val = String(getValue(itens[i])).replace(/"/g, '&quot;');
+      const lbl = String(getLabel(itens[i]));
+      options.push(`<option value="${val}">${lbl}</option>`);
+    }
+    selectEl.innerHTML = options.join('');
+  }
+
   /* ========================================================================
-     BLOCO JS 2: CONTROLE DE LOGIN E ROTEAMENTO POR PERFIL
+     BLOCO JS 2: CONTROLE DE LOGIN E ROTEAMENTO PARALELO POR PERFIL
      ======================================================================== */
   async function realizarLogin() {
     const cpf = document.getElementById('input-cpf').value;
@@ -1102,14 +1071,19 @@
 
     btnImprimir.classList.add('oculto');
 
+    const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
+    alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
+
     if (usuarioLogado.perfil === 'supervisao') {
       btnTabPrincipal.innerText = 'Supervisão (Cadastrar Perguntas)';
       btnTabConsulta.innerText = 'Consultar / Imprimir Todas as Escolas';
       tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — Rede Completa';
 
       montarCamposGestao();
-      carregarPerguntasGestao();
-      await prepararFiltrosConsulta();
+      await Promise.all([
+        carregarPerguntasGestao(),
+        prepararFiltrosConsulta()
+      ]);
 
     } else if (usuarioLogado.perfil === 'coordenacao') {
       btnTabPrincipal.innerText = 'Coordenação (Salas da Escola)';
@@ -1125,12 +1099,9 @@
       btnTabConsulta.innerText = 'Consultar Bimestres Anteriores';
       tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
 
+      // Uma única chamada traz turma, série, alunos e questionário para ambas as abas
       await inicializarPainelProfessor();
-      await prepararFiltrosConsulta();
     }
-
-    const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
-    alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
   }
 
   function alternarAba(aba) {
@@ -1170,6 +1141,7 @@
     usuarioLogado = null;
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
+    limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
 
@@ -1189,14 +1161,15 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS)
+     BLOCO JS 3A: PAINEL SUPERVISÃO (CADASTRO DE PERGUNTAS COM CACHE)
      ======================================================================== */
   function montarCamposGestao() {
     const container = document.getElementById('container-campos-gestao');
-    let html = '';
+    if (container.children.length > 0) return;
 
+    const blocos = [];
     for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
-      html += `
+      blocos.push(`
         <div class="bloco-pergunta">
           <label for="perg-${i}">Pergunta ${i}</label>
           <input type="text" id="perg-${i}" placeholder="Digite o enunciado da pergunta ${i}...">
@@ -1215,34 +1188,38 @@
             </div>
           </div>
         </div>
-      `;
+      `);
     }
-    container.innerHTML = html;
+    container.innerHTML = blocos.join('');
+  }
+
+  function preencherCamposGestao(lista) {
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+      const item = lista[i - 1] || {};
+      document.getElementById(`perg-${i}`).value = item.pergunta || '';
+      document.getElementById(`op1-${i}`).value = item.op1 || '';
+      document.getElementById(`op2-${i}`).value = item.op2 || '';
+      document.getElementById(`op3-${i}`).value = item.op3 || '';
+    }
   }
 
   async function carregarPerguntasGestao() {
     const serie = document.getElementById('gestao-serie').value;
     const sessao = document.getElementById('gestao-sessao').value;
+    const chave = `${serie}|${sessao}`;
     limparMensagem('msg-gestao');
 
-    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
-      document.getElementById(`perg-${i}`).value = '';
-      document.getElementById(`op1-${i}`).value = '';
-      document.getElementById(`op2-${i}`).value = '';
-      document.getElementById(`op3-${i}`).value = '';
+    if (cacheAPI.perguntas[chave]) {
+      preencherCamposGestao(cacheAPI.perguntas[chave]);
+      return;
     }
+
+    preencherCamposGestao([]);
 
     try {
       const lista = await chamarAPI('buscarPerguntasPorSerieESessao', { serie, sessao });
-      lista.forEach((item, idx) => {
-        const n = idx + 1;
-        if (n <= TOTAL_PERGUNTAS_POR_SESSAO) {
-          document.getElementById(`perg-${n}`).value = item.pergunta || '';
-          document.getElementById(`op1-${n}`).value = item.op1 || '';
-          document.getElementById(`op2-${n}`).value = item.op2 || '';
-          document.getElementById(`op3-${n}`).value = item.op3 || '';
-        }
-      });
+      cacheAPI.perguntas[chave] = lista || [];
+      preencherCamposGestao(cacheAPI.perguntas[chave]);
     } catch (err) {
       mostrarMensagem('msg-gestao', 'Erro ao carregar perguntas.', 'erro');
     }
@@ -1269,6 +1246,9 @@
 
     try {
       const res = await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
+      // Atualiza o cache local imediatamente com as perguntas salvas
+      cacheAPI.perguntas[`${serie}|${sessao}`] = lista.filter(x => x.pergunta && x.pergunta.trim() !== '');
+      cacheAPI.fichaAluno = {};
       mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
     } catch (err) {
       mostrarMensagem('msg-gestao', 'Erro ao salvar perguntas.', 'erro');
@@ -1297,7 +1277,6 @@
         <div class="card-sala-coord">
           <h4>${turma}</h4>
           <div style="font-size:0.88rem; color:#475569; margin-bottom:10px;">
-         /*   Série: <strong>${info.serie}</strong><br> */
             Alunos matriculados: <strong>${qtdAlunos}</strong>
           </div>
           <button type="button" style="width:100%; padding:8px 12px; font-size:0.88rem;"
@@ -1319,6 +1298,36 @@
   /* ========================================================================
      BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES COM LIMITE E CONTADOR)
      ======================================================================== */
+  function montarBoxesObservacoes() {
+    const container = document.getElementById('grid-boxes-observacoes');
+    if (!container || container.children.length > 0) return;
+
+    const boxes = [];
+    for (let b = 1; b <= 4; b++) {
+      boxes.push(`
+        <div class="box-observacoes-prof">
+          <label for="prof-obs-${b}">${b}º Bimestre:</label>
+          <div class="editor-toolbar">
+            <button type="button" class="btn-format" title="Negrito"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'bold')"><strong>B</strong></button>
+            <button type="button" class="btn-format" title="Itálico"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'italic')"><em>I</em></button>
+            <button type="button" class="btn-format" title="Sublinhado"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'underline')"><u>U</u></button>
+            <button type="button" class="btn-format" title="Tópicos"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'insertUnorderedList')">&bull; Tópicos</button>
+          </div>
+          <div id="prof-obs-${b}"
+               class="editor-conteudo"
+               contenteditable="true"
+               data-placeholder="Observações pedagógicas do ${b}º Bimestre..."></div>
+          <div id="contador-obs-${b}" class="contador-regressivo">${MAX_CHARS_OBS} caracteres restantes</div>
+        </div>
+      `);
+    }
+    container.innerHTML = boxes.join('');
+  }
+
   function getTamanhoTextoEditor(editor) {
     return (editor.innerText || '').replace(/\n/g, '').length;
   }
@@ -1353,15 +1362,12 @@
       const editor = document.getElementById(`prof-obs-${b}`);
       if (!editor) continue;
 
-      // Bloqueia digitação além de 600 caracteres (mantendo teclas de controle e seleção)
       editor.addEventListener('keydown', function(e) {
         const teclasPermitidas = [
           'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
           'Home', 'End', 'Tab', 'Escape'
         ];
-        if (teclasPermitidas.includes(e.key) || e.ctrlKey || e.metaKey) {
-          return;
-        }
+        if (teclasPermitidas.includes(e.key) || e.ctrlKey || e.metaKey) return;
 
         const selecao = window.getSelection();
         const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
@@ -1372,7 +1378,6 @@
         }
       });
 
-      // Controla colagem (Ctrl+V) para não ultrapassar o limite
       editor.addEventListener('paste', function(e) {
         e.preventDefault();
         const textoColado = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
@@ -1382,8 +1387,7 @@
         const espacoLivre = Math.max(0, MAX_CHARS_OBS - (tamanhoAtual - tamanhoSelecionado));
 
         if (espacoLivre > 0) {
-          const textoCortado = textoColado.slice(0, espacoLivre);
-          document.execCommand('insertText', false, textoCortado);
+          document.execCommand('insertText', false, textoColado.slice(0, espacoLivre));
         }
         atualizarContadorObs(b);
       });
@@ -1400,8 +1404,7 @@
     const editor = document.getElementById(idEditor);
     editor.focus();
     document.execCommand(comando, false, null);
-    const numBim = idEditor.replace('prof-obs-', '');
-    atualizarContadorObs(numBim);
+    atualizarContadorObs(idEditor.replace('prof-obs-', ''));
   }
 
   async function inicializarPainelProfessor() {
@@ -1410,8 +1413,7 @@
     limparMensagem('msg-professor');
 
     document.getElementById('prof-turma-texto').innerText = usuarioLogado.turma || 'Não informada';
-    document.getElementById('prof-serie-texto').innerText = 'Carregando...';
-    container.innerHTML = '<p>Carregando alunos da turma e questionário...</p>';
+    container.innerHTML = htmlLoader('Carregando alunos da turma e questionário...');
     document.getElementById('btn-enviar-respostas').style.display = 'none';
     document.getElementById('container-obs-prof').classList.add('oculto');
 
@@ -1430,20 +1432,38 @@
 
       serieAtualProfessor = res.serie;
       document.getElementById('prof-turma-texto').innerText = res.turma;
-      document.getElementById('prof-serie-texto').innerText = res.serie;
 
-      selectAluno.innerHTML = '<option value="">-- Selecione o aluno --</option>';
-      (res.alunos || []).forEach(nome => {
-        const opt = document.createElement('option');
-        opt.value = nome;
-        opt.textContent = nome;
-        selectAluno.appendChild(opt);
-      });
-
+      const alunos = res.alunos || [];
+      preencherSelect(selectAluno, '-- Selecione o aluno --', alunos);
       renderizarFormularioProfessor(res.formulario);
+
+      // Reaproveita os dados já carregados para configurar a aba de consulta sem 2ª requisição
+      configurarConsultaProfessorLocal(res.turma, res.serie, alunos);
     } catch (err) {
       container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar dados da turma.</p>';
     }
+  }
+
+  function configurarConsultaProfessorLocal(turma, serie, alunos) {
+    const selEscola = document.getElementById('cons-escola');
+    const selTurma = document.getElementById('cons-turma');
+    const selAluno = document.getElementById('cons-aluno');
+
+    const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+    if (valorEscola) {
+      selEscola.value = valorEscola;
+      selEscola.disabled = true;
+    }
+
+    dadosTurmasConsulta = {
+      [turma]: { serie: serie, alunos: alunos }
+    };
+
+    preencherSelect(selTurma, '-- Selecione a Turma --', [turma]);
+    selTurma.value = turma;
+    selTurma.disabled = true;
+
+    preencherSelect(selAluno, '-- Selecione o Aluno --', alunos);
   }
 
   function atualizarDestaqueAluno() {
@@ -1460,13 +1480,29 @@
     }
   }
 
-  // Ao selecionar um aluno, atualiza o banner e carrega suas observações já registradas nos 4 bimestres
+  function preencherCaixasObservacoes(observacoes) {
+    for (let b = 1; b <= 4; b++) {
+      const chaveBim = `${b}º Bimestre`;
+      const editor = document.getElementById(`prof-obs-${b}`);
+      if (editor && observacoes && observacoes[chaveBim]) {
+        editor.innerHTML = observacoes[chaveBim];
+        atualizarContadorObs(b);
+      }
+    }
+  }
+
   async function aoSelecionarAlunoProfessor() {
     atualizarDestaqueAluno();
     limparCaixasObservacoes();
 
     const nomeAluno = document.getElementById('prof-aluno').value;
     if (!nomeAluno) return;
+
+    const chave = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
+    if (cacheAPI.observacoesAluno[chave]) {
+      preencherCaixasObservacoes(cacheAPI.observacoesAluno[chave]);
+      return;
+    }
 
     try {
       const res = await chamarAPI('buscarObservacoesAluno', {
@@ -1476,14 +1512,8 @@
       });
 
       if (res && res.sucesso && res.observacoes) {
-        for (let b = 1; b <= 4; b++) {
-          const chaveBim = `${b}º Bimestre`;
-          const editor = document.getElementById(`prof-obs-${b}`);
-          if (editor && res.observacoes[chaveBim]) {
-            editor.innerHTML = res.observacoes[chaveBim];
-            atualizarContadorObs(b);
-          }
-        }
+        cacheAPI.observacoesAluno[chave] = res.observacoes;
+        preencherCaixasObservacoes(res.observacoes);
       }
     } catch (e) {
       // Silencioso caso ainda não existam observações
@@ -1492,15 +1522,15 @@
 
   function renderizarFormularioProfessor(estrutura) {
     const container = document.getElementById('container-formulario-prof');
-    let html = '';
+    const partes = [];
     let totalPerguntas = 0;
 
     Object.keys(estrutura).forEach(nomeSessao => {
       const perguntas = estrutura[nomeSessao];
-      html += `<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`;
+      partes.push(`<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`);
 
       if (perguntas.length === 0) {
-        html += `<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`;
+        partes.push(`<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`);
       } else {
         perguntas.forEach((p, idx) => {
           totalPerguntas++;
@@ -1508,7 +1538,7 @@
             .map(op => `<option value="${op}">${op}</option>`)
             .join('');
 
-          html += `
+          partes.push(`
             <div class="linha-pergunta-prof">
               <div class="col-pergunta">${idx + 1}. ${p.pergunta}</div>
               <div class="col-dropdown">
@@ -1518,14 +1548,14 @@
                 </select>
               </div>
             </div>
-          `;
+          `);
         });
       }
 
-      html += `</div>`;
+      partes.push(`</div>`);
     });
 
-    container.innerHTML = html;
+    container.innerHTML = partes.join('');
 
     if (totalPerguntas > 0) {
       document.getElementById('container-obs-prof').classList.remove('oculto');
@@ -1562,7 +1592,6 @@
       return;
     }
 
-    // Coleta os 4 boxes de observações (1º ao 4º Bimestre)
     const observacoesPorBimestre = {};
     for (let b = 1; b <= 4; b++) {
       const editor = document.getElementById(`prof-obs-${b}`);
@@ -1583,6 +1612,13 @@
         respostas,
         observacoesPorBimestre
       });
+
+      // Atualiza cache de observações e invalida ficha antiga desse aluno
+      const chaveObs = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
+      cacheAPI.observacoesAluno[chaveObs] = observacoesPorBimestre;
+      const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+      delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
+
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
       selects.forEach(sel => sel.value = '');
@@ -1598,13 +1634,22 @@
   }
 
   /* ========================================================================
-     BLOCO JS 5: CONSULTA (RESTRITA POR PERFIL) E IMPRESSÃO A4
+     BLOCO JS 5: CONSULTA (COM CACHE) E IMPRESSÃO A4
      ======================================================================== */
   function resolverValorSelectEscola(nomeEscola) {
     const escUpper = String(nomeEscola || '').toUpperCase();
     if (escUpper.includes('AURELIANO')) return 'AURELIANO';
     if (escUpper.includes('VILLARINHO') || escUpper.includes('VILARINHO')) return 'VILLARINHO';
     if (escUpper.includes('ALZIRA')) return 'ALZIRA';
+    if (escUpper.includes('ANTONIA')) return 'ANTONIA';
+    if (escUpper.includes('ALICE')) return 'ALICE';
+    if (escUpper.includes('HENRIQUE')) return 'HENRIQUE';
+    if (escUpper.includes('EDIR')) return 'EDIR';
+    if (escUpper.includes('MELICA') || escUpper.includes('EMILIA')) return 'MELICA';
+    if (escUpper.includes('MARGARIDA')) return 'MARGARIDA';
+    if (escUpper.includes('ORINGA')) return 'ORINGA';
+    if (escUpper.includes('SUMAIH')) return 'SUMAIH';
+    if (escUpper.includes('ZENAIDE')) return 'ZENAIDE';
     return '';
   }
 
@@ -1612,7 +1657,7 @@
     const selEscola = document.getElementById('cons-escola');
     const selTurma = document.getElementById('cons-turma');
 
-    if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'professor') {
+    if (usuarioLogado.perfil === 'coordenacao') {
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       if (valorEscola) {
         selEscola.value = valorEscola;
@@ -1635,13 +1680,22 @@
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
 
-    selTurma.innerHTML = '<option value="">Carregando turmas...</option>';
     selAluno.innerHTML = '<option value="">-- Selecione o Aluno --</option>';
 
     if (!escola) {
       selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
       return;
     }
+
+    if (cacheAPI.turmasEscola[escola]) {
+      dadosTurmasConsulta = cacheAPI.turmasEscola[escola];
+      const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
+      preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
+      selTurma.disabled = false;
+      return;
+    }
+
+    selTurma.innerHTML = '<option value="">Carregando turmas...</option>';
 
     try {
       const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola });
@@ -1652,28 +1706,11 @@
       }
 
       dadosTurmasConsulta = res.turmas || {};
+      cacheAPI.turmasEscola[escola] = dadosTurmasConsulta;
+
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
-
-      selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
-      listaTurmas.forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t;
-        opt.textContent = t;
-        selTurma.appendChild(opt);
-      });
-
-      if (usuarioLogado.perfil === 'professor' && usuarioLogado.turma) {
-        const turmaMatch = listaTurmas.find(
-          t => t.toLowerCase().trim() === usuarioLogado.turma.toLowerCase().trim()
-        );
-        if (turmaMatch) {
-          selTurma.value = turmaMatch;
-          selTurma.disabled = true;
-          aoMudarTurmaConsulta();
-        }
-      } else {
-        selTurma.disabled = false;
-      }
+      preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
+      selTurma.disabled = false;
     } catch (err) {
       mostrarMensagem('msg-consulta', 'Erro ao carregar turmas da escola.', 'erro');
     }
@@ -1687,16 +1724,8 @@
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
 
-    selAluno.innerHTML = '<option value="">-- Selecione o Aluno --</option>';
-
-    if (turma && dadosTurmasConsulta[turma]) {
-      dadosTurmasConsulta[turma].alunos.forEach(nome => {
-        const opt = document.createElement('option');
-        opt.value = nome;
-        opt.textContent = nome;
-        selAluno.appendChild(opt);
-      });
-    }
+    const alunos = turma && dadosTurmasConsulta[turma] ? dadosTurmasConsulta[turma].alunos : [];
+    preencherSelect(selAluno, '-- Selecione o Aluno --', alunos);
   }
 
   async function carregarFichaConsulta() {
@@ -1713,7 +1742,17 @@
 
     if (!escola || !turma || !nomeAluno) return;
 
-    areaA4.innerHTML = '<p>Buscando ficha de avaliação do aluno...</p>';
+    const chaveFicha = `${escola}|${turma}|${nomeAluno}`;
+    if (cacheAPI.fichaAluno[chaveFicha]) {
+      renderizarFichaA4(cacheAPI.fichaAluno[chaveFicha]);
+      ajustarFonteImpressaoPagina1();
+      if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
+        btnImprimir.classList.remove('oculto');
+      }
+      return;
+    }
+
+    areaA4.innerHTML = htmlLoader('Buscando ficha de avaliação do aluno...');
     areaA4.classList.remove('oculto');
 
     try {
@@ -1729,13 +1768,12 @@
         return;
       }
 
+      cacheAPI.fichaAluno[chaveFicha] = res;
       renderizarFichaA4(res);
       ajustarFonteImpressaoPagina1();
 
       if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
         btnImprimir.classList.remove('oculto');
-      } else {
-        btnImprimir.classList.add('oculto');
       }
     } catch (err) {
       areaA4.classList.add('oculto');
@@ -1775,12 +1813,12 @@
     const { meta, sessoes, observacoes } = dados;
     const areaA4 = document.getElementById('area-impressao-a4');
 
-    let tabelasHtml = '';
+    const tabelas = [];
     Object.keys(sessoes).forEach(nomeSessao => {
       const itens = sessoes[nomeSessao] || [];
       const tituloDisciplina = nomeSessao.replace(/^Sessão\s*\d+\s*:\s*/i, '');
 
-      tabelasHtml += `
+      tabelas.push(`
         <table class="tabela-a4">
           <thead>
             <tr>
@@ -1792,14 +1830,14 @@
             </tr>
           </thead>
           <tbody>
-      `;
+      `);
 
       if (itens.length === 0) {
-        tabelasHtml += `
+        tabelas.push(`
           <tr>
             <td colspan="5" style="text-align:center; color:#64748b;">Nenhuma pergunta cadastrada para esta disciplina.</td>
           </tr>
-        `;
+        `);
       } else {
         itens.forEach((item, idx) => {
           const r1 = abreviarRespostaSNP(item.respostas['1º Bimestre']);
@@ -1807,7 +1845,7 @@
           const r3 = abreviarRespostaSNP(item.respostas['3º Bimestre']);
           const r4 = abreviarRespostaSNP(item.respostas['4º Bimestre']);
 
-          tabelasHtml += `
+          tabelas.push(`
             <tr>
               <td class="col-perg">${idx + 1}. ${item.pergunta}</td>
               <td class="col-bim">${r1}</td>
@@ -1815,14 +1853,13 @@
               <td class="col-bim">${r3}</td>
               <td class="col-bim">${r4}</td>
             </tr>
-          `;
+          `);
         });
       }
 
-      tabelasHtml += `</tbody></table>`;
+      tabelas.push(`</tbody></table>`);
     });
 
-    // 4 caixas de observações empilhadas na Página 2 (1º ao 4º Bimestre)
     const listaBimestres = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
     const caixasObs4BimHtml = listaBimestres.map(bim => {
       const conteudo = observacoes && observacoes[bim] ? observacoes[bim] : '';
@@ -1834,12 +1871,10 @@
       `;
     }).join('');
 
-    // Assinatura única no final da Página 2 (Professora + Coordenação)
     const nomeProf = meta.professora || 'Professora';
     const nomeCoord = meta.coordenadora || 'Coordenação Pedagógica';
 
     areaA4.innerHTML = `
-      <!-- PÁGINA 1: CABEÇALHO 4CM + TABELAS DAS 3 DISCIPLINAS + LEGENDA -->
       <div class="a4-pagina-1">
         <header class="cabecalho-a4">
           <div class="cabecalho-a4-topo">
@@ -1854,26 +1889,23 @@
           <div class="cabecalho-a4-dados">
             <div><strong>Aluno(a):</strong> ${meta.nomeAluno}</div>
             <div><strong>Turma:</strong> ${meta.turma}</div>
-            /* <div><strong>Série:</strong> ${meta.serie}</div> */
             <div style="grid-column: 1 / -1;"><strong>Professor(a):</strong> ${meta.professora}</div>
           </div>
         </header>
 
-        ${tabelasHtml}
+        ${tabelas.join('')}
 
         <div class="legenda-siglas">
           <strong>Legenda:</strong> <strong>S</strong> = Sim &nbsp;|&nbsp; <strong>P</strong> = Parcialmente &nbsp;|&nbsp; <strong>N</strong> = Não
         </div>
       </div>
 
-      <!-- PÁGINA 2 (QUEBRA OBRIGATÓRIA): 4 CAIXAS DE OBSERVAÇÕES + ASSINATURA ÚNICA -->
       <div class="a4-pagina-2">
         <div class="indicador-pagina-2 no-print">Início da Página 2 na Impressão</div>
         <div class="titulo-secao-pag2">Informações e Observações do(a) Professor(a):</div>
 
         ${caixasObs4BimHtml}
 
-        <!-- ASSINATURA ÚNICA DO DOCUMENTO -->
         <div class="a4-assinatura-unica">
           <div class="linha-ass-unica">
             <strong>Assinatura da Professora</strong><br>
