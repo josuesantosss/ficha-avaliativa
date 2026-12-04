@@ -75,6 +75,94 @@
     button.secundario:hover { background: #475569; }
     button.imprimir { background: #0f766e; }
     button.imprimir:hover { background: #115e59; }
+    button.trocar-escola { background: #0284c7; }
+    button.trocar-escola:hover { background: #0369a1; }
+
+    /* ======================================================================
+       POPUP DE SELEÇÃO DE ESCOLA / SALA (APENAS PROFESSORES COM +1 SALA)
+       ====================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.16s ease-out;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      border: 1px solid #e2e8f0;
+    }
+    .modal-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+      color: var(--primaria);
+    }
+    .modal-subtitulo {
+      color: #475569;
+      font-size: 0.92rem;
+      margin: 0 0 18px 0;
+      line-height: 1.45;
+    }
+    .lista-opcoes-vinculo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .opcao-vinculo-card {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+    .opcao-vinculo-card:hover {
+      border-color: var(--primaria);
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .opcao-vinculo-card.selecionada {
+      border-color: var(--primaria);
+      background: #dbeafe;
+    }
+    .opcao-vinculo-escola {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .opcao-vinculo-turma {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+    .opcao-vinculo-seta {
+      font-weight: 700;
+      color: var(--primaria);
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+    .modal-rodape {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
 
     /* Indicador de carregamento fluido */
     .loader-inline {
@@ -103,6 +191,11 @@
       flex-wrap: wrap;
       gap: 12px;
       border-left: 5px solid var(--primaria);
+    }
+    .acoes-header {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .badge {
       display: inline-block;
@@ -700,6 +793,26 @@
 <div class="container">
 
   <!-- ======================================================================
+       POPUP MODAL: ESCOLHA DE ESCOLA/SALA (APENAS PROFESSORES COM +1 SALA)
+       ====================================================================== -->
+  <div id="modal-selecao-escola" class="modal-overlay oculto no-print">
+    <div class="modal-box">
+      <h3>Selecione a Escola / Sala</h3>
+      <p class="modal-subtitulo">
+        Olá, <strong id="modal-nome-prof"></strong>! Identificamos mais de uma sala vinculada ao seu CPF. Escolha qual escola deseja preencher o formulário:
+      </p>
+
+      <div id="lista-opcoes-vinculo" class="lista-opcoes-vinculo"></div>
+
+      <div class="modal-rodape">
+        <button type="button" id="btn-fechar-modal-escola" class="secundario oculto" onclick="fecharModalSelecaoEscola()">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
        SESSÃO 1: TELA DE LOGIN (CPF COM ENTER E MÁSCARA AUTOMÁTICA)
        ====================================================================== -->
   <section id="tela-login" class="card no-print" style="max-width: 440px; margin: 60px auto;">
@@ -722,8 +835,11 @@
       <h2 style="margin: 8px 0 4px 0;">Bem-vindo(a), <span id="bv-nome"></span>!</h2>
       <p style="margin: 0; color: #475569;"><strong>Escola:</strong> <span id="bv-escola"></span></p>
     </div>
-    <div>
-      <button class="secundario" onclick="sair()">Sair</button>
+    <div class="acoes-header">
+      <button type="button" id="btn-trocar-escola" class="trocar-escola oculto" onclick="abrirModalSelecaoEscola(true)">
+        Trocar Escola / Sala
+      </button>
+      <button type="button" class="secundario" onclick="sair()">Sair</button>
     </div>
   </section>
 
@@ -915,7 +1031,6 @@
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
 
-  // Cache local em memória para respostas instantâneas (0ms) ao navegar
   const cacheAPI = {
     perguntas: {},
     turmasEscola: {},
@@ -952,7 +1067,6 @@
     const inputCpf = document.getElementById('input-cpf');
     if (!inputCpf) return;
 
-    // Máscara automática e suporte à tecla Enter
     inputCpf.addEventListener('input', function(e) {
       let v = e.target.value.replace(/\D/g, '').slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
@@ -1011,7 +1125,6 @@
     return texto.charAt(0).toUpperCase();
   }
 
-  // Preenche selects em lote (1 único reflow no DOM)
   function preencherSelect(selectEl, placeholder, itens, getValue = x => x, getLabel = x => x) {
     const options = [`<option value="">${placeholder}</option>`];
     for (let i = 0; i < itens.length; i++) {
@@ -1023,8 +1136,76 @@
   }
 
   /* ========================================================================
-     BLOCO JS 2: CONTROLE DE LOGIN E ROTEAMENTO PARALELO POR PERFIL
+     BLOCO JS 2: LOGIN, POPUP MULTI-ESCOLA/SALA E ROTEAMENTO POR PERFIL
      ======================================================================== */
+  function professorTemMultiplasSalas(usuario) {
+    return (
+      usuario &&
+      usuario.perfil === 'professor' &&
+      Array.isArray(usuario.vinculos) &&
+      usuario.vinculos.length > 1
+    );
+  }
+
+  function abrirModalSelecaoEscola(permitirCancelar) {
+    if (!professorTemMultiplasSalas(usuarioLogado)) return;
+
+    document.getElementById('modal-nome-prof').innerText = usuarioLogado.nome || 'Professor(a)';
+    const listaEl = document.getElementById('lista-opcoes-vinculo');
+
+    listaEl.innerHTML = usuarioLogado.vinculos.map((v, idx) => {
+      const ativa =
+        usuarioLogado.selecaoConfirmada &&
+        v.escola === usuarioLogado.escola &&
+        v.turma === usuarioLogado.turma;
+
+      return `
+        <div class="opcao-vinculo-card ${ativa ? 'selecionada' : ''}" onclick="selecionarVinculoProfessor(${idx})">
+          <div>
+            <div class="opcao-vinculo-escola">${v.escola || 'Escola não informada'}</div>
+            <div class="opcao-vinculo-turma"><strong>Sala / Turma:</strong> ${v.turma || '-'}</div>
+          </div>
+          <div class="opcao-vinculo-seta">${ativa ? 'Atual' : 'Selecionar &rarr;'}</div>
+        </div>
+      `;
+    }).join('');
+
+    const btnCancelar = document.getElementById('btn-fechar-modal-escola');
+    if (permitirCancelar) {
+      btnCancelar.classList.remove('oculto');
+    } else {
+      btnCancelar.classList.add('oculto');
+    }
+
+    document.getElementById('modal-selecao-escola').classList.remove('oculto');
+  }
+
+  function fecharModalSelecaoEscola() {
+    document.getElementById('modal-selecao-escola').classList.add('oculto');
+  }
+
+  async function selecionarVinculoProfessor(indice) {
+    const vinculo = usuarioLogado.vinculos[indice];
+    if (!vinculo) return;
+
+    usuarioLogado.escola = vinculo.escola;
+    usuarioLogado.turma = vinculo.turma;
+    usuarioLogado.selecaoConfirmada = true;
+    localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+
+    document.getElementById('bv-escola').innerText = usuarioLogado.escola;
+    fecharModalSelecaoEscola();
+
+    // Limpa estado anterior da tela para carregar a escola/sala escolhida
+    limparCaixasObservacoes();
+    document.getElementById('banner-aluno-selecionado').classList.add('oculto');
+    document.getElementById('area-impressao-a4').classList.add('oculto');
+    limparMensagem('msg-professor');
+    limparMensagem('msg-consulta');
+
+    await inicializarPainelProfessor();
+  }
+
   async function realizarLogin() {
     const cpf = document.getElementById('input-cpf').value;
     const btn = document.getElementById('btn-entrar');
@@ -1045,6 +1226,7 @@
         return;
       }
       usuarioLogado = res.usuario;
+      usuarioLogado.selecaoConfirmada = !professorTemMultiplasSalas(usuarioLogado);
       localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
       await abrirSistema(false);
     } catch (err) {
@@ -1068,8 +1250,15 @@
     const btnTabConsulta = document.getElementById('tab-consulta');
     const tituloConsulta = document.getElementById('titulo-painel-consulta');
     const btnImprimir = document.getElementById('btn-imprimir-a4');
+    const btnTrocarEscola = document.getElementById('btn-trocar-escola');
 
     btnImprimir.classList.add('oculto');
+
+    if (professorTemMultiplasSalas(usuarioLogado)) {
+      btnTrocarEscola.classList.remove('oculto');
+    } else {
+      btnTrocarEscola.classList.add('oculto');
+    }
 
     const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
     alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
@@ -1099,7 +1288,12 @@
       btnTabConsulta.innerText = 'Consultar Bimestres Anteriores';
       tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
 
-      // Uma única chamada traz turma, série, alunos e questionário para ambas as abas
+      // Se a professora tiver mais de uma sala e ainda não escolheu, abre o popup
+      if (professorTemMultiplasSalas(usuarioLogado) && (!restaurandoSessao || !usuarioLogado.selecaoConfirmada)) {
+        abrirModalSelecaoEscola(false);
+        return;
+      }
+
       await inicializarPainelProfessor();
     }
   }
@@ -1147,6 +1341,8 @@
 
     document.getElementById('input-cpf').value = '';
     limparCaixasObservacoes();
+    fecharModalSelecaoEscola();
+    document.getElementById('btn-trocar-escola').classList.add('oculto');
     document.getElementById('tela-boas-vindas').classList.add('oculto');
     document.getElementById('barra-navegacao').classList.add('oculto');
     document.getElementById('painel-supervisao').classList.add('oculto');
@@ -1246,7 +1442,6 @@
 
     try {
       const res = await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
-      // Atualiza o cache local imediatamente com as perguntas salvas
       cacheAPI.perguntas[`${serie}|${sessao}`] = lista.filter(x => x.pergunta && x.pergunta.trim() !== '');
       cacheAPI.fichaAluno = {};
       mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
@@ -1437,7 +1632,6 @@
       preencherSelect(selectAluno, '-- Selecione o aluno --', alunos);
       renderizarFormularioProfessor(res.formulario);
 
-      // Reaproveita os dados já carregados para configurar a aba de consulta sem 2ª requisição
       configurarConsultaProfessorLocal(res.turma, res.serie, alunos);
     } catch (err) {
       container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar dados da turma.</p>';
@@ -1613,7 +1807,6 @@
         observacoesPorBimestre
       });
 
-      // Atualiza cache de observações e invalida ficha antiga desse aluno
       const chaveObs = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
       cacheAPI.observacoesAluno[chaveObs] = observacoesPorBimestre;
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
