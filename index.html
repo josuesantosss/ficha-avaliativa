@@ -99,7 +99,7 @@
     button.trocar-escola:hover { background: #0369a1; }
 
     /* ======================================================================
-       FAROL POR TURMA E BLOCO DE ALUNOS PENDENTES (COORDENAÇÃO)
+       FAROL POR TURMA / ESCOLA E BLOCO DE ALUNOS PENDENTES
        ====================================================================== */
     .barra-filtro-coord {
       display: flex;
@@ -148,6 +148,25 @@
       box-shadow: 0 0 8px rgba(220, 38, 38, 0.55);
     }
 
+    .resumo-rede-sup {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .resumo-stat-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .resumo-stat-box strong { font-size: 1.1rem; }
+
     .card-sala-coord {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -166,13 +185,14 @@
     .card-sala-topo {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
     }
     .card-sala-coord h4 {
       margin: 0;
       color: var(--primaria);
-      font-size: 1rem;
+      font-size: 0.96rem;
+      line-height: 1.25;
     }
     .farol-badge {
       display: inline-flex;
@@ -185,6 +205,7 @@
       text-transform: uppercase;
       background: #ffffff;
       border: 1px solid #cbd5e1;
+      white-space: nowrap;
     }
     .farol-badge.verde { border-color: #86efac; color: #15803d; background: #f0fdf4; }
     .farol-badge.amarelo { border-color: #fde047; color: #a16207; background: #fefce8; }
@@ -607,7 +628,7 @@
       gap: 16px;
     }
 
-    /* Cards de Salas da Escola (Painel Coordenação) */
+    /* Cards de Salas / Escolas */
     .grid-salas-coord {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -1074,11 +1095,68 @@
   </nav>
 
   <!-- ======================================================================
-       SESSÃO 3A: PAINEL SUPERVISÃO (LIBERAÇÃO DE BIMESTRES + PERGUNTAS)
+       SESSÃO 3A: PAINEL SUPERVISÃO (FAROL ESCOLAS + BIMESTRES + PERGUNTAS)
        ====================================================================== -->
   <section id="painel-supervisao" class="card oculto no-print">
     <h2>Painel da Supervisão</h2>
 
+    <!-- Farol de Preenchimento por Escola (Completos / Incompletos / Não iniciados) -->
+    <div class="box-controle-bimestres" style="border-left-color: var(--primaria);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="margin: 0 0 4px 0;">Farol de Preenchimento por Escola</h3>
+          <p style="margin: 0; color: #475569; font-size: 0.88rem;">
+            Acompanhe as escolas completas, incompletas ou não iniciadas e clique em uma escola para detalhar turmas e alunos pendentes.
+          </p>
+        </div>
+        <div style="min-width: 210px;">
+          <label for="sup-bimestre-farol" style="margin-bottom:4px;">Bimestre de Referência:</label>
+          <select id="sup-bimestre-farol" onchange="aoMudarBimestreSupervisaoFarol()" style="margin-bottom:0;">
+            <option value="1º Bimestre">1º Bimestre</option>
+            <option value="2º Bimestre">2º Bimestre</option>
+            <option value="3º Bimestre">3º Bimestre</option>
+            <option value="4º Bimestre">4º Bimestre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="barra-filtro-coord" style="margin-top: 10px;">
+        <div id="resumo-escolas-supervisao" class="resumo-rede-sup" style="flex:1; margin-top:0;"></div>
+        <div class="legenda-farol">
+          <span><i class="luz-farol luz-verde"></i> Completo</span>
+          <span><i class="luz-farol luz-amarelo"></i> Incompleto</span>
+          <span><i class="luz-farol luz-vermelho"></i> Não iniciado</span>
+        </div>
+      </div>
+
+      <div id="lista-escolas-supervisao" class="grid-salas-coord">
+        <div class="loader-inline"><span class="spinner"></span> Carregando farol das escolas...</div>
+      </div>
+
+      <!-- Detalhes da Escola Selecionada (Turmas + Alunos Pendentes) -->
+      <div id="detalhe-escola-supervisao" class="bloco-pendentes-coord oculto" style="background:#ffffff; border-color:#cbd5e1; border-left-color:var(--primaria);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 id="titulo-detalhe-escola-sup" style="color:var(--primaria); margin:0 0 4px 0;"></h3>
+            <div id="subtitulo-detalhe-escola-sup" style="font-size:0.88rem; color:#475569;"></div>
+          </div>
+          <button type="button" class="secundario" style="padding:7px 14px; font-size:0.84rem;"
+                  onclick="abrirEscolaSelecionadaNaConsulta()">
+            Abrir na Consulta A4
+          </button>
+        </div>
+
+        <div id="grid-turmas-escola-sup" class="grid-salas-coord" style="margin-top:12px;"></div>
+
+        <div id="bloco-pendentes-sup" class="bloco-pendentes-coord oculto" style="margin-top:16px;">
+          <h3 id="titulo-pendentes-sup">Alunos Pendentes de Preenchimento</h3>
+          <div id="subtitulo-pendentes-sup" style="font-size:0.88rem; color:#78350f;"></div>
+          <ul id="lista-alunos-pendentes-sup" class="lista-alunos-pendentes"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controle para Liberar / Travar os Bimestres para todos os professores -->
     <div class="box-controle-bimestres">
       <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
       <p style="margin: 0; color: #475569; font-size: 0.88rem;">
@@ -1292,11 +1370,32 @@
   const ALERTA_CHARS_RESTANTES = 20;
   const LISTA_BIMESTRES = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
 
+  const ESCOLAS_REDE = [
+    { value: 'AURELIANO', nome: 'EMEF Cel. AURELIANO JUNQUEIRA FRANCO' },
+    { value: 'VILLARINHO', nome: 'EMEB Manoel Villarinho Rodrigues Jr.' },
+    { value: 'ALZIRA', nome: 'EMEF. Profa. Alzira De Freitas Casseb' },
+    { value: 'ANTONIA', nome: 'CEMEI Profa. Antonia Tomazella Sevilhano' },
+    { value: 'ALICE', nome: 'EMEC Prof. Alice Neves Garcia Ferreira' },
+    { value: 'HENRIQUE', nome: 'EMEC Prof. Henrique da Costa Garcia' },
+    { value: 'EDIR', nome: 'CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO' },
+    { value: 'MELICA', nome: 'CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA' },
+    { value: 'MARGARIDA', nome: 'CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO' },
+    { value: 'ORINGA', nome: 'CEMEI ORINGA BELODI FIOREZE' },
+    { value: 'SUMAIH', nome: 'CEMEI PROFA. SUMAIH CHAMAS VILELA' },
+    { value: 'ZENAIDE', nome: 'EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA' }
+  ];
+
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
+
+  // Dados consolidados para o farol de todas as escolas na Supervisão
+  let dadosEscolasSupervisao = {}; // { [value]: { nome, turmas, preenchidosPorBimestre } }
+  let escolaSelecionadaSup = '';
+  let turmaSelecionadaSup = '';
+
   let statusBimestresGlobal = {
     '1º Bimestre': true,
     '2º Bimestre': true,
@@ -1543,12 +1642,13 @@
     alternarAba(abaSalva === 'consulta' ? 'consulta' : 'principal');
 
     if (usuarioLogado.perfil === 'supervisao') {
-      btnTabPrincipal.innerText = 'Supervisão (Bimestres e Perguntas)';
+      btnTabPrincipal.innerText = 'Supervisão (Farol, Bimestres e Perguntas)';
       btnTabConsulta.innerText = 'Consultar / Imprimir Todas as Escolas';
       tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — Rede Completa';
 
       montarCamposGestao();
       await Promise.all([
+        carregarFarolTodasEscolasSupervisao(),
         carregarStatusBimestresSupervisao(),
         carregarPerguntasGestao(),
         prepararFiltrosConsulta()
@@ -1616,6 +1716,9 @@
     dadosTurmasConsulta = {};
     preenchidosPorBimestreGlobal = {};
     turmaSelecionadaCoord = '';
+    dadosEscolasSupervisao = {};
+    escolaSelecionadaSup = '';
+    turmaSelecionadaSup = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
@@ -1633,6 +1736,7 @@
     document.getElementById('banner-aluno-selecionado').classList.add('oculto');
     document.getElementById('aviso-bimestre-bloqueado').classList.add('oculto');
     document.getElementById('bloco-pendentes-coordenacao').classList.add('oculto');
+    document.getElementById('detalhe-escola-supervisao').classList.add('oculto');
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
     document.getElementById('tela-login').classList.remove('oculto');
@@ -1641,8 +1745,337 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3A: PAINEL SUPERVISÃO (LIBERAR/TRAVAR BIMESTRES + PERGUNTAS)
+     BLOCO JS 3A: PAINEL SUPERVISÃO (FAROL POR ESCOLA + BIMESTRES + PERGUNTAS)
      ======================================================================== */
+  function calcularFarolPorMapa(turmasObj, preenchidosObj, bimestre) {
+    const turmas = Object.keys(turmasObj || {});
+    const mapaBim = (preenchidosObj && preenchidosObj[bimestre]) || {};
+
+    let totalAlunos = 0;
+    let totalPreenchidos = 0;
+    let turmasCompletas = 0;
+    let turmasIncompletas = 0;
+    let turmasNaoIniciadas = 0;
+
+    turmas.forEach(turma => {
+      const alunos = (turmasObj[turma] && turmasObj[turma].alunos) || [];
+      const qtdT = alunos.length;
+      const mapaAlunosT = mapaBim[normalizarChave(turma)] || {};
+      let pT = 0;
+
+      alunos.forEach(nome => {
+        if (mapaAlunosT[normalizarChave(nome)]) pT++;
+      });
+
+      totalAlunos += qtdT;
+      totalPreenchidos += pT;
+
+      if (qtdT > 0 && pT === qtdT) {
+        turmasCompletas++;
+      } else if (pT > 0) {
+        turmasIncompletas++;
+      } else {
+        turmasNaoIniciadas++;
+      }
+    });
+
+    let cor = 'vermelho';
+    let rotulo = 'Não iniciado';
+
+    if (totalAlunos > 0 && totalPreenchidos === totalAlunos) {
+      cor = 'verde';
+      rotulo = 'Completo';
+    } else if (totalPreenchidos > 0) {
+      cor = 'amarelo';
+      rotulo = 'Incompleto';
+    }
+
+    return {
+      cor,
+      rotulo,
+      totalAlunos,
+      totalPreenchidos,
+      pendentesCount: Math.max(0, totalAlunos - totalPreenchidos),
+      totalTurmas: turmas.length,
+      turmasCompletas,
+      turmasIncompletas,
+      turmasNaoIniciadas
+    };
+  }
+
+  async function carregarFarolTodasEscolasSupervisao() {
+    const container = document.getElementById('lista-escolas-supervisao');
+    if (!container) return;
+
+    container.innerHTML = htmlLoader('Consultando status de todas as escolas...');
+
+    const resultados = await Promise.all(
+      ESCOLAS_REDE.map(async esc => {
+        if (cacheAPI.turmasEscola[esc.value] && cacheAPI.preenchidosEscola[esc.value]) {
+          return {
+            value: esc.value,
+            nome: esc.nome,
+            turmas: cacheAPI.turmasEscola[esc.value],
+            preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+          };
+        }
+
+        try {
+          const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola: esc.value });
+          if (res && res.sucesso) {
+            cacheAPI.turmasEscola[esc.value] = res.turmas || {};
+            cacheAPI.preenchidosEscola[esc.value] = res.preenchidosPorBimestre || {};
+            return {
+              value: esc.value,
+              nome: esc.nome,
+              turmas: cacheAPI.turmasEscola[esc.value],
+              preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+            };
+          }
+        } catch (e) {
+          // Segue com escola vazia caso haja falha de rede em uma aba
+        }
+
+        return {
+          value: esc.value,
+          nome: esc.nome,
+          turmas: {},
+          preenchidosPorBimestre: {}
+        };
+      })
+    );
+
+    dadosEscolasSupervisao = {};
+    resultados.forEach(item => {
+      dadosEscolasSupervisao[item.value] = {
+        nome: item.nome,
+        turmas: item.turmas,
+        preenchidosPorBimestre: item.preenchidosPorBimestre
+      };
+    });
+
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function renderizarFarolEscolasSupervisao() {
+    const container = document.getElementById('lista-escolas-supervisao');
+    const resumoEl = document.getElementById('resumo-escolas-supervisao');
+    const bimestre = document.getElementById('sup-bimestre-farol').value;
+
+    let countCompletas = 0;
+    let countIncompletas = 0;
+    let countNaoIniciadas = 0;
+
+    const cardsHtml = ESCOLAS_REDE.map(esc => {
+      const infoEsc = dadosEscolasSupervisao[esc.value] || { turmas: {}, preenchidosPorBimestre: {} };
+      const st = calcularFarolPorMapa(infoEsc.turmas, infoEsc.preenchidosPorBimestre, bimestre);
+
+      if (st.cor === 'verde') countCompletas++;
+      else if (st.cor === 'amarelo') countIncompletas++;
+      else countNaoIniciadas++;
+
+      const ativa = esc.value === escolaSelecionadaSup;
+
+      return `
+        <div class="card-sala-coord ${ativa ? 'selecionada' : ''}"
+             onclick="selecionarEscolaSupervisao('${esc.value}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${esc.nome}</h4>
+            <span class="farol-badge ${st.cor}">
+              <i class="luz-farol luz-${st.cor}"></i> ${st.rotulo}
+            </span>
+          </div>
+          <div style="font-size:0.86rem; color:#475569; line-height:1.35;">
+            Alunos preenchidos: <strong>${st.totalPreenchidos} / ${st.totalAlunos}</strong><br>
+            Turmas: <strong>${st.turmasCompletas}</strong> compl. &bull;
+            <strong>${st.turmasIncompletas}</strong> incompl. &bull;
+            <strong>${st.turmasNaoIniciadas}</strong> não inic.
+          </div>
+          <button type="button" style="width:100%; padding:8px 12px; font-size:0.85rem;"
+                  onclick="event.stopPropagation(); selecionarEscolaSupervisao('${esc.value}')">
+            Detalhar Escola
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    resumoEl.innerHTML = `
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-verde"></i> Completas</span>
+        <strong>${countCompletas}</strong>
+      </div>
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-amarelo"></i> Incompletas</span>
+        <strong>${countIncompletas}</strong>
+      </div>
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-vermelho"></i> Não iniciadas</span>
+        <strong>${countNaoIniciadas}</strong>
+      </div>
+    `;
+
+    container.innerHTML = cardsHtml;
+
+    if (escolaSelecionadaSup) {
+      renderizarDetalheEscolaSupervisao();
+    }
+  }
+
+  function selecionarEscolaSupervisao(valorEscola) {
+    escolaSelecionadaSup = valorEscola;
+    turmaSelecionadaSup = '';
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function aoMudarBimestreSupervisaoFarol() {
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function renderizarDetalheEscolaSupervisao() {
+    const detalheEl = document.getElementById('detalhe-escola-supervisao');
+    const tituloEl = document.getElementById('titulo-detalhe-escola-sup');
+    const subtituloEl = document.getElementById('subtitulo-detalhe-escola-sup');
+    const gridTurmasEl = document.getElementById('grid-turmas-escola-sup');
+    const blocoPendEl = document.getElementById('bloco-pendentes-sup');
+
+    const infoEsc = dadosEscolasSupervisao[escolaSelecionadaSup];
+    if (!infoEsc) {
+      detalheEl.classList.add('oculto');
+      return;
+    }
+
+    const bimestre = document.getElementById('sup-bimestre-farol').value;
+    const stEsc = calcularFarolPorMapa(infoEsc.turmas, infoEsc.preenchidosPorBimestre, bimestre);
+    const turmas = Object.keys(infoEsc.turmas || {}).sort();
+
+    detalheEl.classList.remove('oculto');
+    tituloEl.innerText = `${infoEsc.nome} — ${bimestre}`;
+    subtituloEl.innerHTML = `Status: <strong>${stEsc.rotulo}</strong> &bull; Alunos preenchidos: <strong>${stEsc.totalPreenchidos} / ${stEsc.totalAlunos}</strong> &bull; Pendentes: <strong>${stEsc.pendentesCount}</strong>`;
+
+    if (turmas.length === 0) {
+      gridTurmasEl.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Nenhuma turma com alunos ativos encontrada nesta escola.</p>';
+      blocoPendEl.classList.add('oculto');
+      return;
+    }
+
+    if (!turmaSelecionadaSup || !infoEsc.turmas[turmaSelecionadaSup]) {
+      turmaSelecionadaSup = turmas[0];
+    }
+
+    const mapaBim = (infoEsc.preenchidosPorBimestre && infoEsc.preenchidosPorBimestre[bimestre]) || {};
+
+    gridTurmasEl.innerHTML = turmas.map(turma => {
+      const alunos = infoEsc.turmas[turma].alunos || [];
+      const totalA = alunos.length;
+      const mapaAl = mapaBim[normalizarChave(turma)] || {};
+      let preenA = 0;
+      const pendA = [];
+
+      alunos.forEach(a => {
+        if (mapaAl[normalizarChave(a)]) preenA++;
+        else pendA.push(a);
+      });
+
+      let corT = 'vermelho';
+      let rotuloT = 'Não iniciado';
+      if (totalA > 0 && preenA === totalA) {
+        corT = 'verde';
+        rotuloT = 'Completo';
+      } else if (preenA > 0) {
+        corT = 'amarelo';
+        rotuloT = 'Incompleto';
+      }
+
+      const ativaT = turma === turmaSelecionadaSup;
+
+      return `
+        <div class="card-sala-coord ${ativaT ? 'selecionada' : ''}"
+             onclick="selecionarTurmaSupervisao('${turma.replace(/'/g, "\\'")}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${turma}</h4>
+            <span class="farol-badge ${corT}">
+              <i class="luz-farol luz-${corT}"></i> ${rotuloT}
+            </span>
+          </div>
+          <div style="font-size:0.86rem; color:#475569;">
+            Preenchidos: <strong>${preenA} / ${totalA}</strong><br>
+            Pendentes: <strong>${pendA.length}</strong>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    renderizarPendentesTurmaSupervisao(infoEsc, turmaSelecionadaSup, bimestre);
+  }
+
+  function selecionarTurmaSupervisao(turma) {
+    turmaSelecionadaSup = turma;
+    renderizarDetalheEscolaSupervisao();
+  }
+
+  function renderizarPendentesTurmaSupervisao(infoEsc, turma, bimestre) {
+    const blocoPendEl = document.getElementById('bloco-pendentes-sup');
+    const tituloPendEl = document.getElementById('titulo-pendentes-sup');
+    const subPendEl = document.getElementById('subtitulo-pendentes-sup');
+    const listaPendEl = document.getElementById('lista-alunos-pendentes-sup');
+
+    const alunos = (infoEsc.turmas[turma] && infoEsc.turmas[turma].alunos) || [];
+    const mapaBim = (infoEsc.preenchidosPorBimestre && infoEsc.preenchidosPorBimestre[bimestre]) || {};
+    const mapaAl = mapaBim[normalizarChave(turma)] || {};
+
+    const pendentes = alunos.filter(a => !mapaAl[normalizarChave(a)]);
+
+    blocoPendEl.classList.remove('oculto');
+    tituloPendEl.innerText = `${infoEsc.nome} — Turma ${turma} (${bimestre})`;
+
+    if (pendentes.length === 0) {
+      subPendEl.innerHTML = `Todos os <strong>${alunos.length}</strong> alunos ativos desta turma foram preenchidos no ${bimestre}.`;
+      listaPendEl.innerHTML = '';
+      return;
+    }
+
+    subPendEl.innerHTML = `Faltam <strong>${pendentes.length}</strong> de <strong>${alunos.length}</strong> alunos ativos:`;
+    listaPendEl.innerHTML = pendentes.map(nomeAluno => `
+      <li class="item-aluno-pendente">
+        <span>${nomeAluno}</span>
+        <button type="button" class="btn-link-aluno"
+                onclick="abrirFichaSupervisaoNaConsulta('${escolaSelecionadaSup}', '${turma.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+          Abrir Ficha
+        </button>
+      </li>
+    `).join('');
+  }
+
+  async function abrirEscolaSelecionadaNaConsulta() {
+    if (!escolaSelecionadaSup) return;
+    alternarAba('consulta');
+    const selEscola = document.getElementById('cons-escola');
+    selEscola.value = escolaSelecionadaSup;
+    await aoMudarEscolaConsulta();
+    if (turmaSelecionadaSup) {
+      const selTurma = document.getElementById('cons-turma');
+      selTurma.value = turmaSelecionadaSup;
+      aoMudarTurmaConsulta();
+    }
+  }
+
+  async function abrirFichaSupervisaoNaConsulta(escola, turma, nomeAluno) {
+    alternarAba('consulta');
+    const selEscola = document.getElementById('cons-escola');
+    selEscola.value = escola;
+    await aoMudarEscolaConsulta();
+
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turma;
+    aoMudarTurmaConsulta();
+
+    const selAluno = document.getElementById('cons-aluno');
+    selAluno.value = nomeAluno;
+    await carregarFichaConsulta();
+  }
+
   function renderizarCardsBimestresSupervisao(statusObj) {
     statusBimestresGlobal = Object.assign({}, statusBimestresGlobal, statusObj || {});
     const container = document.getElementById('grid-bimestres-supervisao');
@@ -1827,14 +2260,14 @@
     });
 
     let cor = 'vermelho';
-    let rotulo = 'Nenhum';
+    let rotulo = 'Não iniciado';
 
     if (totalAtivos > 0 && preenchidosCount === totalAtivos) {
       cor = 'verde';
       rotulo = 'Completo';
     } else if (preenchidosCount > 0) {
       cor = 'amarelo';
-      rotulo = 'Parcial';
+      rotulo = 'Incompleto';
     }
 
     return {
