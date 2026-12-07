@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistema Pedagógico</title>
+  <title>Fichas Avaliativas — Prefeitura Municipal de Monte Azul Pta.</title>
   <style>
     :root {
       --primaria: #1e40af;
@@ -15,12 +15,26 @@
       --sucesso: #15803d;
       --erro: #b91c1c;
       --print-table-font: 10.5pt;
+      --url-fundo-login: url('https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S8fj7cWuoJrBC8DLP4-eoAAteUwNLaGhxcza7sU8wCxq4GpteSNuwd3amMAvnEZnDC1yd3iVPlAkN7z_Xz7EpCeTi8DnLNSSI7zXk10Yp2mkTixsdICj3mAPoHMj2l7ECCjxg=s1360-w1360-h1020');
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--fundo); color: var(--texto); padding: 20px; }
 
-    .container { max-width: 1120px; margin: 0 auto; }
+    /* Camada de imagem com transparência atrás do card de login */
+    .fundo-login-imagem {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: var(--url-fundo-login);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
     .card {
       background: var(--card);
       border-radius: 10px;
@@ -29,6 +43,12 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       border: 1px solid #e2e8f0;
       animation: fadeIn 0.18s ease-out;
+    }
+
+    #tela-login {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
 
     @keyframes fadeIn {
@@ -983,6 +1003,9 @@
 </head>
 <body>
 
+<!-- Fundo com transparência exclusivamente na sessão de login -->
+<div id="fundo-login-imagem" class="fundo-login-imagem no-print"></div>
+
 <div class="container">
 
   <!-- ======================================================================
@@ -1005,7 +1028,7 @@
     </div>
   </div>
 
-<!-- ======================================================================
+  <!-- ======================================================================
        SESSÃO 1: TELA DE LOGIN (CPF COM ENTER E MÁSCARA AUTOMÁTICA)
        ====================================================================== -->
   <section id="tela-login" class="card no-print" style="max-width: 440px; margin: 60px auto;">
@@ -1128,7 +1151,6 @@
       <div class="loader-inline"><span class="spinner"></span> Carregando salas da escola...</div>
     </div>
 
-    <!-- Bloco de alunos ativos que ainda não tiveram o formulário preenchido -->
     <div id="bloco-pendentes-coordenacao" class="bloco-pendentes-coord oculto">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
@@ -1495,6 +1517,7 @@
 
   async function abrirSistema(restaurandoSessao) {
     document.getElementById('tela-login').classList.add('oculto');
+    document.getElementById('fundo-login-imagem').classList.add('oculto');
     document.getElementById('tela-boas-vindas').classList.remove('oculto');
     document.getElementById('barra-navegacao').classList.remove('oculto');
 
@@ -1613,6 +1636,7 @@
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
     document.getElementById('tela-login').classList.remove('oculto');
+    document.getElementById('fundo-login-imagem').classList.remove('oculto');
     limparMensagem('msg-login');
   }
 
