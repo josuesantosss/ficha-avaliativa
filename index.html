@@ -1365,6 +1365,8 @@
      ======================================================================== */
   const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
   const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
+  const STORAGE_KEY_ULTIMA_ATIVIDADE = 'sistema_pedagogico_ultima_atividade_v1';
+  const TEMPO_INATIVIDADE_MS = 10 * 60 * 1000; // 10 minutos
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
   const MAX_CHARS_OBS = 600;
   const ALERTA_CHARS_RESTANTES = 20;
@@ -1390,9 +1392,9 @@
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
+  let timerInatividade = null;
 
-  // Dados consolidados para o farol de todas as escolas na Supervisão
-  let dadosEscolasSupervisao = {}; // { [value]: { nome, turmas, preenchidosPorBimestre } }
+  let dadosEscolasSupervisao = {};
   let escolaSelecionadaSup = '';
   let turmaSelecionadaSup = '';
 
@@ -1423,19 +1425,79 @@
     montarBoxesObservacoes();
     inicializarContadoresObservacoes();
     configurarInputCPF();
+    iniciarMonitorInatividade();
 
     const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
     if (salvo) {
       try {
         usuarioLogado = JSON.parse(salvo);
         if (usuarioLogado && usuarioLogado.cpf) {
-          await abrirSistema(true);
+          const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
+          if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
+            pararTimerInatividade();
+            localStorage.removeItem(STORAGE_KEY_USUARIO);
+            localStorage.removeItem(STORAGE_KEY_ABA);
+            usuarioLogado = null;
+            mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+          } else {
+            registrarAtividadeUsuario();
+            await abrirSistema(true);
+          }
         }
       } catch (e) {
         localStorage.removeItem(STORAGE_KEY_USUARIO);
       }
     }
   });
+
+  function registrarAtividadeUsuario() {
+    if (!usuarioLogado) return;
+    localStorage.setItem(STORAGE_KEY_ULTIMA_ATIVIDADE, String(Date.now()));
+    reiniciarTimerInatividade();
+  }
+
+  function reiniciarTimerInatividade() {
+    if (timerInatividade) {
+      clearTimeout(timerInatividade);
+      timerInatividade = null;
+    }
+
+    if (!usuarioLogado) return;
+
+    timerInatividade = setTimeout(function() {
+      if (usuarioLogado) {
+        sair();
+        mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+      }
+    }, TEMPO_INATIVIDADE_MS);
+  }
+
+  function pararTimerInatividade() {
+    if (timerInatividade) {
+      clearTimeout(timerInatividade);
+      timerInatividade = null;
+    }
+    localStorage.removeItem(STORAGE_KEY_ULTIMA_ATIVIDADE);
+  }
+
+  function iniciarMonitorInatividade() {
+    const eventos = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
+    eventos.forEach(ev => {
+      window.addEventListener(ev, registrarAtividadeUsuario, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && usuarioLogado) {
+        const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
+        if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
+          sair();
+          mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+        } else {
+          reiniciarTimerInatividade();
+        }
+      }
+    });
+  }
 
   function configurarInputCPF() {
     const inputCpf = document.getElementById('input-cpf');
@@ -1570,6 +1632,7 @@
     usuarioLogado.turma = vinculo.turma;
     usuarioLogado.selecaoConfirmada = true;
     localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+    registrarAtividadeUsuario();
 
     document.getElementById('bv-escola').innerText = usuarioLogado.escola;
     fecharModalSelecaoEscola();
@@ -1605,6 +1668,7 @@
       usuarioLogado = res.usuario;
       usuarioLogado.selecaoConfirmada = !professorTemMultiplasSalas(usuarioLogado);
       localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+      registrarAtividadeUsuario();
       await abrirSistema(false);
     } catch (err) {
       mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique sua conexão.', 'erro');
@@ -1711,6 +1775,7 @@
   }
 
   function sair() {
+    pararTimerInatividade();
     usuarioLogado = null;
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
