@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fichas Avaliativas — Prefeitura Municipal de Monte Azul Pta.</title>
+  <style>
+    :root {
+      --primaria: #1e40af;
+      --primaria-hover: #1d4ed8;
+      --primaria-escura: #172554;
+      --fundo: #f1f5f9;
+      --card: #ffffff;
+      --texto: #1e293b;
+      --borda: #cbd5e1;
+      --sucesso: #15803d;
+      --erro: #b91c1c;
+      --sidebar-largura: 275px;
+      --print-table-font: 10.5pt;
+      --url-fundo-login: url('https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S8fj7cWuoJrBC8DLP4-eoAAteUwNLaGhxcza7sU8wCxq4GpteSNuwd3amMAvnEZnDC1yd3iVPlAkN7z_Xz7EpCeTi8DnLNSSI7zXk10Yp2mkTixsdICj3mAPoHMj2l7ECCjxg=s1360-w1360-h1020');
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--fundo); color: var(--texto); }
+
+    /* Camada de imagem com transparência atrás do card de login */
+    .fundo-login-imagem {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: var(--url-fundo-login);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Estrutura App Shell com Barra Lateral no Desktop */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-largura);
+      flex-shrink: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 2px 0 12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-topo {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 14px;
+    }
+    .sidebar-titulo {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .sidebar-subtitulo {
+      margin: 4px 0 0 0;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .sidebar-usuario-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .sidebar-usuario-nome {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+    .sidebar-usuario-escola {
+      color: #cbd5e1;
+      font-size: 0.76rem;
+    }
+
+    .menu-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .menu-grupo {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .menu-item-btn {
+      width: 100%;
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .menu-item-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .menu-item-btn.ativo {
+      background: var(--primaria);
+      color: #ffffff;
+    }
+
+    .submenu-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 0 6px 14px;
+      margin-top: 2px;
+      border-left: 2px solid rgba(96, 165, 250, 0.35);
+      margin-left: 12px;
+    }
+    .submenu-btn {
+      width: 100%;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .submenu-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+    .submenu-btn.ativo {
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .sidebar-rodape {
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Botão e backdrop do menu ocultável no mobile */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+    .btn-menu-mobile {
+      background: var(--primaria);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 990;
+    }
+    .sidebar-backdrop.visivel {
+      display: block;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    #tela-login {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .oculto { display: none !important; }
+
+    h1, h2, h3 { margin-top: 0; color: var(--primaria); }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      background-color: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
+    }
+
+    button {
+      background: var(--primaria);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+    button:hover { background: var(--primaria-hover); }
+    button:active { transform: scale(0.99); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    button.secundario { background: #64748b; }
+    button.secundario:hover { background: #475569; }
+    button.imprimir { background: #0f766e; }
+    button.imprimir:hover { background: #115e59; }
+    button.trocar-escola { background: #0284c7; }
+    button.trocar-escola:hover { background: #0369a1; }
+
+    /* ======================================================================
+       FAROL POR TURMA / ESCOLA E BLOCO DE ALUNOS PENDENTES
+       ====================================================================== */
+    .barra-filtro-coord {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+    .legenda-farol {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #334155;
+      align-items: center;
+    }
+    .legenda-farol span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .luz-farol {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+    }
+    .luz-verde {
+      background: #16a34a;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.55);
+    }
+    .luz-amarelo {
+      background: #eab308;
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.55);
+    }
+    .luz-vermelho {
+      background: #dc2626;
+      box-shadow: 0 0 8px rgba(220, 38, 38, 0.55);
+    }
+
+    .resumo-rede-sup {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .resumo-stat-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .resumo-stat-box strong { font-size: 1.1rem; }
+
+    .card-sala-coord {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primaria);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-sala-coord.selecionada {
+      border-color: var(--primaria);
+      background: #eff6ff;
+    }
+    .card-sala-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-sala-coord h4 {
+      margin: 0;
+      color: var(--primaria);
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+    .farol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .farol-badge.verde { border-color: #86efac; color: #15803d; background: #f0fdf4; }
+    .farol-badge.amarelo { border-color: #fde047; color: #a16207; background: #fefce8; }
+    .farol-badge.vermelho { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+
+    .bloco-pendentes-coord {
+      margin-top: 22px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .bloco-pendentes-coord h3 {
+      margin: 0 0 6px 0;
+      color: #92400e;
+      font-size: 1.05rem;
+    }
+    .lista-alunos-pendentes {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .item-aluno-pendente {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .btn-link-aluno {
+      background: #d97706;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .btn-link-aluno:hover { background: #b45309; }
+
+    /* ======================================================================
+       CONTROLE DE BIMESTRES (SUPERVISÃO) + AVISO DE BLOQUEIO (PROFESSOR)
+       ====================================================================== */
+    .box-controle-bimestres {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .grid-bimestres-controle {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .card-bimestre-status {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status-liberado {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .status-travado {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    button.btn-travar {
+      background: #dc2626;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    button.btn-travar:hover { background: #b91c1c; }
+    button.btn-liberar {
+      background: #15803d;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    button.btn-liberar:hover { background: #166534; }
+
+    .aviso-bimestre-travado {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 5px solid #dc2626;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .editor-conteudo.bloqueado-visual {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* ======================================================================
+       POPUP MODAL: ESCOLHA DE ESCOLA/SALA (APENAS PROFESSORES COM +1 SALA)
+       ====================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.16s ease-out;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      border: 1px solid #e2e8f0;
+    }
+    .modal-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+      color: var(--primaria);
+    }
+    .modal-subtitulo {
+      color: #475569;
+      font-size: 0.92rem;
+      margin: 0 0 18px 0;
+      line-height: 1.45;
+    }
+    .lista-opcoes-vinculo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .opcao-vinculo-card {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+    .opcao-vinculo-card:hover {
+      border-color: var(--primaria);
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .opcao-vinculo-card.selecionada {
+      border-color: var(--primaria);
+      background: #dbeafe;
+    }
+    .opcao-vinculo-escola {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .opcao-vinculo-turma {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+    .opcao-vinculo-seta {
+      font-weight: 700;
+      color: var(--primaria);
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+    .modal-rodape {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Indicador de carregamento fluido */
+    .loader-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #475569;
+      font-weight: 600;
+      padding: 12px 0;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #cbd5e1;
+      border-top-color: var(--primaria);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Cabeçalho de Boas-Vindas */
+    .header-boas-vindas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-left: 5px solid var(--primaria);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primaria);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Topo do Painel Professor */
+    .barra-topo-professor {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.8fr;
+      gap: 14px;
+      align-items: end;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .info-turma-fixa {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+    .info-turma-fixa strong { color: var(--primaria); }
+
+    /* Banner com o nome do aluno no topo do questionário */
+    .destaque-aluno {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--primaria);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 10px 0 20px 0;
+    }
+    .destaque-aluno strong { color: var(--primaria); }
+
+    /* Layout Desktop em 2 Colunas (Tela do Professor) */
+    .linha-pergunta-prof {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .linha-pergunta-prof .col-pergunta {
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      color: var(--texto);
+    }
+    .linha-pergunta-prof .col-dropdown select {
+      margin-bottom: 0;
+    }
+
+    /* ======================================================================
+       4 BOXES DE OBSERVAÇÕES (1 POR BIMESTRE) COM EDITOR RICO + CONTADOR
+       ====================================================================== */
+    .secao-observacoes-bimestres {
+      border-top: 3px solid var(--primaria);
+      margin-top: 26px;
+      padding-top: 18px;
+    }
+    .box-observacoes-prof {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primaria);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .editor-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #e2e8f0;
+      border: 1px solid var(--borda);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 6px 8px;
+    }
+    .btn-format {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 36px;
+    }
+    .btn-format:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primaria);
+      color: var(--primaria);
+    }
+    .editor-conteudo {
+      width: 100%;
+      min-height: 95px;
+      padding: 10px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 0 0 6px 6px;
+      background: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--texto);
+      outline: none;
+    }
+    .editor-conteudo:focus {
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
+    }
+    .editor-conteudo:empty:before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .editor-conteudo ul { margin: 5px 0; padding-left: 22px; }
+    .editor-conteudo li { margin-bottom: 2px; }
+    .contador-regressivo {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+      transition: color 0.15s ease;
+    }
+    .contador-regressivo.alerta-limite {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    /* Blocos de Perguntas (Supervisão) */
+    .bloco-pergunta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    /* Cards de Salas / Escolas */
+    .grid-salas-coord {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .sessao-disciplina {
+      border-top: 3px solid var(--primaria);
+      margin-top: 22px;
+      padding-top: 16px;
+    }
+    .alerta {
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .alerta-sucesso { background: #dcfce7; color: var(--sucesso); }
+    .alerta-erro { background: #fee2e2; color: var(--erro); }
+
+    /* ======================================================================
+       ESTILOS DA FICHA A4 (PÁGINA 1: TABELAS | PÁGINA 2: 4 BOXES + 1 ASSINATURA)
+       ====================================================================== */
+    .folha-a4 {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 20px;
+      margin-top: 16px;
+      color: #0f172a;
+    }
+
+    .cabecalho-a4 {
+      height: 4cm;
+      min-height: 4cm;
+      max-height: 4cm;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .cabecalho-a4-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      gap: 10px;
+    }
+    .cabecalho-a4 h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .cabecalho-a4-sub {
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .cabecalho-a4-topo-dir {
+      text-align: right;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .cabecalho-a4-dados {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+
+    .tabela-a4 {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .tabela-a4 thead { display: table-header-group; }
+    .tabela-a4 tr { break-inside: avoid; page-break-inside: avoid; }
+    .tabela-a4 th,
+    .tabela-a4 td {
+      border: 1px solid #475569;
+      padding: 5px 8px;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+    .tabela-a4 th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .tabela-a4 th.col-perg-header {
+      width: 72%;
+      text-align: left;
+      font-size: 1.05rem;
+    }
+    .tabela-a4 th.col-bim-header {
+      width: 7%;
+      text-align: center;
+      padding: 5px 2px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .tabela-a4 td.col-perg {
+      text-align: left;
+      color: #0f172a;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .tabela-a4 td.col-bim {
+      text-align: center;
+      font-weight: 700;
+      padding: 5px 2px;
+      color: #1e3a8a;
+    }
+
+    .legenda-siglas {
+      font-size: 0.95rem;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-top: 6px;
+    }
+
+    .a4-pagina-2 {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed #94a3b8;
+    }
+    .indicador-pagina-2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .titulo-secao-pag2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .a4-bim-obs-card {
+      border: 1px solid #475569;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .a4-bim-obs-header {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-bottom: 1px solid #475569;
+    }
+    .a4-bim-obs-body {
+      padding: 8px 12px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      min-height: 85px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .a4-bim-obs-body ul { margin: 3px 0; padding-left: 20px; }
+    .a4-bim-obs-body li { margin-bottom: 2px; }
+
+    .a4-assinatura-unica {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 28px;
+      padding: 0 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .linha-ass-unica {
+      border-top: 1px solid #334155;
+      margin-top: 64px;
+      padding-top: 6px;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .folha-a4.medindo-impressao {
+      width: 196mm !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+    .folha-a4.medindo-impressao .cabecalho-a4 {
+      height: 4cm !important;
+      min-height: 4cm !important;
+      max-height: 4cm !important;
+      padding: 6px 12px !important;
+      margin-bottom: 5px !important;
+    }
+    .folha-a4.medindo-impressao .cabecalho-a4 h3 { font-size: 12pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-sub,
+    .folha-a4.medindo-impressao .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
+    .folha-a4.medindo-impressao .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
+    .folha-a4.medindo-impressao .tabela-a4 {
+      margin-bottom: 5px !important;
+      font-size: var(--print-table-font) !important;
+    }
+    .folha-a4.medindo-impressao .tabela-a4 th {
+      padding: 2.5px 5px !important;
+      font-size: var(--print-table-font) !important;
+    }
+    .folha-a4.medindo-impressao .tabela-a4 th.col-bim-header {
+      font-size: 8.5pt !important;
+      padding: 2.5px 1px !important;
+    }
+    .folha-a4.medindo-impressao .tabela-a4 td {
+      padding: 2px 5px !important;
+      line-height: 1.15 !important;
+      font-size: var(--print-table-font) !important;
+    }
+    .folha-a4.medindo-impressao .tabela-a4 td.col-bim { padding: 2px 1px !important; }
+    .folha-a4.medindo-impressao .legenda-siglas {
+      font-size: 9pt !important;
+      padding: 3px 6px !important;
+      margin-top: 3px !important;
+    }
+
+    /* ======================================================================
+       RESPONSIVIDADE MOBILE: BARRA LATERAL OCULTÁVEL (GAVETA)
+       ====================================================================== */
+    @media (max-width: 900px) {
+      .app-shell {
+        flex-direction: column;
+      }
+
+      .mobile-topbar.visivel-mobile {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        width: min(82vw, 290px);
+        transform: translateX(-100%);
+      }
+      .sidebar.aberta {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        padding: 14px;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .barra-topo-professor,
+      .linha-pergunta-prof,
+      .cabecalho-a4-dados,
+      .a4-assinatura-unica {
+        grid-template-columns: 1fr;
+      }
+      .cabecalho-a4 { height: auto; max-height: none; }
+      .folha-a4 { overflow-x: auto; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm 7mm;
+      }
+
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .no-print, .sidebar, .mobile-topbar, .sidebar-backdrop { display: none !important; }
+
+      .app-shell, .main-content, .container, #painel-consulta {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .folha-a4 {
+        display: block !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+
+      .a4-pagina-1 {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .cabecalho-a4 {
+        height: 4cm !important;
+        min-height: 4cm !important;
+        max-height: 4cm !important;
+        padding: 6px 12px !important;
+        margin-bottom: 5px !important;
+        background: #fff !important;
+      }
+      .cabecalho-a4 h3 { font-size: 12pt !important; }
+      .cabecalho-a4-sub { font-size: 9.5pt !important; }
+      .cabecalho-a4-topo-dir { font-size: 9.5pt !important; }
+      .cabecalho-a4-dados { font-size: 10.5pt !important; gap: 2px 10px !important; }
+
+      .tabela-a4 {
+        width: 100% !important;
+        margin-bottom: 5px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
+      }
+      .tabela-a4 th {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 2.5px 5px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
+      }
+      .tabela-a4 th.col-perg-header { width: 72% !important; }
+      .tabela-a4 th.col-bim-header {
+        width: 7% !important;
+        font-size: 8.5pt !important;
+        padding: 2.5px 1px !important;
+      }
+      .tabela-a4 td {
+        padding: 2px 5px !important;
+        line-height: 1.15 !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
+      }
+      .tabela-a4 td.col-bim {
+        padding: 2px 1px !important;
+        font-size: var(--print-table-font, 10.5pt) !important;
+        color: #000 !important;
+      }
+
+      .legenda-siglas {
+        font-size: 9pt !important;
+        padding: 3px 6px !important;
+        margin-top: 3px !important;
+        background: #fff !important;
+      }
+
+      .a4-pagina-2 {
+        display: block !important;
+        break-before: page !important;
+        page-break-before: always !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-top: 0 !important;
+        padding-top: 1mm !important;
+        border-top: none !important;
+      }
+
+      .titulo-secao-pag2 {
+        font-size: 11pt !important;
+        margin-bottom: 3mm !important;
+      }
+
+      .a4-bim-obs-card {
+        margin-bottom: 3mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .a4-bim-obs-header {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 10pt !important;
+        padding: 2.5px 8px !important;
+      }
+      .a4-bim-obs-body {
+        padding: 5px 8px !important;
+        font-size: 10.5pt !important;
+        line-height: 1.3 !important;
+        min-height: 44mm !important;
+        max-height: 48mm !important;
+        overflow: hidden !important;
+      }
+      .a4-bim-obs-body ul { margin: 2px 0 !important; padding-left: 16px !important; }
+      .a4-bim-obs-body li {
+        font-size: 10.5pt !important;
+        line-height: 1.28 !important;
+        margin-bottom: 1px !important;
+      }
+
+      .a4-assinatura-unica {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16mm !important;
+        margin-top: 4mm !important;
+        padding: 0 6mm !important;
+      }
+      .linha-ass-unica {
+        margin-top: 18mm !important;
+        padding-top: 3px !important;
+        font-size: 10pt !important;
+        line-height: 1.25 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fundo com transparência exclusivamente na sessão de login -->
+<div id="fundo-login-imagem" class="fundo-login-imagem no-print"></div>
+
+<!-- Backdrop escuro ao abrir o menu lateral no mobile -->
+<div id="sidebar-backdrop" class="sidebar-backdrop no-print" onclick="fecharSidebarMobile()"></div>
+
+<div class="app-shell">
+
+  <!-- ======================================================================
+       BARRA LATERAL DE MENUS E SUBMENUS (DESKTOP FIXA / MOBILE OCULTÁVEL)
+       ====================================================================== -->
+  <aside id="sidebar-menu" class="sidebar oculto no-print">
+    <div class="sidebar-topo">
+      <h1 class="sidebar-titulo">Fichas Avaliativas</h1>
+      <p class="sidebar-subtitulo">Prefeitura Municipal de Monte Azul Pta.</p>
+    </div>
+
+    <div class="sidebar-usuario-box">
+      <div id="sb-usuario-nome" class="sidebar-usuario-nome">-</div>
+      <div id="sb-usuario-cargo" style="color:#93c5fd; font-weight:600; font-size:0.78rem; margin-bottom:2px;">-</div>
+      <div id="sb-usuario-escola" class="sidebar-usuario-escola">-</div>
+    </div>
+
+    <nav id="menu-navegacao-lateral" class="menu-lista"></nav>
+
+    <div class="sidebar-rodape">
+      <button type="button" id="btn-trocar-escola" class="trocar-escola oculto"
+              style="width:100%; padding:9px 12px; font-size:0.86rem;"
+              onclick="abrirModalSelecaoEscola(true)">
+        Trocar Escola / Sala
+      </button>
+      <button type="button" class="secundario"
+              style="width:100%; padding:9px 12px; font-size:0.86rem;"
+              onclick="sair()">
+        Sair
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <!-- Barra superior apenas no mobile para abrir/fechar o menu lateral -->
+    <div id="mobile-topbar" class="mobile-topbar oculto no-print">
+      <button type="button" class="btn-menu-mobile" onclick="alternarSidebarMobile()">
+        &#9776; Menu
+      </button>
+      <span id="mobile-titulo-atual" style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        Fichas Avaliativas
+      </span>
+    </div>
+
+    <div class="container">
+
+      <!-- ======================================================================
+           POPUP MODAL: ESCOLHA DE ESCOLA/SALA (APENAS PROFESSORES COM +1 SALA)
+           ====================================================================== -->
+      <div id="modal-selecao-escola" class="modal-overlay oculto no-print">
+        <div class="modal-box">
+          <h3>Selecione a Escola / Sala</h3>
+          <p class="modal-subtitulo">
+            Olá, <strong id="modal-nome-prof"></strong>! Identificamos mais de uma sala vinculada ao seu CPF. Escolha qual escola deseja preencher o formulário:
+          </p>
+
+          <div id="lista-opcoes-vinculo" class="lista-opcoes-vinculo"></div>
+
+          <div class="modal-rodape">
+            <button type="button" id="btn-fechar-modal-escola" class="secundario oculto" onclick="fecharModalSelecaoEscola()">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           SESSÃO 1: TELA DE LOGIN (CPF COM ENTER E MÁSCARA AUTOMÁTICA)
+           ====================================================================== -->
+      <section id="tela-login" class="card no-print" style="max-width: 440px; margin: 60px auto;">
+        <h1 style="margin: 0 0 4px 0; font-size: 1.55rem;">Fichas Avaliativas</h1>
+        <p style="color:#475569; font-size:0.95rem; font-weight:600; margin: 0 0 14px 0;">
+          Prefeitura Municipal de Monte Azul Pta.
+        </p>
+        <p style="color:#475569; font-size:0.9rem; margin: 0 0 16px 0;">
+          Digite seu CPF cadastrado para continuar.
+        </p>
+
+        <label for="input-cpf">CPF</label>
+        <input type="text" id="input-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+
+        <button id="btn-entrar" onclick="realizarLogin()" style="width: 100%;">Entrar</button>
+        <div id="msg-login"></div>
+      </section>
+
+      <!-- ======================================================================
+           SESSÃO 2: CABEÇALHO DE BOAS-VINDAS
+           ====================================================================== -->
+      <section id="tela-boas-vindas" class="card header-boas-vindas oculto no-print">
+        <div>
+          <span id="bv-cargo" class="badge"></span>
+          <h2 style="margin: 8px 0 4px 0;">Bem-vindo(a), <span id="bv-nome"></span>!</h2>
+          <p style="margin: 0; color: #475569;"><strong>Escola:</strong> <span id="bv-escola"></span></p>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SESSÃO 3A: PAINEL SUPERVISÃO (FAROL ESCOLAS + BIMESTRES + PERGUNTAS)
+           ====================================================================== -->
+      <section id="painel-supervisao" class="card oculto no-print">
+        <h2>Painel da Supervisão</h2>
+
+        <!-- Submenu 1: Farol de Preenchimento por Escola -->
+        <div id="subsecao-sup-farol" class="box-controle-bimestres" style="border-left-color: var(--primaria);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="margin: 0 0 4px 0;">Farol de Preenchimento por Escola</h3>
+              <p style="margin: 0; color: #475569; font-size: 0.88rem;">
+                Acompanhe as escolas completas, incompletas ou não iniciadas e clique em uma escola para detalhar turmas e alunos pendentes.
+              </p>
+            </div>
+            <div style="min-width: 210px;">
+              <label for="sup-bimestre-farol" style="margin-bottom:4px;">Bimestre de Referência:</label>
+              <select id="sup-bimestre-farol" onchange="aoMudarBimestreSupervisaoFarol()" style="margin-bottom:0;">
+                <option value="1º Bimestre">1º Bimestre</option>
+                <option value="2º Bimestre">2º Bimestre</option>
+                <option value="3º Bimestre">3º Bimestre</option>
+                <option value="4º Bimestre">4º Bimestre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="barra-filtro-coord" style="margin-top: 10px;">
+            <div id="resumo-escolas-supervisao" class="resumo-rede-sup" style="flex:1; margin-top:0;"></div>
+            <div class="legenda-farol">
+              <span><i class="luz-farol luz-verde"></i> Completo</span>
+              <span><i class="luz-farol luz-amarelo"></i> Incompleto</span>
+              <span><i class="luz-farol luz-vermelho"></i> Não iniciado</span>
+            </div>
+          </div>
+
+          <div id="lista-escolas-supervisao" class="grid-salas-coord">
+            <div class="loader-inline"><span class="spinner"></span> Carregando farol das escolas...</div>
+          </div>
+
+          <div id="detalhe-escola-supervisao" class="bloco-pendentes-coord oculto" style="background:#ffffff; border-color:#cbd5e1; border-left-color:var(--primaria);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 id="titulo-detalhe-escola-sup" style="color:var(--primaria); margin:0 0 4px 0;"></h3>
+                <div id="subtitulo-detalhe-escola-sup" style="font-size:0.88rem; color:#475569;"></div>
+              </div>
+              <button type="button" class="secundario" style="padding:7px 14px; font-size:0.84rem;"
+                      onclick="abrirEscolaSelecionadaNaConsulta()">
+                Abrir na Consulta A4
+              </button>
+            </div>
+
+            <div id="grid-turmas-escola-sup" class="grid-salas-coord" style="margin-top:12px;"></div>
+
+            <div id="bloco-pendentes-sup" class="bloco-pendentes-coord oculto" style="margin-top:16px;">
+              <h3 id="titulo-pendentes-sup">Alunos Pendentes de Preenchimento</h3>
+              <div id="subtitulo-pendentes-sup" style="font-size:0.88rem; color:#78350f;"></div>
+              <ul id="lista-alunos-pendentes-sup" class="lista-alunos-pendentes"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submenu 2: Liberar / Travar Bimestres para os Professores -->
+        <div id="subsecao-sup-bimestres" class="box-controle-bimestres">
+          <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
+          <p style="margin: 0; color: #475569; font-size: 0.88rem;">
+            Ao travar ou liberar um bimestre, a regra aplica-se imediatamente a todos os professores (perguntas e caixas de observações).
+          </p>
+          <div id="grid-bimestres-supervisao" class="grid-bimestres-controle"></div>
+          <div id="msg-bimestres-supervisao"></div>
+        </div>
+
+        <!-- Submenu 3: Cadastro de Perguntas por Série -->
+        <div id="subsecao-sup-perguntas">
+          <h3>Cadastro de Perguntas por Série</h3>
+          <p style="color:#475569; font-size:0.9rem;">
+            Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores de todas as escolas.
+          </p>
+
+          <div class="grid-2">
+            <div>
+              <label for="gestao-serie">Série / Ano</label>
+              <select id="gestao-serie" onchange="carregarPerguntasGestao()">
+                <option value="1º Ano">1º Ano</option>
+                <option value="2º Ano">2º Ano</option>
+                <option value="3º Ano">3º Ano</option>
+                <option value="4º Ano">4º Ano</option>
+                <option value="5º Ano">5º Ano</option>
+              </select>
+            </div>
+            <div>
+              <label for="gestao-sessao">Disciplina / Sessão</label>
+              <select id="gestao-sessao" onchange="carregarPerguntasGestao()">
+                <option value="Sessão 1: Língua Portuguesa">Sessão 1: Língua Portuguesa</option>
+                <option value="Sessão 2: Matemática">Sessão 2: Matemática</option>
+                <option value="Sessão 3: Aspectos Socioemocionais e Atitudinais">Sessão 3: Aspectos Socioemocionais e Atitudinais</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="container-campos-gestao"></div>
+
+          <button id="btn-salvar-gestao" onclick="salvarPerguntas()">Salvar Perguntas na Planilha</button>
+          <div id="msg-gestao"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
+           ====================================================================== -->
+      <section id="painel-coordenacao" class="card oculto no-print">
+        <h2>Painel da Coordenação Escolar</h2>
+        <p style="color:#475569; font-size:0.95rem; margin-bottom:8px;">
+          <strong>Unidade Escolar:</strong> <span id="coord-nome-escola">-</span>
+        </p>
+
+        <div id="subsecao-coord-farol">
+          <div class="barra-filtro-coord">
+            <div style="min-width: 210px;">
+              <label for="coord-bimestre" style="margin-bottom:4px;">Bimestre de Referência:</label>
+              <select id="coord-bimestre" onchange="aoMudarBimestreCoordenacao()" style="margin-bottom:0;">
+                <option value="1º Bimestre">1º Bimestre</option>
+                <option value="2º Bimestre">2º Bimestre</option>
+                <option value="3º Bimestre">3º Bimestre</option>
+                <option value="4º Bimestre">4º Bimestre</option>
+              </select>
+            </div>
+
+            <div class="legenda-farol">
+              <span><i class="luz-farol luz-verde"></i> Completo</span>
+              <span><i class="luz-farol luz-amarelo"></i> Incompleto</span>
+              <span><i class="luz-farol luz-vermelho"></i> Não iniciado</span>
+            </div>
+          </div>
+
+          <div id="lista-salas-coordenacao" class="grid-salas-coord">
+            <div class="loader-inline"><span class="spinner"></span> Carregando salas da escola...</div>
+          </div>
+        </div>
+
+        <div id="bloco-pendentes-coordenacao" class="bloco-pendentes-coord oculto">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 id="titulo-pendentes-coord">Alunos Pendentes de Preenchimento</h3>
+              <div id="subtitulo-pendentes-coord" style="font-size:0.88rem; color:#78350f;"></div>
+            </div>
+            <button type="button" class="secundario" style="padding:7px 14px; font-size:0.84rem;"
+                    onclick="abrirTurmaSelecionadaNaConsulta()">
+              Ir para Consulta da Sala
+            </button>
+          </div>
+          <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES DE OBSERVAÇÃO)
+           ====================================================================== -->
+      <section id="painel-professor" class="card oculto no-print">
+        <h2>Formulário Pedagógico Bimestral</h2>
+
+        <div class="barra-topo-professor">
+          <div class="info-turma-fixa">
+            <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
+          </div>
+
+          <div>
+            <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre das Respostas:</label>
+            <select id="prof-bimestre" onchange="aoMudarBimestreProfessor()" style="margin-bottom: 0;">
+              <option value="1º Bimestre">1º Bimestre</option>
+              <option value="2º Bimestre">2º Bimestre</option>
+              <option value="3º Bimestre">3º Bimestre</option>
+              <option value="4º Bimestre">4º Bimestre</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="prof-aluno" style="margin-bottom: 6px;">Selecione o Aluno:</label>
+            <select id="prof-aluno" onchange="aoSelecionarAlunoProfessor()" style="margin-bottom: 0;">
+              <option value="">Carregando alunos...</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="aviso-bimestre-bloqueado" class="aviso-bimestre-travado oculto"></div>
+
+        <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
+          <div>
+            <strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span>
+            &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span>
+          </div>
+        </div>
+
+        <div id="subsecao-prof-perguntas">
+          <div id="container-formulario-prof"></div>
+        </div>
+
+        <div id="container-obs-prof" class="secao-observacoes-bimestres oculto">
+          <h3>Informações e Observações do(a) Professor(a):</h3>
+          <p style="color:#475569; font-size:0.88rem; margin-top:-6px; margin-bottom:14px;">
+            Preencha o campo correspondente ao bimestre avaliado (limite máximo de <strong>600 caracteres</strong> por bimestre para ajuste na folha A4).
+          </p>
+
+          <div id="grid-boxes-observacoes"></div>
+        </div>
+
+        <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
+          Salvar Avaliação do Aluno
+        </button>
+        <div id="msg-professor"></div>
+      </section>
+
+      <!-- ======================================================================
+           SESSÃO 5: PÁGINA DE CONSULTA POR ESCOLA, TURMA E ALUNO
+           ====================================================================== -->
+      <section id="painel-consulta" class="card oculto">
+        <div class="no-print">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h2 id="titulo-painel-consulta" style="margin:0;">Consulta de Avaliações e Impressão (A4)</h2>
+            <button id="btn-imprimir-a4" class="imprimir oculto" onclick="imprimirFichaA4()">
+              Imprimir Ficha (A4)
+            </button>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="cons-escola">Escola</label>
+              <select id="cons-escola" onchange="aoMudarEscolaConsulta()">
+                <option value="">-- Selecione a Escola --</option>
+                <option value="AURELIANO">EMEF Cel. AURELIANO JUNQUEIRA FRANCO</option>
+                <option value="VILLARINHO">EMEB Manoel Villarinho Rodrigues Jr.</option>
+                <option value="ALZIRA">EMEF. Profa. Alzira De Freitas Casseb</option>
+                <option value="ANTONIA">CEMEI Profa. Antonia Tomazella Sevilhano</option>
+                <option value="ALICE">EMEC Prof. Alice Neves Garcia Ferreira</option>
+                <option value="HENRIQUE">EMEC Prof. Henrique da Costa Garcia</option>
+                <option value="EDIR">CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO</option>
+                <option value="MELICA">CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA</option>
+                <option value="MARGARIDA">CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO</option>
+                <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
+                <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA</option>
+                <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cons-turma">Turma / Sala</label>
+              <select id="cons-turma" onchange="aoMudarTurmaConsulta()">
+                <option value="">-- Selecione a Turma --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cons-aluno">Aluno</label>
+              <select id="cons-aluno" onchange="carregarFichaConsulta()">
+                <option value="">-- Selecione o Aluno --</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="msg-consulta"></div>
+        </div>
+
+        <div id="area-impressao-a4" class="folha-a4 oculto"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ========================================================================
+     URL DA API DO GOOGLE APPS SCRIPT
+     ======================================================================== */
+  const API_URL = "https://script.google.com/macros/s/AKfycbzc64fiMFi131-5DVGpR9f_AU2KKVOEDrfBjxCNoTzV5-oy9_gXX8Z-uv0-vi0JjB3-Xw/exec";
+
+  /* ========================================================================
+     BLOCO JS 1: ESTADO GLOBAL, CACHE EM MEMÓRIA E PERSISTÊNCIA DE LOGIN
+     ======================================================================== */
+  const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
+  const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
+  const STORAGE_KEY_ULTIMA_ATIVIDADE = 'sistema_pedagogico_ultima_atividade_v1';
+  const TEMPO_INATIVIDADE_MS = 10 * 60 * 1000; // 10 minutos
+  const TOTAL_PERGUNTAS_POR_SESSAO = 15;
+  const MAX_CHARS_OBS = 600;
+  const ALERTA_CHARS_RESTANTES = 20;
+  const LISTA_BIMESTRES = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
+
+  const ESCOLAS_REDE = [
+    { value: 'AURELIANO', nome: 'EMEF Cel. AURELIANO JUNQUEIRA FRANCO' },
+    { value: 'VILLARINHO', nome: 'EMEB Manoel Villarinho Rodrigues Jr.' },
+    { value: 'ALZIRA', nome: 'EMEF. Profa. Alzira De Freitas Casseb' },
+    { value: 'ANTONIA', nome: 'CEMEI Profa. Antonia Tomazella Sevilhano' },
+    { value: 'ALICE', nome: 'EMEC Prof. Alice Neves Garcia Ferreira' },
+    { value: 'HENRIQUE', nome: 'EMEC Prof. Henrique da Costa Garcia' },
+    { value: 'EDIR', nome: 'CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO' },
+    { value: 'MELICA', nome: 'CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA' },
+    { value: 'MARGARIDA', nome: 'CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO' },
+    { value: 'ORINGA', nome: 'CEMEI ORINGA BELODI FIOREZE' },
+    { value: 'SUMAIH', nome: 'CEMEI PROFA. SUMAIH CHAMAS VILELA' },
+    { value: 'ZENAIDE', nome: 'EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA' }
+  ];
+
+  let usuarioLogado = null;
+  let serieAtualProfessor = '';
+  let dadosTurmasConsulta = {};
+  let preenchidosPorBimestreGlobal = {};
+  let turmaSelecionadaCoord = '';
+  let timerInatividade = null;
+  let menuAtivoAtual = 'principal';
+  let gruposExpandidos = {
+    supervisao: true,
+    coordenacao: true,
+    professor: true
+  };
+
+  let dadosEscolasSupervisao = {};
+  let escolaSelecionadaSup = '';
+  let turmaSelecionadaSup = '';
+
+  let statusBimestresGlobal = {
+    '1º Bimestre': true,
+    '2º Bimestre': true,
+    '3º Bimestre': true,
+    '4º Bimestre': true
+  };
+
+  const cacheAPI = {
+    perguntas: {},
+    turmasEscola: {},
+    preenchidosEscola: {},
+    observacoesAluno: {},
+    fichaAluno: {}
+  };
+
+  function limparCacheDados() {
+    cacheAPI.perguntas = {};
+    cacheAPI.turmasEscola = {};
+    cacheAPI.preenchidosEscola = {};
+    cacheAPI.observacoesAluno = {};
+    cacheAPI.fichaAluno = {};
+  }
+
+  window.addEventListener('DOMContentLoaded', async function() {
+    montarBoxesObservacoes();
+    inicializarContadoresObservacoes();
+    configurarInputCPF();
+    iniciarMonitorInatividade();
+
+    const salvo = localStorage.getItem(STORAGE_KEY_USUARIO);
+    if (salvo) {
+      try {
+        usuarioLogado = JSON.parse(salvo);
+        if (usuarioLogado && usuarioLogado.cpf) {
+          const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
+          if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
+            pararTimerInatividade();
+            localStorage.removeItem(STORAGE_KEY_USUARIO);
+            localStorage.removeItem(STORAGE_KEY_ABA);
+            usuarioLogado = null;
+            mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+          } else {
+            registrarAtividadeUsuario();
+            await abrirSistema(true);
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY_USUARIO);
+      }
+    }
+  });
+
+  /* ========================================================================
+     BLOCO JS 1B: CONTROLE DO MENU LATERAL (DESKTOP) E GAVETA (MOBILE)
+     ======================================================================== */
+  function alternarSidebarMobile() {
+    const sidebar = document.getElementById('sidebar-menu');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (!sidebar || !backdrop) return;
+
+    const vaiAbrir = !sidebar.classList.contains('aberta');
+    sidebar.classList.toggle('aberta', vaiAbrir);
+    backdrop.classList.toggle('visivel', vaiAbrir);
+  }
+
+  function fecharSidebarMobile() {
+    const sidebar = document.getElementById('sidebar-menu');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (sidebar) sidebar.classList.remove('aberta');
+    if (backdrop) backdrop.classList.remove('visivel');
+  }
+
+  function rolarParaElemento(idElemento) {
+    fecharSidebarMobile();
+    const el = document.getElementById(idElemento);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function construirMenuLateral() {
+    const navEl = document.getElementById('menu-navegacao-lateral');
+    if (!navEl || !usuarioLogado) return;
+
+    document.getElementById('sb-usuario-nome').innerText = usuarioLogado.nome || '-';
+    document.getElementById('sb-usuario-cargo').innerText = usuarioLogado.cargo || '-';
+    document.getElementById('sb-usuario-escola').innerText = usuarioLogado.escola || '-';
+
+    let html = '';
+
+    if (usuarioLogado.perfil === 'supervisao') {
+      html = `
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'principal' ? 'ativo' : ''}"
+                  onclick="selecionarMenuPrincipal('supervisao')">
+            <span>Painel da Supervisão</span>
+            <span>${gruposExpandidos.supervisao ? '&#9662;' : '&#9656;'}</span>
+          </button>
+          <div class="submenu-lista ${gruposExpandidos.supervisao ? '' : 'oculto'}">
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('supervisao', 'subsecao-sup-farol', 'Farol por Escola')">
+              Farol por Escola
+            </button>
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('supervisao', 'subsecao-sup-bimestres', 'Liberar / Travar Bimestres')">
+              Liberar / Travar Bimestres
+            </button>
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('supervisao', 'subsecao-sup-perguntas', 'Cadastro de Perguntas')">
+              Cadastro de Perguntas
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'consulta' ? 'ativo' : ''}"
+                  onclick="selecionarMenuConsulta('Consultar / Imprimir A4')">
+            <span>Consultar / Imprimir A4</span>
+          </button>
+        </div>
+      `;
+    } else if (usuarioLogado.perfil === 'coordenacao') {
+      html = `
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'principal' ? 'ativo' : ''}"
+                  onclick="selecionarMenuPrincipal('coordenacao')">
+            <span>Salas e Farol da Escola</span>
+            <span>${gruposExpandidos.coordenacao ? '&#9662;' : '&#9656;'}</span>
+          </button>
+          <div class="submenu-lista ${gruposExpandidos.coordenacao ? '' : 'oculto'}">
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-farol', 'Farol das Turmas')">
+              Farol das Turmas
+            </button>
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('coordenacao', 'bloco-pendentes-coordenacao', 'Alunos Pendentes')">
+              Alunos Pendentes
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'consulta' ? 'ativo' : ''}"
+                  onclick="selecionarMenuConsulta('Consultar / Imprimir Fichas')">
+            <span>Consultar / Imprimir Fichas</span>
+          </button>
+        </div>
+      `;
+    } else {
+      html = `
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'principal' ? 'ativo' : ''}"
+                  onclick="selecionarMenuPrincipal('professor')">
+            <span>Formulário Pedagógico</span>
+            <span>${gruposExpandidos.professor ? '&#9662;' : '&#9656;'}</span>
+          </button>
+          <div class="submenu-lista ${gruposExpandidos.professor ? '' : 'oculto'}">
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('professor', 'subsecao-prof-perguntas', 'Questionário')">
+              Questionário
+            </button>
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('professor', 'container-obs-prof', 'Observações (1º–4º Bim)')">
+              Observações (1º–4º Bim)
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-grupo">
+          <button type="button" class="menu-item-btn ${menuAtivoAtual === 'consulta' ? 'ativo' : ''}"
+                  onclick="selecionarMenuConsulta('Consultar Bimestres')">
+            <span>Consultar Bimestres</span>
+          </button>
+        </div>
+      `;
+    }
+
+    navEl.innerHTML = html;
+  }
+
+  function selecionarMenuPrincipal(perfil) {
+    if (gruposExpandidos.hasOwnProperty(perfil)) {
+      gruposExpandidos[perfil] = !gruposExpandidos[perfil];
+    }
+    menuAtivoAtual = 'principal';
+    alternarAba('principal');
+    construirMenuLateral();
+    fecharSidebarMobile();
+  }
+
+  function selecionarSubmenu(perfil, idAlvo, tituloMobile) {
+    if (gruposExpandidos.hasOwnProperty(perfil)) {
+      gruposExpandidos[perfil] = true;
+    }
+    menuAtivoAtual = 'principal';
+    alternarAba('principal');
+    construirMenuLateral();
+    if (tituloMobile) {
+      document.getElementById('mobile-titulo-atual').innerText = tituloMobile;
+    }
+    rolarParaElemento(idAlvo);
+  }
+
+  function selecionarMenuConsulta(tituloMobile) {
+    menuAtivoAtual = 'consulta';
+    alternarAba('consulta');
+    construirMenuLateral();
+    if (tituloMobile) {
+      document.getElementById('mobile-titulo-atual').innerText = tituloMobile;
+    }
+    fecharSidebarMobile();
+  }
+
+  function registrarAtividadeUsuario() {
+    if (!usuarioLogado) return;
+    localStorage.setItem(STORAGE_KEY_ULTIMA_ATIVIDADE, String(Date.now()));
+    reiniciarTimerInatividade();
+  }
+
+  function reiniciarTimerInatividade() {
+    if (timerInatividade) {
+      clearTimeout(timerInatividade);
+      timerInatividade = null;
+    }
+
+    if (!usuarioLogado) return;
+
+    timerInatividade = setTimeout(function() {
+      if (usuarioLogado) {
+        sair();
+        mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+      }
+    }, TEMPO_INATIVIDADE_MS);
+  }
+
+  function pararTimerInatividade() {
+    if (timerInatividade) {
+      clearTimeout(timerInatividade);
+      timerInatividade = null;
+    }
+    localStorage.removeItem(STORAGE_KEY_ULTIMA_ATIVIDADE);
+  }
+
+  function iniciarMonitorInatividade() {
+    const eventos = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
+    eventos.forEach(ev => {
+      window.addEventListener(ev, registrarAtividadeUsuario, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden && usuarioLogado) {
+        const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
+        if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
+          sair();
+          mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+        } else {
+          reiniciarTimerInatividade();
+        }
+      }
+    });
+  }
+
+  function configurarInputCPF() {
+    const inputCpf = document.getElementById('input-cpf');
+    if (!inputCpf) return;
+
+    inputCpf.addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    inputCpf.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        realizarLogin();
+      }
+    });
+  }
+
+  async function chamarAPI(acao, dados = {}) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ acao, dados })
+    });
+    return await response.json();
+  }
+
+  function htmlLoader(texto) {
+    return `<div class="loader-inline"><span class="spinner"></span> ${texto}</div>`;
+  }
+
+  function mostrarMensagem(idElemento, texto, tipo) {
+    document.getElementById(idElemento).innerHTML = `<div class="alerta alerta-${tipo}">${texto}</div>`;
+  }
+
+  function limparMensagem(idElemento) {
+    document.getElementById(idElemento).innerHTML = '';
+  }
+
+  function normalizarChave(texto) {
+    return String(texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  function abreviarRespostaSNP(valor) {
+    const texto = String(valor || '').trim();
+    if (!texto || texto === '-') return '-';
+
+    const norm = normalizarChave(texto);
+    if (norm === 's' || norm.startsWith('sim') || norm.startsWith('desenvolveu') || norm.startsWith('atingiu')) {
+      return 'S';
+    }
+    if (norm === 'n' || norm.startsWith('nao')) {
+      return 'N';
+    }
+    if (norm === 'p' || norm.startsWith('parcial') || norm.startsWith('em desenvolvimento')) {
+      return 'P';
+    }
+    return texto.charAt(0).toUpperCase();
+  }
+
+  function preencherSelect(selectEl, placeholder, itens, getValue = x => x, getLabel = x => x) {
+    const options = [`<option value="">${placeholder}</option>`];
+    for (let i = 0; i < itens.length; i++) {
+      const val = String(getValue(itens[i])).replace(/"/g, '&quot;');
+      const lbl = String(getLabel(itens[i]));
+      options.push(`<option value="${val}">${lbl}</option>`);
+    }
+    selectEl.innerHTML = options.join('');
+  }
+
+  /* ========================================================================
+     BLOCO JS 2: LOGIN, POPUP MULTI-ESCOLA/SALA E ROTEAMENTO POR PERFIL
+     ======================================================================== */
+  function professorTemMultiplasSalas(usuario) {
+    return (
+      usuario &&
+      usuario.perfil === 'professor' &&
+      Array.isArray(usuario.vinculos) &&
+      usuario.vinculos.length > 1
+    );
+  }
+
+  function abrirModalSelecaoEscola(permitirCancelar) {
+    if (!professorTemMultiplasSalas(usuarioLogado)) return;
+    fecharSidebarMobile();
+
+    document.getElementById('modal-nome-prof').innerText = usuarioLogado.nome || 'Professor(a)';
+    const listaEl = document.getElementById('lista-opcoes-vinculo');
+
+    listaEl.innerHTML = usuarioLogado.vinculos.map((v, idx) => {
+      const ativa =
+        usuarioLogado.selecaoConfirmada &&
+        v.escola === usuarioLogado.escola &&
+        v.turma === usuarioLogado.turma;
+
+      return `
+        <div class="opcao-vinculo-card ${ativa ? 'selecionada' : ''}" onclick="selecionarVinculoProfessor(${idx})">
+          <div>
+            <div class="opcao-vinculo-escola">${v.escola || 'Escola não informada'}</div>
+            <div class="opcao-vinculo-turma"><strong>Sala / Turma:</strong> ${v.turma || '-'}</div>
+          </div>
+          <div class="opcao-vinculo-seta">${ativa ? 'Atual' : 'Selecionar &rarr;'}</div>
+        </div>
+      `;
+    }).join('');
+
+    const btnCancelar = document.getElementById('btn-fechar-modal-escola');
+    if (permitirCancelar) {
+      btnCancelar.classList.remove('oculto');
+    } else {
+      btnCancelar.classList.add('oculto');
+    }
+
+    document.getElementById('modal-selecao-escola').classList.remove('oculto');
+  }
+
+  function fecharModalSelecaoEscola() {
+    document.getElementById('modal-selecao-escola').classList.add('oculto');
+  }
+
+  async function selecionarVinculoProfessor(indice) {
+    const vinculo = usuarioLogado.vinculos[indice];
+    if (!vinculo) return;
+
+    usuarioLogado.escola = vinculo.escola;
+    usuarioLogado.turma = vinculo.turma;
+    usuarioLogado.selecaoConfirmada = true;
+    localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+    registrarAtividadeUsuario();
+
+    document.getElementById('bv-escola').innerText = usuarioLogado.escola;
+    document.getElementById('sb-usuario-escola').innerText = usuarioLogado.escola;
+    fecharModalSelecaoEscola();
+
+    limparCaixasObservacoes();
+    document.getElementById('banner-aluno-selecionado').classList.add('oculto');
+    document.getElementById('area-impressao-a4').classList.add('oculto');
+    limparMensagem('msg-professor');
+    limparMensagem('msg-consulta');
+
+    await inicializarPainelProfessor();
+  }
+
+  async function realizarLogin() {
+    const cpf = document.getElementById('input-cpf').value;
+    const btn = document.getElementById('btn-entrar');
+    limparMensagem('msg-login');
+
+    if (!cpf.trim()) {
+      mostrarMensagem('msg-login', 'Por favor, informe seu CPF.', 'erro');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Verificando...';
+
+    try {
+      const res = await chamarAPI('autenticarUsuario', { cpf });
+      if (!res.sucesso) {
+        mostrarMensagem('msg-login', res.mensagem, 'erro');
+        return;
+      }
+      usuarioLogado = res.usuario;
+      usuarioLogado.selecaoConfirmada = !professorTemMultiplasSalas(usuarioLogado);
+      localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
+      registrarAtividadeUsuario();
+      await abrirSistema(false);
+    } catch (err) {
+      mostrarMensagem('msg-login', 'Erro ao conectar na API. Verifique sua conexão.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Entrar';
+    }
+  }
+
+  async function abrirSistema(restaurandoSessao) {
+    document.getElementById('tela-login').classList.add('oculto');
+    document.getElementById('fundo-login-imagem').classList.add('oculto');
+    document.getElementById('sidebar-menu').classList.remove('oculto');
+    document.getElementById('mobile-topbar').classList.add('visivel-mobile');
+    document.getElementById('tela-boas-vindas').classList.remove('oculto');
+
+    document.getElementById('bv-cargo').innerText = usuarioLogado.cargo;
+    document.getElementById('bv-nome').innerText = usuarioLogado.nome;
+    document.getElementById('bv-escola').innerText = usuarioLogado.escola;
+
+    const tituloConsulta = document.getElementById('titulo-painel-consulta');
+    const btnImprimir = document.getElementById('btn-imprimir-a4');
+    const btnTrocarEscola = document.getElementById('btn-trocar-escola');
+
+    btnImprimir.classList.add('oculto');
+
+    if (professorTemMultiplasSalas(usuarioLogado)) {
+      btnTrocarEscola.classList.remove('oculto');
+    } else {
+      btnTrocarEscola.classList.add('oculto');
+    }
+
+    const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
+    menuAtivoAtual = abaSalva === 'consulta' ? 'consulta' : 'principal';
+    construirMenuLateral();
+    alternarAba(menuAtivoAtual);
+
+    if (usuarioLogado.perfil === 'supervisao') {
+      tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — Rede Completa';
+      document.getElementById('mobile-titulo-atual').innerText = 'Supervisão';
+
+      montarCamposGestao();
+      await Promise.all([
+        carregarFarolTodasEscolasSupervisao(),
+        carregarStatusBimestresSupervisao(),
+        carregarPerguntasGestao(),
+        prepararFiltrosConsulta()
+      ]);
+
+    } else if (usuarioLogado.perfil === 'coordenacao') {
+      tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — ' + usuarioLogado.escola;
+      document.getElementById('mobile-titulo-atual').innerText = 'Coordenação';
+
+      document.getElementById('coord-nome-escola').innerText = usuarioLogado.escola;
+      await prepararFiltrosConsulta();
+      renderizarFarolSalasCoordenacao();
+
+    } else {
+      tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
+      document.getElementById('mobile-titulo-atual').innerText = 'Formulário Pedagógico';
+
+      if (professorTemMultiplasSalas(usuarioLogado) && (!restaurandoSessao || !usuarioLogado.selecaoConfirmada)) {
+        abrirModalSelecaoEscola(false);
+        return;
+      }
+
+      await inicializarPainelProfessor();
+    }
+  }
+
+  function alternarAba(aba) {
+    localStorage.setItem(STORAGE_KEY_ABA, aba);
+    menuAtivoAtual = aba === 'consulta' ? 'consulta' : 'principal';
+
+    const painelSupervisao = document.getElementById('painel-supervisao');
+    const painelCoordenacao = document.getElementById('painel-coordenacao');
+    const painelProf = document.getElementById('painel-professor');
+    const painelConsulta = document.getElementById('painel-consulta');
+
+    painelSupervisao.classList.add('oculto');
+    painelCoordenacao.classList.add('oculto');
+    painelProf.classList.add('oculto');
+    painelConsulta.classList.add('oculto');
+
+    if (menuAtivoAtual === 'principal') {
+      if (usuarioLogado.perfil === 'supervisao') {
+        painelSupervisao.classList.remove('oculto');
+      } else if (usuarioLogado.perfil === 'coordenacao') {
+        painelCoordenacao.classList.remove('oculto');
+      } else {
+        painelProf.classList.remove('oculto');
+      }
+    } else {
+      painelConsulta.classList.remove('oculto');
+    }
+
+    construirMenuLateral();
+  }
+
+  function sair() {
+    pararTimerInatividade();
+    fecharSidebarMobile();
+    usuarioLogado = null;
+    serieAtualProfessor = '';
+    dadosTurmasConsulta = {};
+    preenchidosPorBimestreGlobal = {};
+    turmaSelecionadaCoord = '';
+    dadosEscolasSupervisao = {};
+    escolaSelecionadaSup = '';
+    turmaSelecionadaSup = '';
+    limparCacheDados();
+    localStorage.removeItem(STORAGE_KEY_USUARIO);
+    localStorage.removeItem(STORAGE_KEY_ABA);
+
+    document.getElementById('input-cpf').value = '';
+    limparCaixasObservacoes();
+    fecharModalSelecaoEscola();
+    document.getElementById('sidebar-menu').classList.add('oculto');
+    document.getElementById('mobile-topbar').classList.remove('visivel-mobile');
+    document.getElementById('btn-trocar-escola').classList.add('oculto');
+    document.getElementById('tela-boas-vindas').classList.add('oculto');
+    document.getElementById('painel-supervisao').classList.add('oculto');
+    document.getElementById('painel-coordenacao').classList.add('oculto');
+    document.getElementById('painel-professor').classList.add('oculto');
+    document.getElementById('painel-consulta').classList.add('oculto');
+    document.getElementById('banner-aluno-selecionado').classList.add('oculto');
+    document.getElementById('aviso-bimestre-bloqueado').classList.add('oculto');
+    document.getElementById('bloco-pendentes-coordenacao').classList.add('oculto');
+    document.getElementById('detalhe-escola-supervisao').classList.add('oculto');
+    document.getElementById('area-impressao-a4').classList.add('oculto');
+    document.getElementById('btn-imprimir-a4').classList.add('oculto');
+    document.getElementById('tela-login').classList.remove('oculto');
+    document.getElementById('fundo-login-imagem').classList.remove('oculto');
+    limparMensagem('msg-login');
+  }
+
+  /* ========================================================================
+     BLOCO JS 3A: PAINEL SUPERVISÃO (FAROL POR ESCOLA + BIMESTRES + PERGUNTAS)
+     ======================================================================== */
+  function calcularFarolPorMapa(turmasObj, preenchidosObj, bimestre) {
+    const turmas = Object.keys(turmasObj || {});
+    const mapaBim = (preenchidosObj && preenchidosObj[bimestre]) || {};
+
+    let totalAlunos = 0;
+    let totalPreenchidos = 0;
+    let turmasCompletas = 0;
+    let turmasIncompletas = 0;
+    let turmasNaoIniciadas = 0;
+
+    turmas.forEach(turma => {
+      const alunos = (turmasObj[turma] && turmasObj[turma].alunos) || [];
+      const qtdT = alunos.length;
+      const mapaAlunosT = mapaBim[normalizarChave(turma)] || {};
+      let pT = 0;
+
+      alunos.forEach(nome => {
+        if (mapaAlunosT[normalizarChave(nome)]) pT++;
+      });
+
+      totalAlunos += qtdT;
+      totalPreenchidos += pT;
+
+      if (qtdT > 0 && pT === qtdT) {
+        turmasCompletas++;
+      } else if (pT > 0) {
+        turmasIncompletas++;
+      } else {
+        turmasNaoIniciadas++;
+      }
+    });
+
+    let cor = 'vermelho';
+    let rotulo = 'Não iniciado';
+
+    if (totalAlunos > 0 && totalPreenchidos === totalAlunos) {
+      cor = 'verde';
+      rotulo = 'Completo';
+    } else if (totalPreenchidos > 0) {
+      cor = 'amarelo';
+      rotulo = 'Incompleto';
+    }
+
+    return {
+      cor,
+      rotulo,
+      totalAlunos,
+      totalPreenchidos,
+      pendentesCount: Math.max(0, totalAlunos - totalPreenchidos),
+      totalTurmas: turmas.length,
+      turmasCompletas,
+      turmasIncompletas,
+      turmasNaoIniciadas
+    };
+  }
+
+  async function carregarFarolTodasEscolasSupervisao() {
+    const container = document.getElementById('lista-escolas-supervisao');
+    if (!container) return;
+
+    container.innerHTML = htmlLoader('Consultando status de todas as escolas...');
+
+    const resultados = await Promise.all(
+      ESCOLAS_REDE.map(async esc => {
+        if (cacheAPI.turmasEscola[esc.value] && cacheAPI.preenchidosEscola[esc.value]) {
+          return {
+            value: esc.value,
+            nome: esc.nome,
+            turmas: cacheAPI.turmasEscola[esc.value],
+            preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+          };
+        }
+
+        try {
+          const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola: esc.value });
+          if (res && res.sucesso) {
+            cacheAPI.turmasEscola[esc.value] = res.turmas || {};
+            cacheAPI.preenchidosEscola[esc.value] = res.preenchidosPorBimestre || {};
+            return {
+              value: esc.value,
+              nome: esc.nome,
+              turmas: cacheAPI.turmasEscola[esc.value],
+              preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+            };
+          }
+        } catch (e) {
+          // Segue com escola vazia caso haja falha de rede em uma aba
+        }
+
+        return {
+          value: esc.value,
+          nome: esc.nome,
+          turmas: {},
+          preenchidosPorBimestre: {}
+        };
+      })
+    );
+
+    dadosEscolasSupervisao = {};
+    resultados.forEach(item => {
+      dadosEscolasSupervisao[item.value] = {
+        nome: item.nome,
+        turmas: item.turmas,
+        preenchidosPorBimestre: item.preenchidosPorBimestre
+      };
+    });
+
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function renderizarFarolEscolasSupervisao() {
+    const container = document.getElementById('lista-escolas-supervisao');
+    const resumoEl = document.getElementById('resumo-escolas-supervisao');
+    const bimestre = document.getElementById('sup-bimestre-farol').value;
+
+    let countCompletas = 0;
+    let countIncompletas = 0;
+    let countNaoIniciadas = 0;
+
+    const cardsHtml = ESCOLAS_REDE.map(esc => {
+      const infoEsc = dadosEscolasSupervisao[esc.value] || { turmas: {}, preenchidosPorBimestre: {} };
+      const st = calcularFarolPorMapa(infoEsc.turmas, infoEsc.preenchidosPorBimestre, bimestre);
+
+      if (st.cor === 'verde') countCompletas++;
+      else if (st.cor === 'amarelo') countIncompletas++;
+      else countNaoIniciadas++;
+
+      const ativa = esc.value === escolaSelecionadaSup;
+
+      return `
+        <div class="card-sala-coord ${ativa ? 'selecionada' : ''}"
+             onclick="selecionarEscolaSupervisao('${esc.value}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${esc.nome}</h4>
+            <span class="farol-badge ${st.cor}">
+              <i class="luz-farol luz-${st.cor}"></i> ${st.rotulo}
+            </span>
+          </div>
+          <div style="font-size:0.86rem; color:#475569; line-height:1.35;">
+            Alunos preenchidos: <strong>${st.totalPreenchidos} / ${st.totalAlunos}</strong><br>
+            Turmas: <strong>${st.turmasCompletas}</strong> compl. &bull;
+            <strong>${st.turmasIncompletas}</strong> incompl. &bull;
+            <strong>${st.turmasNaoIniciadas}</strong> não inic.
+          </div>
+          <button type="button" style="width:100%; padding:8px 12px; font-size:0.85rem;"
+                  onclick="event.stopPropagation(); selecionarEscolaSupervisao('${esc.value}')">
+            Detalhar Escola
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    resumoEl.innerHTML = `
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-verde"></i> Completas</span>
+        <strong>${countCompletas}</strong>
+      </div>
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-amarelo"></i> Incompletas</span>
+        <strong>${countIncompletas}</strong>
+      </div>
+      <div class="resumo-stat-box">
+        <span><i class="luz-farol luz-vermelho"></i> Não iniciadas</span>
+        <strong>${countNaoIniciadas}</strong>
+      </div>
+    `;
+
+    container.innerHTML = cardsHtml;
+
+    if (escolaSelecionadaSup) {
+      renderizarDetalheEscolaSupervisao();
+    }
+  }
+
+  function selecionarEscolaSupervisao(valorEscola) {
+    escolaSelecionadaSup = valorEscola;
+    turmaSelecionadaSup = '';
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function aoMudarBimestreSupervisaoFarol() {
+    renderizarFarolEscolasSupervisao();
+  }
+
+  function renderizarDetalheEscolaSupervisao() {
+    const detalheEl = document.getElementById('detalhe-escola-supervisao');
+    const tituloEl = document.getElementById('titulo-detalhe-escola-sup');
+    const subtituloEl = document.getElementById('subtitulo-detalhe-escola-sup');
+    const gridTurmasEl = document.getElementById('grid-turmas-escola-sup');
+    const blocoPendEl = document.getElementById('bloco-pendentes-sup');
+
+    const infoEsc = dadosEscolasSupervisao[escolaSelecionadaSup];
+    if (!infoEsc) {
+      detalheEl.classList.add('oculto');
+      return;
+    }
+
+    const bimestre = document.getElementById('sup-bimestre-farol').value;
+    const stEsc = calcularFarolPorMapa(infoEsc.turmas, infoEsc.preenchidosPorBimestre, bimestre);
+    const turmas = Object.keys(infoEsc.turmas || {}).sort();
+
+    detalheEl.classList.remove('oculto');
+    tituloEl.innerText = `${infoEsc.nome} — ${bimestre}`;
+    subtituloEl.innerHTML = `Status: <strong>${stEsc.rotulo}</strong> &bull; Alunos preenchidos: <strong>${stEsc.totalPreenchidos} / ${stEsc.totalAlunos}</strong> &bull; Pendentes: <strong>${stEsc.pendentesCount}</strong>`;
+
+    if (turmas.length === 0) {
+      gridTurmasEl.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Nenhuma turma com alunos ativos encontrada nesta escola.</p>';
+      blocoPendEl.classList.add('oculto');
+      return;
+    }
+
+    if (!turmaSelecionadaSup || !infoEsc.turmas[turmaSelecionadaSup]) {
+      turmaSelecionadaSup = turmas[0];
+    }
+
+    const mapaBim = (infoEsc.preenchidosPorBimestre && infoEsc.preenchidosPorBimestre[bimestre]) || {};
+
+    gridTurmasEl.innerHTML = turmas.map(turma => {
+      const alunos = infoEsc.turmas[turma].alunos || [];
+      const totalA = alunos.length;
+      const mapaAl = mapaBim[normalizarChave(turma)] || {};
+      let preenA = 0;
+      const pendA = [];
+
+      alunos.forEach(a => {
+        if (mapaAl[normalizarChave(a)]) preenA++;
+        else pendA.push(a);
+      });
+
+      let corT = 'vermelho';
+      let rotuloT = 'Não iniciado';
+      if (totalA > 0 && preenA === totalA) {
+        corT = 'verde';
+        rotuloT = 'Completo';
+      } else if (preenA > 0) {
+        corT = 'amarelo';
+        rotuloT = 'Incompleto';
+      }
+
+      const ativaT = turma === turmaSelecionadaSup;
+
+      return `
+        <div class="card-sala-coord ${ativaT ? 'selecionada' : ''}"
+             onclick="selecionarTurmaSupervisao('${turma.replace(/'/g, "\\'")}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${turma}</h4>
+            <span class="farol-badge ${corT}">
+              <i class="luz-farol luz-${corT}"></i> ${rotuloT}
+            </span>
+          </div>
+          <div style="font-size:0.86rem; color:#475569;">
+            Preenchidos: <strong>${preenA} / ${totalA}</strong><br>
+            Pendentes: <strong>${pendA.length}</strong>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    renderizarPendentesTurmaSupervisao(infoEsc, turmaSelecionadaSup, bimestre);
+  }
+
+  function selecionarTurmaSupervisao(turma) {
+    turmaSelecionadaSup = turma;
+    renderizarDetalheEscolaSupervisao();
+  }
+
+  function renderizarPendentesTurmaSupervisao(infoEsc, turma, bimestre) {
+    const blocoPendEl = document.getElementById('bloco-pendentes-sup');
+    const tituloPendEl = document.getElementById('titulo-pendentes-sup');
+    const subPendEl = document.getElementById('subtitulo-pendentes-sup');
+    const listaPendEl = document.getElementById('lista-alunos-pendentes-sup');
+
+    const alunos = (infoEsc.turmas[turma] && infoEsc.turmas[turma].alunos) || [];
+    const mapaBim = (infoEsc.preenchidosPorBimestre && infoEsc.preenchidosPorBimestre[bimestre]) || {};
+    const mapaAl = mapaBim[normalizarChave(turma)] || {};
+
+    const pendentes = alunos.filter(a => !mapaAl[normalizarChave(a)]);
+
+    blocoPendEl.classList.remove('oculto');
+    tituloPendEl.innerText = `${infoEsc.nome} — Turma ${turma} (${bimestre})`;
+
+    if (pendentes.length === 0) {
+      subPendEl.innerHTML = `Todos os <strong>${alunos.length}</strong> alunos ativos desta turma foram preenchidos no ${bimestre}.`;
+      listaPendEl.innerHTML = '';
+      return;
+    }
+
+    subPendEl.innerHTML = `Faltam <strong>${pendentes.length}</strong> de <strong>${alunos.length}</strong> alunos ativos:`;
+    listaPendEl.innerHTML = pendentes.map(nomeAluno => `
+      <li class="item-aluno-pendente">
+        <span>${nomeAluno}</span>
+        <button type="button" class="btn-link-aluno"
+                onclick="abrirFichaSupervisaoNaConsulta('${escolaSelecionadaSup}', '${turma.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+          Abrir Ficha
+        </button>
+      </li>
+    `).join('');
+  }
+
+  async function abrirEscolaSelecionadaNaConsulta() {
+    if (!escolaSelecionadaSup) return;
+    selecionarMenuConsulta('Consultar / Imprimir A4');
+    const selEscola = document.getElementById('cons-escola');
+    selEscola.value = escolaSelecionadaSup;
+    await aoMudarEscolaConsulta();
+    if (turmaSelecionadaSup) {
+      const selTurma = document.getElementById('cons-turma');
+      selTurma.value = turmaSelecionadaSup;
+      aoMudarTurmaConsulta();
+    }
+  }
+
+  async function abrirFichaSupervisaoNaConsulta(escola, turma, nomeAluno) {
+    selecionarMenuConsulta('Consultar / Imprimir A4');
+    const selEscola = document.getElementById('cons-escola');
+    selEscola.value = escola;
+    await aoMudarEscolaConsulta();
+
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turma;
+    aoMudarTurmaConsulta();
+
+    const selAluno = document.getElementById('cons-aluno');
+    selAluno.value = nomeAluno;
+    await carregarFichaConsulta();
+  }
+
+  function renderizarCardsBimestresSupervisao(statusObj) {
+    statusBimestresGlobal = Object.assign({}, statusBimestresGlobal, statusObj || {});
+    const container = document.getElementById('grid-bimestres-supervisao');
+    if (!container) return;
+
+    container.innerHTML = LISTA_BIMESTRES.map((bim, idx) => {
+      const liberado = statusBimestresGlobal[bim] !== false;
+      const badgeClass = liberado ? 'status-liberado' : 'status-travado';
+      const badgeTexto = liberado ? 'Liberado' : 'Travado';
+      const btnClass = liberado ? 'btn-travar' : 'btn-liberar';
+      const btnTexto = liberado ? 'Travar Bimestre' : 'Liberar Bimestre';
+      const proximoEstado = liberado ? 'false' : 'true';
+
+      return `
+        <div class="card-bimestre-status">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>${bim}</strong>
+            <span class="status-pill ${badgeClass}">${badgeTexto}</span>
+          </div>
+          <button type="button" id="btn-bim-ctrl-${idx}" class="${btnClass}"
+                  onclick="alternarBimestreSupervisao('${bim}', ${proximoEstado}, ${idx})">
+            ${btnTexto}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function carregarStatusBimestresSupervisao() {
+    try {
+      const res = await chamarAPI('obterStatusBimestres');
+      if (res && res.sucesso && res.bimestres) {
+        renderizarCardsBimestresSupervisao(res.bimestres);
+      }
+    } catch (e) {
+      mostrarMensagem('msg-bimestres-supervisao', 'Erro ao consultar status dos bimestres.', 'erro');
+    }
+  }
+
+  async function alternarBimestreSupervisao(bimestre, novoEstadoBool, idxBtn) {
+    limparMensagem('msg-bimestres-supervisao');
+    const btn = document.getElementById(`btn-bim-ctrl-${idxBtn}`);
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = 'Atualizando...';
+    }
+
+    try {
+      const res = await chamarAPI('alternarStatusBimestre', {
+        bimestre: bimestre,
+        liberado: novoEstadoBool,
+        usuarioNome: usuarioLogado ? usuarioLogado.nome : 'Supervisão'
+      });
+
+      if (res && res.sucesso) {
+        renderizarCardsBimestresSupervisao(res.bimestres);
+        mostrarMensagem('msg-bimestres-supervisao', res.mensagem, 'sucesso');
+      } else {
+        mostrarMensagem('msg-bimestres-supervisao', (res && res.mensagem) || 'Erro ao atualizar bimestre.', 'erro');
+      }
+    } catch (err) {
+      mostrarMensagem('msg-bimestres-supervisao', 'Erro ao comunicar com a planilha.', 'erro');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function montarCamposGestao() {
+    const container = document.getElementById('container-campos-gestao');
+    if (container.children.length > 0) return;
+
+    const blocos = [];
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+      blocos.push(`
+        <div class="bloco-pergunta">
+          <label for="perg-${i}">Pergunta ${i}</label>
+          <input type="text" id="perg-${i}" placeholder="Digite o enunciado da pergunta ${i}...">
+          <div class="grid-3">
+            <div>
+              <label for="op1-${i}" style="font-size:0.82rem;">Opção Dropdown 1</label>
+              <input type="text" id="op1-${i}" placeholder="Ex: Sim">
+            </div>
+            <div>
+              <label for="op2-${i}" style="font-size:0.82rem;">Opção Dropdown 2</label>
+              <input type="text" id="op2-${i}" placeholder="Ex: Parcialmente">
+            </div>
+            <div>
+              <label for="op3-${i}" style="font-size:0.82rem;">Opção Dropdown 3</label>
+              <input type="text" id="op3-${i}" placeholder="Ex: Não">
+            </div>
+          </div>
+        </div>
+      `);
+    }
+    container.innerHTML = blocos.join('');
+  }
+
+  function preencherCamposGestao(lista) {
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+      const item = lista[i - 1] || {};
+      document.getElementById(`perg-${i}`).value = item.pergunta || '';
+      document.getElementById(`op1-${i}`).value = item.op1 || '';
+      document.getElementById(`op2-${i}`).value = item.op2 || '';
+      document.getElementById(`op3-${i}`).value = item.op3 || '';
+    }
+  }
+
+  async function carregarPerguntasGestao() {
+    const serie = document.getElementById('gestao-serie').value;
+    const sessao = document.getElementById('gestao-sessao').value;
+    const chave = `${serie}|${sessao}`;
+    limparMensagem('msg-gestao');
+
+    if (cacheAPI.perguntas[chave]) {
+      preencherCamposGestao(cacheAPI.perguntas[chave]);
+      return;
+    }
+
+    preencherCamposGestao([]);
+
+    try {
+      const lista = await chamarAPI('buscarPerguntasPorSerieESessao', { serie, sessao });
+      cacheAPI.perguntas[chave] = lista || [];
+      preencherCamposGestao(cacheAPI.perguntas[chave]);
+    } catch (err) {
+      mostrarMensagem('msg-gestao', 'Erro ao carregar perguntas.', 'erro');
+    }
+  }
+
+  async function salvarPerguntas() {
+    const serie = document.getElementById('gestao-serie').value;
+    const sessao = document.getElementById('gestao-sessao').value;
+    const btn = document.getElementById('btn-salvar-gestao');
+    limparMensagem('msg-gestao');
+
+    const lista = [];
+    for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+      lista.push({
+        pergunta: document.getElementById(`perg-${i}`).value,
+        op1: document.getElementById(`op1-${i}`).value,
+        op2: document.getElementById(`op2-${i}`).value,
+        op3: document.getElementById(`op3-${i}`).value
+      });
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Salvando...';
+
+    try {
+      const res = await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
+      cacheAPI.perguntas[`${serie}|${sessao}`] = lista.filter(x => x.pergunta && x.pergunta.trim() !== '');
+      cacheAPI.fichaAluno = {};
+      mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
+    } catch (err) {
+      mostrarMensagem('msg-gestao', 'Erro ao salvar perguntas.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Salvar Perguntas na Planilha';
+    }
+  }
+
+  /* ========================================================================
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
+     ======================================================================== */
+  function calcularStatusTurmaFarol(turma, bimestre) {
+    const info = dadosTurmasConsulta[turma] || { alunos: [] };
+    const alunosAtivos = info.alunos || [];
+    const totalAtivos = alunosAtivos.length;
+
+    const mapaBim = (preenchidosPorBimestreGlobal && preenchidosPorBimestreGlobal[bimestre]) || {};
+    const mapaAlunosTurma = mapaBim[normalizarChave(turma)] || {};
+
+    const pendentes = [];
+    let preenchidosCount = 0;
+
+    alunosAtivos.forEach(nomeAluno => {
+      if (mapaAlunosTurma[normalizarChave(nomeAluno)]) {
+        preenchidosCount++;
+      } else {
+        pendentes.push(nomeAluno);
+      }
+    });
+
+    let cor = 'vermelho';
+    let rotulo = 'Não iniciado';
+
+    if (totalAtivos > 0 && preenchidosCount === totalAtivos) {
+      cor = 'verde';
+      rotulo = 'Completo';
+    } else if (preenchidosCount > 0) {
+      cor = 'amarelo';
+      rotulo = 'Incompleto';
+    }
+
+    return {
+      cor: cor,
+      rotulo: rotulo,
+      totalAtivos: totalAtivos,
+      preenchidosCount: preenchidosCount,
+      pendentes: pendentes
+    };
+  }
+
+  function renderizarFarolSalasCoordenacao() {
+    const container = document.getElementById('lista-salas-coordenacao');
+    const bimestre = document.getElementById('coord-bimestre').value;
+    const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
+
+    if (turmas.length === 0) {
+      container.innerHTML = '<p style="color:#64748b;">Nenhuma sala com alunos ativos cadastrada para esta escola.</p>';
+      document.getElementById('bloco-pendentes-coordenacao').classList.add('oculto');
+      return;
+    }
+
+    if (!turmaSelecionadaCoord || !dadosTurmasConsulta[turmaSelecionadaCoord]) {
+      turmaSelecionadaCoord = turmas[0];
+    }
+
+    container.innerHTML = turmas.map(turma => {
+      const st = calcularStatusTurmaFarol(turma, bimestre);
+      const ativa = turma === turmaSelecionadaCoord;
+
+      return `
+        <div class="card-sala-coord ${ativa ? 'selecionada' : ''}"
+             onclick="selecionarSalaCoordenacao('${turma.replace(/'/g, "\\'")}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${turma}</h4>
+            <span class="farol-badge ${st.cor}">
+              <i class="luz-farol luz-${st.cor}"></i> ${st.rotulo}
+            </span>
+          </div>
+          <div style="font-size:0.88rem; color:#475569;">
+            Alunos ativos preenchidos: <strong>${st.preenchidosCount} / ${st.totalAtivos}</strong><br>
+            Pendentes: <strong>${st.pendentes.length}</strong>
+          </div>
+          <button type="button" style="width:100%; padding:8px 12px; font-size:0.86rem;"
+                  onclick="event.stopPropagation(); selecionarSalaCoordenacao('${turma.replace(/'/g, "\\'")}')">
+            Ver Alunos Pendentes
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    renderizarBlocoPendentesCoordenacao();
+  }
+
+  function selecionarSalaCoordenacao(turma) {
+    turmaSelecionadaCoord = turma;
+    renderizarFarolSalasCoordenacao();
+  }
+
+  async function aoMudarBimestreCoordenacao() {
+    renderizarFarolSalasCoordenacao();
+  }
+
+  function renderizarBlocoPendentesCoordenacao() {
+    const bloco = document.getElementById('bloco-pendentes-coordenacao');
+    const listaEl = document.getElementById('lista-alunos-pendentes');
+    const tituloEl = document.getElementById('titulo-pendentes-coord');
+    const subtituloEl = document.getElementById('subtitulo-pendentes-coord');
+
+    if (!turmaSelecionadaCoord || !dadosTurmasConsulta[turmaSelecionadaCoord]) {
+      bloco.classList.add('oculto');
+      return;
+    }
+
+    const bimestre = document.getElementById('coord-bimestre').value;
+    const st = calcularStatusTurmaFarol(turmaSelecionadaCoord, bimestre);
+
+    bloco.classList.remove('oculto');
+    tituloEl.innerText = `Sala ${turmaSelecionadaCoord} — Alunos Ativos Não Preenchidos (${bimestre})`;
+
+    if (st.pendentes.length === 0) {
+      subtituloEl.innerHTML = `Todos os <strong>${st.totalAtivos}</strong> alunos ativos desta sala já tiveram o formulário preenchido no ${bimestre}.`;
+      listaEl.innerHTML = '';
+      return;
+    }
+
+    subtituloEl.innerHTML = `Faltam <strong>${st.pendentes.length}</strong> de <strong>${st.totalAtivos}</strong> alunos ativos no ${bimestre}:`;
+
+    listaEl.innerHTML = st.pendentes.map(nomeAluno => `
+      <li class="item-aluno-pendente">
+        <span>${nomeAluno}</span>
+        <button type="button" class="btn-link-aluno"
+                onclick="abrirAlunoNaConsulta('${turmaSelecionadaCoord.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+          Abrir Ficha
+        </button>
+      </li>
+    `).join('');
+  }
+
+  function abrirTurmaSelecionadaNaConsulta() {
+    if (!turmaSelecionadaCoord) return;
+    selecionarMenuConsulta('Consultar / Imprimir Fichas');
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turmaSelecionadaCoord;
+    aoMudarTurmaConsulta();
+  }
+
+  function abrirAlunoNaConsulta(turma, nomeAluno) {
+    selecionarMenuConsulta('Consultar / Imprimir Fichas');
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turma;
+    aoMudarTurmaConsulta();
+
+    const selAluno = document.getElementById('cons-aluno');
+    selAluno.value = nomeAluno;
+    carregarFichaConsulta();
+  }
+
+  /* ========================================================================
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + BLOQUEIO DE PERGUNTAS E OBS)
+     ======================================================================== */
+  function montarBoxesObservacoes() {
+    const container = document.getElementById('grid-boxes-observacoes');
+    if (!container || container.children.length > 0) return;
+
+    const boxes = [];
+    for (let b = 1; b <= 4; b++) {
+      boxes.push(`
+        <div id="box-obs-container-${b}" class="box-observacoes-prof">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <label for="prof-obs-${b}" style="margin:0;">${b}º Bimestre:</label>
+            <span id="badge-status-obs-${b}" class="status-pill status-liberado">Liberado</span>
+          </div>
+          <div class="editor-toolbar">
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Negrito"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'bold')"><strong>B</strong></button>
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Itálico"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'italic')"><em>I</em></button>
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Sublinhado"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'underline')"><u>U</u></button>
+            <button type="button" class="btn-format" data-obs-bim="${b}" title="Tópicos"
+                    onmousedown="event.preventDefault(); formatarEditor('prof-obs-${b}', 'insertUnorderedList')">&bull; Tópicos</button>
+          </div>
+          <div id="prof-obs-${b}"
+               class="editor-conteudo"
+               contenteditable="true"
+               data-placeholder="Observações pedagógicas do ${b}º Bimestre..."></div>
+          <div id="contador-obs-${b}" class="contador-regressivo">${MAX_CHARS_OBS} caracteres restantes</div>
+        </div>
+      `);
+    }
+    container.innerHTML = boxes.join('');
+  }
+
+  function atualizarSelectBimestresProfessor() {
+    const selBim = document.getElementById('prof-bimestre');
+    if (!selBim) return;
+
+    const valorAtual = selBim.value || '1º Bimestre';
+    selBim.innerHTML = LISTA_BIMESTRES.map(bim => {
+      const liberado = statusBimestresGlobal[bim] !== false;
+      const sufixo = liberado ? '' : ' (Travado)';
+      return `<option value="${bim}">${bim}${sufixo}</option>`;
+    }).join('');
+
+    selBim.value = valorAtual;
+  }
+
+  function aplicarEstadoBloqueioProfessor() {
+    const bimestreSel = document.getElementById('prof-bimestre').value;
+    const bimestreLiberado = statusBimestresGlobal[bimestreSel] !== false;
+
+    const avisoEl = document.getElementById('aviso-bimestre-bloqueado');
+    const btnSalvar = document.getElementById('btn-enviar-respostas');
+    const selectsPerguntas = document.querySelectorAll('.resposta-prof');
+
+    if (!bimestreLiberado) {
+      avisoEl.innerText = `O ${bimestreSel} está TRAVADO pela Supervisão. O preenchimento das perguntas e das observações deste bimestre está bloqueado para todos os professores.`;
+      avisoEl.classList.remove('oculto');
+    } else {
+      avisoEl.classList.add('oculto');
+    }
+
+    selectsPerguntas.forEach(sel => {
+      sel.disabled = !bimestreLiberado;
+    });
+
+    if (btnSalvar) {
+      btnSalvar.disabled = !bimestreLiberado;
+      btnSalvar.title = bimestreLiberado ? '' : `${bimestreSel} travado pela Supervisão`;
+    }
+
+    for (let b = 1; b <= 4; b++) {
+      const chaveBim = `${b}º Bimestre`;
+      const obsLiberada = statusBimestresGlobal[chaveBim] !== false;
+      const editor = document.getElementById(`prof-obs-${b}`);
+      const badge = document.getElementById(`badge-status-obs-${b}`);
+      const botoesToolbar = document.querySelectorAll(`.btn-format[data-obs-bim="${b}"]`);
+
+      if (editor) {
+        editor.contentEditable = obsLiberada ? 'true' : 'false';
+        editor.classList.toggle('bloqueado-visual', !obsLiberada);
+      }
+
+      if (badge) {
+        badge.innerText = obsLiberada ? 'Liberado' : 'Travado';
+        badge.className = `status-pill ${obsLiberada ? 'status-liberado' : 'status-travado'}`;
+      }
+
+      botoesToolbar.forEach(btn => {
+        btn.disabled = !obsLiberada;
+      });
+    }
+  }
+
+  async function aoMudarBimestreProfessor() {
+    atualizarDestaqueAluno();
+    aplicarEstadoBloqueioProfessor();
+  }
+
+  function getTamanhoTextoEditor(editor) {
+    return (editor.innerText || '').replace(/\n/g, '').length;
+  }
+
+  function atualizarContadorObs(numBim) {
+    const editor = document.getElementById(`prof-obs-${numBim}`);
+    const contador = document.getElementById(`contador-obs-${numBim}`);
+    if (!editor || !contador) return;
+
+    const usados = getTamanhoTextoEditor(editor);
+    const restantes = Math.max(0, MAX_CHARS_OBS - usados);
+
+    contador.innerText = `${restantes} ${restantes === 1 ? 'caracter restante' : 'caracteres restantes'}`;
+
+    if (restantes <= ALERTA_CHARS_RESTANTES) {
+      contador.classList.add('alerta-limite');
+    } else {
+      contador.classList.remove('alerta-limite');
+    }
+  }
+
+  function limparCaixasObservacoes() {
+    for (let b = 1; b <= 4; b++) {
+      const ed = document.getElementById(`prof-obs-${b}`);
+      if (ed) ed.innerHTML = '';
+      atualizarContadorObs(b);
+    }
+  }
+
+  function inicializarContadoresObservacoes() {
+    for (let b = 1; b <= 4; b++) {
+      const editor = document.getElementById(`prof-obs-${b}`);
+      if (!editor) continue;
+
+      editor.addEventListener('keydown', function(e) {
+        if (editor.getAttribute('contenteditable') !== 'true') {
+          e.preventDefault();
+          return;
+        }
+
+        const teclasPermitidas = [
+          'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+          'Home', 'End', 'Tab', 'Escape'
+        ];
+        if (teclasPermitidas.includes(e.key) || e.ctrlKey || e.metaKey) return;
+
+        const selecao = window.getSelection();
+        const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
+        const tamanhoAtual = getTamanhoTextoEditor(editor);
+
+        if (tamanhoAtual - tamanhoSelecionado >= MAX_CHARS_OBS) {
+          e.preventDefault();
+        }
+      });
+
+      editor.addEventListener('paste', function(e) {
+        e.preventDefault();
+        if (editor.getAttribute('contenteditable') !== 'true') return;
+
+        const textoColado = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+        const selecao = window.getSelection();
+        const tamanhoSelecionado = selecao ? selecao.toString().length : 0;
+        const tamanhoAtual = getTamanhoTextoEditor(editor);
+        const espacoLivre = Math.max(0, MAX_CHARS_OBS - (tamanhoAtual - tamanhoSelecionado));
+
+        if (espacoLivre > 0) {
+          document.execCommand('insertText', false, textoColado.slice(0, espacoLivre));
+        }
+        atualizarContadorObs(b);
+      });
+
+      editor.addEventListener('input', function() {
+        atualizarContadorObs(b);
+      });
+
+      atualizarContadorObs(b);
+    }
+  }
+
+  function formatarEditor(idEditor, comando) {
+    const editor = document.getElementById(idEditor);
+    if (!editor || editor.getAttribute('contenteditable') !== 'true') return;
+    editor.focus();
+    document.execCommand(comando, false, null);
+    atualizarContadorObs(idEditor.replace('prof-obs-', ''));
+  }
+
+  async function inicializarPainelProfessor() {
+    const container = document.getElementById('container-formulario-prof');
+    const selectAluno = document.getElementById('prof-aluno');
+    limparMensagem('msg-professor');
+
+    document.getElementById('prof-turma-texto').innerText = usuarioLogado.turma || 'Não informada';
+    container.innerHTML = htmlLoader('Carregando alunos ativos da turma e questionário...');
+    document.getElementById('btn-enviar-respostas').style.display = 'none';
+    document.getElementById('container-obs-prof').classList.add('oculto');
+
+    try {
+      const res = await chamarAPI('carregarDadosIniciaisProfessor', {
+        turma: usuarioLogado.turma,
+        escola: usuarioLogado.escola
+      });
+
+      if (res && res.bimestres) {
+        statusBimestresGlobal = Object.assign({}, statusBimestresGlobal, res.bimestres);
+        atualizarSelectBimestresProfessor();
+      }
+
+      if (!res.sucesso) {
+        mostrarMensagem('msg-professor', res.mensagem, 'erro');
+        container.innerHTML = '';
+        selectAluno.innerHTML = '<option value="">-- Indisponível --</option>';
+        return;
+      }
+
+      serieAtualProfessor = res.serie;
+      document.getElementById('prof-turma-texto').innerText = res.turma;
+
+      const alunos = res.alunos || [];
+      preencherSelect(selectAluno, '-- Selecione o aluno ativo --', alunos);
+      renderizarFormularioProfessor(res.formulario);
+      aplicarEstadoBloqueioProfessor();
+
+      configurarConsultaProfessorLocal(res.turma, res.serie, alunos);
+    } catch (err) {
+      container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar dados da turma.</p>';
+    }
+  }
+
+  function configurarConsultaProfessorLocal(turma, serie, alunos) {
+    const selEscola = document.getElementById('cons-escola');
+    const selTurma = document.getElementById('cons-turma');
+    const selAluno = document.getElementById('cons-aluno');
+
+    const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+    if (valorEscola) {
+      selEscola.value = valorEscola;
+      selEscola.disabled = true;
+    }
+
+    dadosTurmasConsulta = {
+      [turma]: { serie: serie, alunos: alunos }
+    };
+
+    preencherSelect(selTurma, '-- Selecione a Turma --', [turma]);
+    selTurma.value = turma;
+    selTurma.disabled = true;
+
+    preencherSelect(selAluno, '-- Selecione o Aluno --', alunos);
+  }
+
+  function atualizarDestaqueAluno() {
+    const aluno = document.getElementById('prof-aluno').value;
+    const bimestre = document.getElementById('prof-bimestre').value;
+    const banner = document.getElementById('banner-aluno-selecionado');
+
+    if (aluno) {
+      document.getElementById('texto-aluno-selecionado').innerText = aluno;
+      document.getElementById('texto-bimestre-selecionado').innerText = bimestre;
+      banner.classList.remove('oculto');
+    } else {
+      banner.classList.add('oculto');
+    }
+  }
+
+  function preencherCaixasObservacoes(observacoes) {
+    for (let b = 1; b <= 4; b++) {
+      const chaveBim = `${b}º Bimestre`;
+      const editor = document.getElementById(`prof-obs-${b}`);
+      if (editor && observacoes && observacoes[chaveBim]) {
+        editor.innerHTML = observacoes[chaveBim];
+        atualizarContadorObs(b);
+      }
+    }
+  }
+
+  async function aoSelecionarAlunoProfessor() {
+    atualizarDestaqueAluno();
+    limparCaixasObservacoes();
+
+    const nomeAluno = document.getElementById('prof-aluno').value;
+    if (!nomeAluno) return;
+
+    const chave = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
+    if (cacheAPI.observacoesAluno[chave]) {
+      preencherCaixasObservacoes(cacheAPI.observacoesAluno[chave]);
+      return;
+    }
+
+    try {
+      const res = await chamarAPI('buscarObservacoesAluno', {
+        escola: usuarioLogado.escola,
+        turma: usuarioLogado.turma,
+        nomeAluno
+      });
+
+      if (res && res.sucesso && res.observacoes) {
+        cacheAPI.observacoesAluno[chave] = res.observacoes;
+        preencherCaixasObservacoes(res.observacoes);
+      }
+    } catch (e) {
+      // Silencioso caso ainda não existam observações
+    }
+  }
+
+  function renderizarFormularioProfessor(estrutura) {
+    const container = document.getElementById('container-formulario-prof');
+    const partes = [];
+    let totalPerguntas = 0;
+
+    Object.keys(estrutura).forEach(nomeSessao => {
+      const perguntas = estrutura[nomeSessao];
+      partes.push(`<div class="sessao-disciplina"><h3>${nomeSessao}</h3>`);
+
+      if (perguntas.length === 0) {
+        partes.push(`<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`);
+      } else {
+        perguntas.forEach((p, idx) => {
+          totalPerguntas++;
+          const optionsHtml = p.opcoes
+            .map(op => `<option value="${op}">${op}</option>`)
+            .join('');
+
+          partes.push(`
+            <div class="linha-pergunta-prof">
+              <div class="col-pergunta">${idx + 1}. ${p.pergunta}</div>
+              <div class="col-dropdown">
+                <select class="resposta-prof" data-sessao="${nomeSessao}" data-pergunta="${p.pergunta}">
+                  <option value="">-- Selecione --</option>
+                  ${optionsHtml}
+                </select>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      partes.push(`</div>`);
+    });
+
+    container.innerHTML = partes.join('');
+
+    if (totalPerguntas > 0) {
+      document.getElementById('container-obs-prof').classList.remove('oculto');
+      document.getElementById('btn-enviar-respostas').style.display = 'inline-block';
+    } else {
+      document.getElementById('container-obs-prof').classList.add('oculto');
+      document.getElementById('btn-enviar-respostas').style.display = 'none';
+    }
+
+    aplicarEstadoBloqueioProfessor();
+  }
+
+  async function enviarRespostasProfessor() {
+    const nomeAluno = document.getElementById('prof-aluno').value;
+    const bimestre = document.getElementById('prof-bimestre').value;
+    limparMensagem('msg-professor');
+
+    if (statusBimestresGlobal[bimestre] === false) {
+      mostrarMensagem('msg-professor', `O ${bimestre} está travado pela Supervisão e não pode ser salvo.`, 'erro');
+      return;
+    }
+
+    const selects = document.querySelectorAll('.resposta-prof');
+    const respostas = [];
+    let faltando = false;
+
+    if (!nomeAluno) {
+      mostrarMensagem('msg-professor', 'Selecione o nome do aluno antes de enviar.', 'erro');
+      return;
+    }
+
+    selects.forEach(sel => {
+      if (!sel.value) faltando = true;
+      respostas.push({
+        sessao: sel.getAttribute('data-sessao'),
+        pergunta: sel.getAttribute('data-pergunta'),
+        resposta: sel.value
+      });
+    });
+
+    if (faltando) {
+      mostrarMensagem('msg-professor', 'Por favor, responda todas as perguntas antes de enviar.', 'erro');
+      return;
+    }
+
+    const observacoesPorBimestre = {};
+    for (let b = 1; b <= 4; b++) {
+      const editor = document.getElementById(`prof-obs-${b}`);
+      observacoesPorBimestre[`${b}º Bimestre`] =
+        editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+    }
+
+    const btn = document.getElementById('btn-enviar-respostas');
+    btn.disabled = true;
+    btn.innerText = 'Salvando...';
+
+    try {
+      const res = await chamarAPI('salvarRespostasProfessor', {
+        usuario: usuarioLogado,
+        serie: serieAtualProfessor,
+        bimestre,
+        nomeAluno,
+        respostas,
+        observacoesPorBimestre
+      });
+
+      if (!res.sucesso) {
+        mostrarMensagem('msg-professor', res.mensagem, 'erro');
+        return;
+      }
+
+      const chaveObs = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
+      cacheAPI.observacoesAluno[chaveObs] = observacoesPorBimestre;
+      const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+      delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
+      delete cacheAPI.preenchidosEscola[valorEscola];
+
+      mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
+
+      selects.forEach(sel => sel.value = '');
+      limparCaixasObservacoes();
+      document.getElementById('prof-aluno').value = '';
+      atualizarDestaqueAluno();
+    } catch (err) {
+      mostrarMensagem('msg-professor', 'Erro ao salvar avaliação.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Salvar Avaliação do Aluno';
+      aplicarEstadoBloqueioProfessor();
+    }
+  }
+
+  /* ========================================================================
+     BLOCO JS 5: CONSULTA (COM CACHE) E IMPRESSÃO A4
+     ======================================================================== */
+  function resolverValorSelectEscola(nomeEscola) {
+    const escUpper = String(nomeEscola || '').toUpperCase();
+    if (escUpper.includes('AURELIANO')) return 'AURELIANO';
+    if (escUpper.includes('VILLARINHO') || escUpper.includes('VILARINHO')) return 'VILLARINHO';
+    if (escUpper.includes('ALZIRA')) return 'ALZIRA';
+    if (escUpper.includes('ANTONIA')) return 'ANTONIA';
+    if (escUpper.includes('ALICE')) return 'ALICE';
+    if (escUpper.includes('HENRIQUE')) return 'HENRIQUE';
+    if (escUpper.includes('EDIR')) return 'EDIR';
+    if (escUpper.includes('MELICA') || escUpper.includes('EMILIA')) return 'MELICA';
+    if (escUpper.includes('MARGARIDA')) return 'MARGARIDA';
+    if (escUpper.includes('ORINGA')) return 'ORINGA';
+    if (escUpper.includes('SUMAIH')) return 'SUMAIH';
+    if (escUpper.includes('ZENAIDE')) return 'ZENAIDE';
+    return '';
+  }
+
+  async function prepararFiltrosConsulta() {
+    const selEscola = document.getElementById('cons-escola');
+    const selTurma = document.getElementById('cons-turma');
+
+    if (usuarioLogado.perfil === 'coordenacao') {
+      const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+      if (valorEscola) {
+        selEscola.value = valorEscola;
+        selEscola.disabled = true;
+        await aoMudarEscolaConsulta();
+      }
+    } else {
+      selEscola.disabled = false;
+      selTurma.disabled = false;
+      selEscola.value = '';
+    }
+  }
+
+  async function aoMudarEscolaConsulta() {
+    const escola = document.getElementById('cons-escola').value;
+    const selTurma = document.getElementById('cons-turma');
+    const selAluno = document.getElementById('cons-aluno');
+
+    limparMensagem('msg-consulta');
+    document.getElementById('area-impressao-a4').classList.add('oculto');
+    document.getElementById('btn-imprimir-a4').classList.add('oculto');
+
+    selAluno.innerHTML = '<option value="">-- Selecione o Aluno --</option>';
+
+    if (!escola) {
+      selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
+      dadosTurmasConsulta = {};
+      preenchidosPorBimestreGlobal = {};
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
+      return;
+    }
+
+    if (cacheAPI.turmasEscola[escola] && cacheAPI.preenchidosEscola[escola]) {
+      dadosTurmasConsulta = cacheAPI.turmasEscola[escola];
+      preenchidosPorBimestreGlobal = cacheAPI.preenchidosEscola[escola];
+      const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
+      preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
+      selTurma.disabled = false;
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
+      return;
+    }
+
+    selTurma.innerHTML = '<option value="">Carregando turmas...</option>';
+
+    try {
+      const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola });
+      if (!res.sucesso) {
+        mostrarMensagem('msg-consulta', res.mensagem, 'erro');
+        selTurma.innerHTML = '<option value="">-- Indisponível --</option>';
+        return;
+      }
+
+      dadosTurmasConsulta = res.turmas || {};
+      preenchidosPorBimestreGlobal = res.preenchidosPorBimestre || {};
+
+      cacheAPI.turmasEscola[escola] = dadosTurmasConsulta;
+      cacheAPI.preenchidosEscola[escola] = preenchidosPorBimestreGlobal;
+
+      const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
+      preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
+      selTurma.disabled = false;
+
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
+    } catch (err) {
+      mostrarMensagem('msg-consulta', 'Erro ao carregar turmas da escola.', 'erro');
+    }
+  }
+
+  function aoMudarTurmaConsulta() {
+    const turma = document.getElementById('cons-turma').value;
+    const selAluno = document.getElementById('cons-aluno');
+
+    limparMensagem('msg-consulta');
+    document.getElementById('area-impressao-a4').classList.add('oculto');
+    document.getElementById('btn-imprimir-a4').classList.add('oculto');
+
+    const alunos = turma && dadosTurmasConsulta[turma] ? dadosTurmasConsulta[turma].alunos : [];
+    preencherSelect(selAluno, '-- Selecione o Aluno --', alunos);
+  }
+
+  async function carregarFichaConsulta() {
+    const escola = document.getElementById('cons-escola').value;
+    const turma = document.getElementById('cons-turma').value;
+    const nomeAluno = document.getElementById('cons-aluno').value;
+
+    const areaA4 = document.getElementById('area-impressao-a4');
+    const btnImprimir = document.getElementById('btn-imprimir-a4');
+
+    limparMensagem('msg-consulta');
+    areaA4.classList.add('oculto');
+    btnImprimir.classList.add('oculto');
+
+    if (!escola || !turma || !nomeAluno) return;
+
+    const chaveFicha = `${escola}|${turma}|${nomeAluno}`;
+    if (cacheAPI.fichaAluno[chaveFicha]) {
+      renderizarFichaA4(cacheAPI.fichaAluno[chaveFicha]);
+      ajustarFonteImpressaoPagina1();
+      if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
+        btnImprimir.classList.remove('oculto');
+      }
+      return;
+    }
+
+    areaA4.innerHTML = htmlLoader('Buscando ficha de avaliação do aluno...');
+    areaA4.classList.remove('oculto');
+
+    try {
+      const res = await chamarAPI('consultarFichaAluno', {
+        escola,
+        turma,
+        nomeAluno
+      });
+
+      if (!res.sucesso) {
+        areaA4.classList.add('oculto');
+        mostrarMensagem('msg-consulta', res.mensagem, 'erro');
+        return;
+      }
+
+      cacheAPI.fichaAluno[chaveFicha] = res;
+      renderizarFichaA4(res);
+      ajustarFonteImpressaoPagina1();
+
+      if (usuarioLogado.perfil === 'coordenacao' || usuarioLogado.perfil === 'supervisao') {
+        btnImprimir.classList.remove('oculto');
+      }
+    } catch (err) {
+      areaA4.classList.add('oculto');
+      mostrarMensagem('msg-consulta', 'Erro ao consultar ficha do aluno.', 'erro');
+    }
+  }
+
+  function ajustarFonteImpressaoPagina1() {
+    const areaA4 = document.getElementById('area-impressao-a4');
+    const pag1 = areaA4 ? areaA4.querySelector('.a4-pagina-1') : null;
+    if (!pag1 || areaA4.classList.contains('oculto')) return;
+
+    areaA4.classList.add('medindo-impressao');
+
+    const alturaMaximaPagina1 = 1070;
+    let tamanhoFonte = 11.5;
+
+    document.documentElement.style.setProperty('--print-table-font', tamanhoFonte + 'pt');
+
+    while (pag1.scrollHeight > alturaMaximaPagina1 && tamanhoFonte > 7.5) {
+      tamanhoFonte = Number((tamanhoFonte - 0.25).toFixed(2));
+      document.documentElement.style.setProperty('--print-table-font', tamanhoFonte + 'pt');
+    }
+
+    areaA4.classList.remove('medindo-impressao');
+  }
+
+  function imprimirFichaA4() {
+    if (usuarioLogado.perfil === 'professor') return;
+    ajustarFonteImpressaoPagina1();
+    window.print();
+  }
+
+  window.addEventListener('beforeprint', ajustarFonteImpressaoPagina1);
+
+  function renderizarFichaA4(dados) {
+    const { meta, sessoes, observacoes } = dados;
+    const areaA4 = document.getElementById('area-impressao-a4');
+
+    const tabelas = [];
+    Object.keys(sessoes).forEach(nomeSessao => {
+      const itens = sessoes[nomeSessao] || [];
+      const tituloDisciplina = nomeSessao.replace(/^Sessão\s*\d+\s*:\s*/i, '');
+
+      tabelas.push(`
+        <table class="tabela-a4">
+          <thead>
+            <tr>
+              <th class="col-perg-header">${tituloDisciplina}</th>
+              <th class="col-bim-header">1º Bim</th>
+              <th class="col-bim-header">2º Bim</th>
+              <th class="col-bim-header">3º Bim</th>
+              <th class="col-bim-header">4º Bim</th>
+            </tr>
+          </thead>
+          <tbody>
+      `);
+
+      if (itens.length === 0) {
+        tabelas.push(`
+          <tr>
+            <td colspan="5" style="text-align:center; color:#64748b;">Nenhuma pergunta cadastrada para esta disciplina.</td>
+          </tr>
+        `);
+      } else {
+        itens.forEach((item, idx) => {
+          const r1 = abreviarRespostaSNP(item.respostas['1º Bimestre']);
+          const r2 = abreviarRespostaSNP(item.respostas['2º Bimestre']);
+          const r3 = abreviarRespostaSNP(item.respostas['3º Bimestre']);
+          const r4 = abreviarRespostaSNP(item.respostas['4º Bimestre']);
+
+          tabelas.push(`
+            <tr>
+              <td class="col-perg">${idx + 1}. ${item.pergunta}</td>
+              <td class="col-bim">${r1}</td>
+              <td class="col-bim">${r2}</td>
+              <td class="col-bim">${r3}</td>
+              <td class="col-bim">${r4}</td>
+            </tr>
+          `);
+        });
+      }
+
+      tabelas.push(`</tbody></table>`);
+    });
+
+    const caixasObs4BimHtml = LISTA_BIMESTRES.map(bim => {
+      const conteudo = observacoes && observacoes[bim] ? observacoes[bim] : '';
+      return `
+        <div class="a4-bim-obs-card">
+          <div class="a4-bim-obs-header">${bim}</div>
+          <div class="a4-bim-obs-body">${conteudo}</div>
+        </div>
+      `;
+    }).join('');
+
+    const nomeProf = meta.professora || 'Professora';
+    const nomeCoord = meta.coordenadora || 'Coordenação Pedagógica';
+
+    areaA4.innerHTML = `
+      <div class="a4-pagina-1">
+        <header class="cabecalho-a4">
+          <div class="cabecalho-a4-topo">
+            <div>
+              <h3>${meta.escola}</h3>
+              <div class="cabecalho-a4-sub">Ficha Individual de Acompanhamento Pedagógico</div>
+            </div>
+            <div class="cabecalho-a4-topo-dir">
+              <span>Emissão: ${meta.data}</span>
+            </div>
+          </div>
+          <div class="cabecalho-a4-dados">
+            <div><strong>Aluno(a):</strong> ${meta.nomeAluno}</div>
+            <div><strong>Turma:</strong> ${meta.turma}</div>
+            <div style="grid-column: 1 / -1;"><strong>Professor(a):</strong> ${meta.professora}</div>
+          </div>
+        </header>
+
+        ${tabelas.join('')}
+
+        <div class="legenda-siglas">
+          <strong>Legenda:</strong> <strong>S</strong> = Sim &nbsp;|&nbsp; <strong>P</strong> = Parcialmente &nbsp;|&nbsp; <strong>N</strong> = Não
+        </div>
+      </div>
+
+      <div class="a4-pagina-2">
+        <div class="indicador-pagina-2 no-print">Início da Página 2 na Impressão</div>
+        <div class="titulo-secao-pag2">Informações e Observações do(a) Professor(a):</div>
+
+        ${caixasObs4BimHtml}
+
+        <div class="a4-assinatura-unica">
+          <div class="linha-ass-unica">
+            <strong>Assinatura da Professora</strong><br>
+            ${nomeProf}
+          </div>
+          <div class="linha-ass-unica">
+            <strong>Assinatura da Coordenação</strong><br>
+            ${nomeCoord}
+          </div>
+        </div>
+      </div>
+    `;
+
+    areaA4.classList.remove('oculto');
+  }
+</script>
+
+</body>
+</html>
