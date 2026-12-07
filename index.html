@@ -160,7 +160,7 @@
       color: #ffffff;
     }
     .submenu-btn.ativo {
-      background: rgba(59, 130, 246, 0.25);
+      background: rgba(59, 130, 246, 0.28);
       color: #93c5fd;
       font-weight: 700;
     }
@@ -628,6 +628,11 @@
       flex-wrap: wrap;
       gap: 12px;
       border-left: 5px solid var(--primaria);
+    }
+    .acoes-header {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .badge {
       display: inline-block;
@@ -1324,13 +1329,13 @@
       </section>
 
       <!-- ======================================================================
-           SESSÃO 3A: PAINEL SUPERVISÃO (FAROL ESCOLAS + BIMESTRES + PERGUNTAS)
+           SESSÃO 3A: PAINEL SUPERVISÃO (SUBSEÇÕES EXIBIDAS SOMENTE AO CLICAR)
            ====================================================================== -->
       <section id="painel-supervisao" class="card oculto no-print">
         <h2>Painel da Supervisão</h2>
 
         <!-- Submenu 1: Farol de Preenchimento por Escola -->
-        <div id="subsecao-sup-farol" class="box-controle-bimestres" style="border-left-color: var(--primaria);">
+        <div id="subsecao-sup-farol" class="box-controle-bimestres oculto" style="border-left-color: var(--primaria);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <h3 style="margin: 0 0 4px 0;">Farol de Preenchimento por Escola</h3>
@@ -1385,7 +1390,7 @@
         </div>
 
         <!-- Submenu 2: Liberar / Travar Bimestres para os Professores -->
-        <div id="subsecao-sup-bimestres" class="box-controle-bimestres">
+        <div id="subsecao-sup-bimestres" class="box-controle-bimestres oculto">
           <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
           <p style="margin: 0; color: #475569; font-size: 0.88rem;">
             Ao travar ou liberar um bimestre, a regra aplica-se imediatamente a todos os professores (perguntas e caixas de observações).
@@ -1395,7 +1400,7 @@
         </div>
 
         <!-- Submenu 3: Cadastro de Perguntas por Série -->
-        <div id="subsecao-sup-perguntas">
+        <div id="subsecao-sup-perguntas" class="oculto">
           <h3>Cadastro de Perguntas por Série</h3>
           <p style="color:#475569; font-size:0.9rem;">
             Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores de todas as escolas.
@@ -1602,6 +1607,7 @@
      ======================================================================== */
   const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
   const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
+  const STORAGE_KEY_SUBSECAO = 'sistema_pedagogico_subsecao_v1';
   const STORAGE_KEY_ULTIMA_ATIVIDADE = 'sistema_pedagogico_ultima_atividade_v1';
   const TEMPO_INATIVIDADE_MS = 10 * 60 * 1000; // 10 minutos
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
@@ -1630,7 +1636,9 @@
   let preenchidosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
   let timerInatividade = null;
+  let logoutEmAndamento = false;
   let menuAtivoAtual = 'principal';
+  let subsecaoAtivaSup = '';
   let gruposExpandidos = {
     supervisao: true,
     coordenacao: true,
@@ -1680,6 +1688,7 @@
             pararTimerInatividade();
             localStorage.removeItem(STORAGE_KEY_USUARIO);
             localStorage.removeItem(STORAGE_KEY_ABA);
+            localStorage.removeItem(STORAGE_KEY_SUBSECAO);
             usuarioLogado = null;
             mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
           } else {
@@ -1694,7 +1703,7 @@
   });
 
   /* ========================================================================
-     BLOCO JS 1B: CONTROLE DO MENU LATERAL (DESKTOP) E GAVETA (MOBILE)
+     BLOCO JS 1B: CONTROLE DO MENU LATERAL, SUBSEÇÕES E GAVETA MOBILE
      ======================================================================== */
   function alternarSidebarMobile() {
     const sidebar = document.getElementById('sidebar-menu');
@@ -1713,11 +1722,28 @@
     if (backdrop) backdrop.classList.remove('visivel');
   }
 
-  function rolarParaElemento(idElemento) {
-    fecharSidebarMobile();
-    const el = document.getElementById(idElemento);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function atualizarVisibilidadeSubsecoesSupervisao(idSubsecao) {
+    const idsSup = [
+      'subsecao-sup-farol',
+      'subsecao-sup-bimestres',
+      'subsecao-sup-perguntas'
+    ];
+
+    idsSup.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (idSubsecao && id === idSubsecao) {
+        el.classList.remove('oculto');
+      } else {
+        el.classList.add('oculto');
+      }
+    });
+
+    subsecaoAtivaSup = idSubsecao || '';
+    if (subsecaoAtivaSup) {
+      localStorage.setItem(STORAGE_KEY_SUBSECAO, subsecaoAtivaSup);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_SUBSECAO);
     }
   }
 
@@ -1740,15 +1766,15 @@
             <span>${gruposExpandidos.supervisao ? '&#9662;' : '&#9656;'}</span>
           </button>
           <div class="submenu-lista ${gruposExpandidos.supervisao ? '' : 'oculto'}">
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-farol' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-farol', 'Farol por Escola')">
               Farol por Escola
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-bimestres' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-bimestres', 'Liberar / Travar Bimestres')">
               Liberar / Travar Bimestres
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-perguntas' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-perguntas', 'Cadastro de Perguntas')">
               Cadastro de Perguntas
             </button>
@@ -1825,7 +1851,12 @@
     if (gruposExpandidos.hasOwnProperty(perfil)) {
       gruposExpandidos[perfil] = !gruposExpandidos[perfil];
     }
-    menuAtivoAtual = 'principal';
+
+    if (perfil === 'supervisao') {
+      const destino = subsecaoAtivaSup || 'subsecao-sup-farol';
+      atualizarVisibilidadeSubsecoesSupervisao(destino);
+    }
+
     alternarAba('principal');
     construirMenuLateral();
     fecharSidebarMobile();
@@ -1835,17 +1866,26 @@
     if (gruposExpandidos.hasOwnProperty(perfil)) {
       gruposExpandidos[perfil] = true;
     }
-    menuAtivoAtual = 'principal';
+
+    if (perfil === 'supervisao') {
+      atualizarVisibilidadeSubsecoesSupervisao(idAlvo);
+    }
+
     alternarAba('principal');
     construirMenuLateral();
+
     if (tituloMobile) {
       document.getElementById('mobile-titulo-atual').innerText = tituloMobile;
     }
-    rolarParaElemento(idAlvo);
+
+    fecharSidebarMobile();
+    const el = document.getElementById(idAlvo);
+    if (el && !el.classList.contains('oculto')) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function selecionarMenuConsulta(tituloMobile) {
-    menuAtivoAtual = 'consulta';
     alternarAba('consulta');
     construirMenuLateral();
     if (tituloMobile) {
@@ -1854,8 +1894,99 @@
     fecharSidebarMobile();
   }
 
-  function registrarAtividadeUsuario() {
+  /* ========================================================================
+     BLOCO JS 1C: MONITOR DE INATIVIDADE (10 MIN) + AUTO-SALVAMENTO
+     ======================================================================== */
+  async function salvarAntesDeLogoutPorInatividade() {
     if (!usuarioLogado) return;
+
+    try {
+      if (usuarioLogado.perfil === 'professor') {
+        const nomeAluno = document.getElementById('prof-aluno').value;
+        const bimestre = document.getElementById('prof-bimestre').value;
+        if (nomeAluno && statusBimestresGlobal[bimestre] !== false) {
+          const selects = document.querySelectorAll('.resposta-prof');
+          const respostas = [];
+          let completo = selects.length > 0;
+
+          selects.forEach(sel => {
+            if (!sel.value) completo = false;
+            respostas.push({
+              sessao: sel.getAttribute('data-sessao'),
+              pergunta: sel.getAttribute('data-pergunta'),
+              resposta: sel.value
+            });
+          });
+
+          if (completo) {
+            const observacoesPorBimestre = {};
+            for (let b = 1; b <= 4; b++) {
+              const editor = document.getElementById(`prof-obs-${b}`);
+              observacoesPorBimestre[`${b}º Bimestre`] =
+                editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+            }
+
+            await chamarAPI('salvarRespostasProfessor', {
+              usuario: usuarioLogado,
+              serie: serieAtualProfessor,
+              bimestre,
+              nomeAluno,
+              respostas,
+              observacoesPorBimestre
+            });
+          }
+        }
+      } else if (usuarioLogado.perfil === 'supervisao') {
+        const serie = document.getElementById('gestao-serie').value;
+        const sessao = document.getElementById('gestao-sessao').value;
+        const lista = [];
+        let temPergunta = false;
+
+        for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+          const pEl = document.getElementById(`perg-${i}`);
+          if (pEl) {
+            const pergVal = pEl.value;
+            if (pergVal && pergVal.trim() !== '') temPergunta = true;
+            lista.push({
+              pergunta: pergVal,
+              op1: document.getElementById(`op1-${i}`).value,
+              op2: document.getElementById(`op2-${i}`).value,
+              op3: document.getElementById(`op3-${i}`).value
+            });
+          }
+        }
+
+        if (temPergunta) {
+          await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
+        }
+      } else if (usuarioLogado.perfil === 'coordenacao') {
+        const escola = resolverValorSelectEscola(usuarioLogado.escola);
+        if (escola) {
+          await chamarAPI('listarTurmasEAlunosPorEscola', { escola });
+        }
+      }
+    } catch (e) {
+      // Prossegue com o logout mesmo se a conexão falhar durante o auto-salvamento
+    }
+  }
+
+  async function executarLogoutPorInatividade() {
+    if (!usuarioLogado || logoutEmAndamento) return;
+    logoutEmAndamento = true;
+    pararTimerInatividade();
+
+    await salvarAntesDeLogoutPorInatividade();
+    sair();
+    mostrarMensagem(
+      'msg-login',
+      'Sessão salva e encerrada automaticamente após 10 minutos de inatividade.',
+      'erro'
+    );
+    logoutEmAndamento = false;
+  }
+
+  function registrarAtividadeUsuario() {
+    if (!usuarioLogado || logoutEmAndamento) return;
     localStorage.setItem(STORAGE_KEY_ULTIMA_ATIVIDADE, String(Date.now()));
     reiniciarTimerInatividade();
   }
@@ -1866,13 +1997,10 @@
       timerInatividade = null;
     }
 
-    if (!usuarioLogado) return;
+    if (!usuarioLogado || logoutEmAndamento) return;
 
     timerInatividade = setTimeout(function() {
-      if (usuarioLogado) {
-        sair();
-        mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
-      }
+      executarLogoutPorInatividade();
     }, TEMPO_INATIVIDADE_MS);
   }
 
@@ -1891,11 +2019,10 @@
     });
 
     document.addEventListener('visibilitychange', function() {
-      if (!document.hidden && usuarioLogado) {
+      if (!document.hidden && usuarioLogado && !logoutEmAndamento) {
         const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
         if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
-          sair();
-          mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+          executarLogoutPorInatividade();
         } else {
           reiniciarTimerInatividade();
         }
@@ -2109,6 +2236,14 @@
 
     const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
     menuAtivoAtual = abaSalva === 'consulta' ? 'consulta' : 'principal';
+
+    if (usuarioLogado.perfil === 'supervisao') {
+      const subSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_SUBSECAO) : '';
+      atualizarVisibilidadeSubsecoesSupervisao(subSalva || '');
+    } else {
+      atualizarVisibilidadeSubsecoesSupervisao('');
+    }
+
     construirMenuLateral();
     alternarAba(menuAtivoAtual);
 
@@ -2185,10 +2320,13 @@
     dadosEscolasSupervisao = {};
     escolaSelecionadaSup = '';
     turmaSelecionadaSup = '';
+    subsecaoAtivaSup = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
+    localStorage.removeItem(STORAGE_KEY_SUBSECAO);
 
+    atualizarVisibilidadeSubsecoesSupervisao('');
     document.getElementById('input-cpf').value = '';
     limparCaixasObservacoes();
     fecharModalSelecaoEscola();
