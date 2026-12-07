@@ -79,6 +79,142 @@
     button.trocar-escola:hover { background: #0369a1; }
 
     /* ======================================================================
+       FAROL POR TURMA E BLOCO DE ALUNOS PENDENTES (COORDENAÇÃO)
+       ====================================================================== */
+    .barra-filtro-coord {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+    .legenda-farol {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #334155;
+      align-items: center;
+    }
+    .legenda-farol span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .luz-farol {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+    }
+    .luz-verde {
+      background: #16a34a;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.55);
+    }
+    .luz-amarelo {
+      background: #eab308;
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.55);
+    }
+    .luz-vermelho {
+      background: #dc2626;
+      box-shadow: 0 0 8px rgba(220, 38, 38, 0.55);
+    }
+
+    .card-sala-coord {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primaria);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-sala-coord.selecionada {
+      border-color: var(--primaria);
+      background: #eff6ff;
+    }
+    .card-sala-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sala-coord h4 {
+      margin: 0;
+      color: var(--primaria);
+      font-size: 1rem;
+    }
+    .farol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+    .farol-badge.verde { border-color: #86efac; color: #15803d; background: #f0fdf4; }
+    .farol-badge.amarelo { border-color: #fde047; color: #a16207; background: #fefce8; }
+    .farol-badge.vermelho { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+
+    .bloco-pendentes-coord {
+      margin-top: 22px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .bloco-pendentes-coord h3 {
+      margin: 0 0 6px 0;
+      color: #92400e;
+      font-size: 1.05rem;
+    }
+    .lista-alunos-pendentes {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .item-aluno-pendente {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .btn-link-aluno {
+      background: #d97706;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .btn-link-aluno:hover { background: #b45309; }
+
+    /* ======================================================================
        CONTROLE DE BIMESTRES (SUPERVISÃO) + AVISO DE BLOQUEIO (PROFESSOR)
        ====================================================================== */
     .box-controle-bimestres {
@@ -454,21 +590,9 @@
     /* Cards de Salas da Escola (Painel Coordenação) */
     .grid-salas-coord {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 14px;
       margin-top: 16px;
-    }
-    .card-sala-coord {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--primaria);
-      border-radius: 8px;
-      padding: 14px;
-    }
-    .card-sala-coord h4 {
-      margin: 0 0 6px 0;
-      color: var(--primaria);
-      font-size: 1rem;
     }
 
     .sessao-disciplina {
@@ -927,7 +1051,6 @@
   <section id="painel-supervisao" class="card oculto no-print">
     <h2>Painel da Supervisão</h2>
 
-    <!-- Controle para Liberar / Travar os Bimestres para todos os professores -->
     <div class="box-controle-bimestres">
       <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
       <p style="margin: 0; color: #475569; font-size: 0.88rem;">
@@ -970,17 +1093,49 @@
   </section>
 
   <!-- ======================================================================
-       SESSÃO 3B: PAINEL COORDENAÇÃO (SALAS DA SUA ESCOLA)
+       SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
        ====================================================================== -->
   <section id="painel-coordenacao" class="card oculto no-print">
     <h2>Painel da Coordenação Escolar</h2>
-    <p style="color:#475569; font-size:0.95rem;">
-      <strong>Unidade Escolar:</strong> <span id="coord-nome-escola">-</span><br>
-      Selecione uma sala abaixo para consultar e imprimir as fichas de acompanhamento pedagógico dos alunos da sua escola.
+    <p style="color:#475569; font-size:0.95rem; margin-bottom:8px;">
+      <strong>Unidade Escolar:</strong> <span id="coord-nome-escola">-</span>
     </p>
+
+    <div class="barra-filtro-coord">
+      <div style="min-width: 210px;">
+        <label for="coord-bimestre" style="margin-bottom:4px;">Bimestre de Referência:</label>
+        <select id="coord-bimestre" onchange="aoMudarBimestreCoordenacao()" style="margin-bottom:0;">
+          <option value="1º Bimestre">1º Bimestre</option>
+          <option value="2º Bimestre">2º Bimestre</option>
+          <option value="3º Bimestre">3º Bimestre</option>
+          <option value="4º Bimestre">4º Bimestre</option>
+        </select>
+      </div>
+
+      <div class="legenda-farol">
+        <span><i class="luz-farol luz-verde"></i> Todos preenchidos</span>
+        <span><i class="luz-farol luz-amarelo"></i> Falta algum aluno</span>
+        <span><i class="luz-farol luz-vermelho"></i> Nenhum preenchido</span>
+      </div>
+    </div>
 
     <div id="lista-salas-coordenacao" class="grid-salas-coord">
       <div class="loader-inline"><span class="spinner"></span> Carregando salas da escola...</div>
+    </div>
+
+    <!-- Bloco de alunos ativos que ainda não tiveram o formulário preenchido -->
+    <div id="bloco-pendentes-coordenacao" class="bloco-pendentes-coord oculto">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h3 id="titulo-pendentes-coord">Alunos Pendentes de Preenchimento</h3>
+          <div id="subtitulo-pendentes-coord" style="font-size:0.88rem; color:#78350f;"></div>
+        </div>
+        <button type="button" class="secundario" style="padding:7px 14px; font-size:0.84rem;"
+                onclick="abrirTurmaSelecionadaNaConsulta()">
+          Ir para Consulta da Sala
+        </button>
+      </div>
+      <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
     </div>
   </section>
 
@@ -1024,7 +1179,6 @@
 
     <div id="container-formulario-prof"></div>
 
-    <!-- 4 Boxes de Observações (1 para cada bimestre, um embaixo do outro) -->
     <div id="container-obs-prof" class="secao-observacoes-bimestres oculto">
       <h3>Informações e Observações do(a) Professor(a):</h3>
       <p style="color:#475569; font-size:0.88rem; margin-top:-6px; margin-bottom:14px;">
@@ -1114,6 +1268,8 @@
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
+  let preenchidosPorBimestreGlobal = {};
+  let turmaSelecionadaCoord = '';
   let statusBimestresGlobal = {
     '1º Bimestre': true,
     '2º Bimestre': true,
@@ -1124,6 +1280,7 @@
   const cacheAPI = {
     perguntas: {},
     turmasEscola: {},
+    preenchidosEscola: {},
     observacoesAluno: {},
     fichaAluno: {}
   };
@@ -1131,6 +1288,7 @@
   function limparCacheDados() {
     cacheAPI.perguntas = {};
     cacheAPI.turmasEscola = {};
+    cacheAPI.preenchidosEscola = {};
     cacheAPI.observacoesAluno = {};
     cacheAPI.fichaAluno = {};
   }
@@ -1194,15 +1352,19 @@
     document.getElementById(idElemento).innerHTML = '';
   }
 
+  function normalizarChave(texto) {
+    return String(texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
   function abreviarRespostaSNP(valor) {
     const texto = String(valor || '').trim();
     if (!texto || texto === '-') return '-';
 
-    const norm = texto
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-
+    const norm = normalizarChave(texto);
     if (norm === 's' || norm.startsWith('sim') || norm.startsWith('desenvolveu') || norm.startsWith('atingiu')) {
       return 'S';
     }
@@ -1365,13 +1527,13 @@
       ]);
 
     } else if (usuarioLogado.perfil === 'coordenacao') {
-      btnTabPrincipal.innerText = 'Coordenação (Salas da Escola)';
+      btnTabPrincipal.innerText = 'Coordenação (Salas e Farol)';
       btnTabConsulta.innerText = 'Consultar / Imprimir Fichas da Escola';
       tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — ' + usuarioLogado.escola;
 
       document.getElementById('coord-nome-escola').innerText = usuarioLogado.escola;
       await prepararFiltrosConsulta();
-      renderizarCardsSalasCoordenacao();
+      renderizarFarolSalasCoordenacao();
 
     } else {
       btnTabPrincipal.innerText = 'Responder Questionário';
@@ -1424,6 +1586,8 @@
     usuarioLogado = null;
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
+    preenchidosPorBimestreGlobal = {};
+    turmaSelecionadaCoord = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
@@ -1440,6 +1604,7 @@
     document.getElementById('painel-consulta').classList.add('oculto');
     document.getElementById('banner-aluno-selecionado').classList.add('oculto');
     document.getElementById('aviso-bimestre-bloqueado').classList.add('oculto');
+    document.getElementById('bloco-pendentes-coordenacao').classList.add('oculto');
     document.getElementById('area-impressao-a4').classList.add('oculto');
     document.getElementById('btn-imprimir-a4').classList.add('oculto');
     document.getElementById('tela-login').classList.remove('oculto');
@@ -1611,40 +1776,153 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3B: PAINEL COORDENAÇÃO (SALAS EXCLUSIVAS DA ESCOLA)
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
      ======================================================================== */
-  function renderizarCardsSalasCoordenacao() {
+  function calcularStatusTurmaFarol(turma, bimestre) {
+    const info = dadosTurmasConsulta[turma] || { alunos: [] };
+    const alunosAtivos = info.alunos || [];
+    const totalAtivos = alunosAtivos.length;
+
+    const mapaBim = (preenchidosPorBimestreGlobal && preenchidosPorBimestreGlobal[bimestre]) || {};
+    const mapaAlunosTurma = mapaBim[normalizarChave(turma)] || {};
+
+    const pendentes = [];
+    let preenchidosCount = 0;
+
+    alunosAtivos.forEach(nomeAluno => {
+      if (mapaAlunosTurma[normalizarChave(nomeAluno)]) {
+        preenchidosCount++;
+      } else {
+        pendentes.push(nomeAluno);
+      }
+    });
+
+    let cor = 'vermelho';
+    let rotulo = 'Nenhum';
+
+    if (totalAtivos > 0 && preenchidosCount === totalAtivos) {
+      cor = 'verde';
+      rotulo = 'Completo';
+    } else if (preenchidosCount > 0) {
+      cor = 'amarelo';
+      rotulo = 'Parcial';
+    }
+
+    return {
+      cor: cor,
+      rotulo: rotulo,
+      totalAtivos: totalAtivos,
+      preenchidosCount: preenchidosCount,
+      pendentes: pendentes
+    };
+  }
+
+  function renderizarFarolSalasCoordenacao() {
     const container = document.getElementById('lista-salas-coordenacao');
+    const bimestre = document.getElementById('coord-bimestre').value;
     const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
 
     if (turmas.length === 0) {
-      container.innerHTML = '<p style="color:#64748b;">Nenhuma sala cadastrada para esta escola.</p>';
+      container.innerHTML = '<p style="color:#64748b;">Nenhuma sala com alunos ativos cadastrada para esta escola.</p>';
+      document.getElementById('bloco-pendentes-coordenacao').classList.add('oculto');
       return;
     }
 
+    if (!turmaSelecionadaCoord || !dadosTurmasConsulta[turmaSelecionadaCoord]) {
+      turmaSelecionadaCoord = turmas[0];
+    }
+
     container.innerHTML = turmas.map(turma => {
-      const info = dadosTurmasConsulta[turma];
-      const qtdAlunos = (info.alunos || []).length;
+      const st = calcularStatusTurmaFarol(turma, bimestre);
+      const ativa = turma === turmaSelecionadaCoord;
+
       return `
-        <div class="card-sala-coord">
-          <h4>${turma}</h4>
-          <div style="font-size:0.88rem; color:#475569; margin-bottom:10px;">
-            Alunos matriculados: <strong>${qtdAlunos}</strong>
+        <div class="card-sala-coord ${ativa ? 'selecionada' : ''}"
+             onclick="selecionarSalaCoordenacao('${turma.replace(/'/g, "\\'")}')"
+             style="cursor:pointer;">
+          <div class="card-sala-topo">
+            <h4>${turma}</h4>
+            <span class="farol-badge ${st.cor}">
+              <i class="luz-farol luz-${st.cor}"></i> ${st.rotulo}
+            </span>
           </div>
-          <button type="button" style="width:100%; padding:8px 12px; font-size:0.88rem;"
-                  onclick="abrirSalaNaConsulta('${turma.replace(/'/g, "\\'")}')">
-            Abrir Sala
+          <div style="font-size:0.88rem; color:#475569;">
+            Alunos ativos preenchidos: <strong>${st.preenchidosCount} / ${st.totalAtivos}</strong><br>
+            Pendentes: <strong>${st.pendentes.length}</strong>
+          </div>
+          <button type="button" style="width:100%; padding:8px 12px; font-size:0.86rem;"
+                  onclick="event.stopPropagation(); selecionarSalaCoordenacao('${turma.replace(/'/g, "\\'")}')">
+            Ver Alunos Pendentes
           </button>
         </div>
       `;
     }).join('');
+
+    renderizarBlocoPendentesCoordenacao();
   }
 
-  function abrirSalaNaConsulta(turma) {
+  function selecionarSalaCoordenacao(turma) {
+    turmaSelecionadaCoord = turma;
+    renderizarFarolSalasCoordenacao();
+  }
+
+  async function aoMudarBimestreCoordenacao() {
+    renderizarFarolSalasCoordenacao();
+  }
+
+  function renderizarBlocoPendentesCoordenacao() {
+    const bloco = document.getElementById('bloco-pendentes-coordenacao');
+    const listaEl = document.getElementById('lista-alunos-pendentes');
+    const tituloEl = document.getElementById('titulo-pendentes-coord');
+    const subtituloEl = document.getElementById('subtitulo-pendentes-coord');
+
+    if (!turmaSelecionadaCoord || !dadosTurmasConsulta[turmaSelecionadaCoord]) {
+      bloco.classList.add('oculto');
+      return;
+    }
+
+    const bimestre = document.getElementById('coord-bimestre').value;
+    const st = calcularStatusTurmaFarol(turmaSelecionadaCoord, bimestre);
+
+    bloco.classList.remove('oculto');
+    tituloEl.innerText = `Sala ${turmaSelecionadaCoord} — Alunos Ativos Não Preenchidos (${bimestre})`;
+
+    if (st.pendentes.length === 0) {
+      subtituloEl.innerHTML = `Todos os <strong>${st.totalAtivos}</strong> alunos ativos desta sala já tiveram o formulário preenchido no ${bimestre}.`;
+      listaEl.innerHTML = '';
+      return;
+    }
+
+    subtituloEl.innerHTML = `Faltam <strong>${st.pendentes.length}</strong> de <strong>${st.totalAtivos}</strong> alunos ativos no ${bimestre}:`;
+
+    listaEl.innerHTML = st.pendentes.map(nomeAluno => `
+      <li class="item-aluno-pendente">
+        <span>${nomeAluno}</span>
+        <button type="button" class="btn-link-aluno"
+                onclick="abrirAlunoNaConsulta('${turmaSelecionadaCoord.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+          Abrir Ficha
+        </button>
+      </li>
+    `).join('');
+  }
+
+  function abrirTurmaSelecionadaNaConsulta() {
+    if (!turmaSelecionadaCoord) return;
+    alternarAba('consulta');
+    const selTurma = document.getElementById('cons-turma');
+    selTurma.value = turmaSelecionadaCoord;
+    aoMudarTurmaConsulta();
+  }
+
+  function abrirAlunoNaConsulta(turma, nomeAluno) {
     alternarAba('consulta');
     const selTurma = document.getElementById('cons-turma');
     selTurma.value = turma;
     aoMudarTurmaConsulta();
+
+    const selAluno = document.getElementById('cons-aluno');
+    selAluno.value = nomeAluno;
+    carregarFichaConsulta();
   }
 
   /* ========================================================================
@@ -1697,7 +1975,6 @@
     selBim.value = valorAtual;
   }
 
-  // Aplica bloqueio ou liberação nas perguntas, botão salvar e boxes de observações
   function aplicarEstadoBloqueioProfessor() {
     const bimestreSel = document.getElementById('prof-bimestre').value;
     const bimestreLiberado = statusBimestresGlobal[bimestreSel] !== false;
@@ -1722,7 +1999,6 @@
       btnSalvar.title = bimestreLiberado ? '' : `${bimestreSel} travado pela Supervisão`;
     }
 
-    // Cada box de observação segue o status de liberação do seu respectivo bimestre
     for (let b = 1; b <= 4; b++) {
       const chaveBim = `${b}º Bimestre`;
       const obsLiberada = statusBimestresGlobal[chaveBim] !== false;
@@ -1844,7 +2120,7 @@
     limparMensagem('msg-professor');
 
     document.getElementById('prof-turma-texto').innerText = usuarioLogado.turma || 'Não informada';
-    container.innerHTML = htmlLoader('Carregando alunos da turma e questionário...');
+    container.innerHTML = htmlLoader('Carregando alunos ativos da turma e questionário...');
     document.getElementById('btn-enviar-respostas').style.display = 'none';
     document.getElementById('container-obs-prof').classList.add('oculto');
 
@@ -1870,7 +2146,7 @@
       document.getElementById('prof-turma-texto').innerText = res.turma;
 
       const alunos = res.alunos || [];
-      preencherSelect(selectAluno, '-- Selecione o aluno --', alunos);
+      preencherSelect(selectAluno, '-- Selecione o aluno ativo --', alunos);
       renderizarFormularioProfessor(res.formulario);
       aplicarEstadoBloqueioProfessor();
 
@@ -2067,6 +2343,7 @@
       cacheAPI.observacoesAluno[chaveObs] = observacoesPorBimestre;
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
+      delete cacheAPI.preenchidosEscola[valorEscola];
 
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
@@ -2134,14 +2411,23 @@
 
     if (!escola) {
       selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
+      dadosTurmasConsulta = {};
+      preenchidosPorBimestreGlobal = {};
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
       return;
     }
 
-    if (cacheAPI.turmasEscola[escola]) {
+    if (cacheAPI.turmasEscola[escola] && cacheAPI.preenchidosEscola[escola]) {
       dadosTurmasConsulta = cacheAPI.turmasEscola[escola];
+      preenchidosPorBimestreGlobal = cacheAPI.preenchidosEscola[escola];
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
       return;
     }
 
@@ -2156,11 +2442,18 @@
       }
 
       dadosTurmasConsulta = res.turmas || {};
+      preenchidosPorBimestreGlobal = res.preenchidosPorBimestre || {};
+
       cacheAPI.turmasEscola[escola] = dadosTurmasConsulta;
+      cacheAPI.preenchidosEscola[escola] = preenchidosPorBimestreGlobal;
 
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
+
+      if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
+        renderizarFarolSalasCoordenacao();
+      }
     } catch (err) {
       mostrarMensagem('msg-consulta', 'Erro ao carregar turmas da escola.', 'erro');
     }
