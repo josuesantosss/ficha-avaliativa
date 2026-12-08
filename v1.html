@@ -283,48 +283,68 @@
     button.imprimir:hover { background: #115e59; }
     button.trocar-escola { background: #0284c7; }
     button.trocar-escola:hover { background: #0369a1; }
+    button.perigo { background: #dc2626; }
+    button.perigo:hover { background: #b91c1c; }
 
     /* ======================================================================
-       CADASTRO DE PROFESSORES E MIGRAÇÃO ANUAL (COORDENAÇÃO)
+       BLOCO DE REALOCAÇÃO DE PROFESSORES (COORDENAÇÃO)
        ====================================================================== */
-    .box-gestao-prof-coord {
+    .box-realocacao-coord {
+      margin-top: 22px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-left: 5px solid var(--primaria);
       border-radius: 8px;
-      padding: 16px 18px;
-      margin-top: 16px;
+      padding: 18px;
     }
-    .tabela-prof-coord {
+    .cabecalho-realocacao {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controles-ano-acao {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .controles-ano-acao select {
+      width: auto;
+      min-width: 130px;
+      margin-bottom: 0;
+    }
+    .tabela-realocacao {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
       background: #ffffff;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
-    .tabela-prof-coord th,
-    .tabela-prof-coord td {
+    .tabela-realocacao th,
+    .tabela-realocacao td {
       border: 1px solid #cbd5e1;
-      padding: 8px 10px;
+      padding: 9px 12px;
       text-align: left;
+      vertical-align: middle;
     }
-    .tabela-prof-coord th {
+    .tabela-realocacao th {
       background: #e2e8f0;
       color: #0f172a;
       font-weight: 700;
     }
-    .tabela-prof-coord select {
+    .tabela-realocacao select {
       margin-bottom: 0;
-      padding: 6px 8px;
-      font-size: 0.88rem;
+      padding: 8px 10px;
+      font-size: 0.92rem;
     }
-    .box-virada-ano {
-      margin-top: 20px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 5px solid #0f766e;
-      border-radius: 8px;
-      padding: 16px;
+    .acoes-realocacao-rodape {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
     /* ======================================================================
@@ -1456,7 +1476,7 @@
       </section>
 
       <!-- ======================================================================
-           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL + ALUNOS PENDENTES + PROFESSORES)
+           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL + PENDENTES + REALOCAÇÃO)
            ====================================================================== -->
       <section id="painel-coordenacao" class="card oculto no-print">
         <h2>Painel da Coordenação Escolar</h2>
@@ -1478,14 +1498,6 @@
               <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
               <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA</option>
               <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA</option>
-            </select>
-          </div>
-          <div>
-            <label for="coord-ano-letivo">Ano Letivo:</label>
-            <select id="coord-ano-letivo" onchange="carregarProfessoresCoordenacao()">
-              <option value="2026">2026</option>
-              <option value="2027">2027</option>
-              <option value="2028">2028</option>
             </select>
           </div>
         </div>
@@ -1528,72 +1540,38 @@
           <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
         </div>
 
-        <!-- Cadastro de Professores por Turma da Escola + Migração Anual -->
-        <div id="subsecao-coord-professores" class="box-gestao-prof-coord">
-          <h3 style="margin: 0 0 6px 0;">Cadastrar Professores e Turmas da Escola</h3>
-          <p style="margin: 0 0 14px 0; color:#475569; font-size:0.88rem;">
-            Cadastre os professores nas turmas da escola selecionada acima. Se o professor tiver mais de uma sala, basta cadastrar cada turma no mesmo CPF.
-          </p>
+        <!-- Novo Bloco: Realocação dos Professores -->
+        <div id="subsecao-coord-professores" class="box-realocacao-coord">
+          <div class="cabecalho-realocacao">
+            <h3 style="margin: 0; font-size: 1.15rem;">Professores e Turmas</h3>
 
-          <div class="grid-3">
-            <div>
-              <label for="cad-prof-cpf">CPF do(a) Professor(a)</label>
-              <input type="text" id="cad-prof-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
-            </div>
-            <div>
-              <label for="cad-prof-nome">Nome Completo</label>
-              <input type="text" id="cad-prof-nome" placeholder="Nome do(a) professor(a)">
-            </div>
-            <div>
-              <label for="cad-prof-turma">Turma / Sala da Escola</label>
-              <select id="cad-prof-turma">
-                <option value="">-- Selecione a Turma --</option>
+            <div class="controles-ano-acao">
+              <label for="realoc-ano" style="margin: 0;">Ano:</label>
+              <select id="realoc-ano" onchange="carregarRealocacaoCoordenacao()">
+                <option value="2027" selected>2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
               </select>
+
+              <button type="button" id="btn-limpar-turmas" class="perigo"
+                      style="padding: 8px 14px; font-size: 0.88rem;"
+                      onclick="limparTurmasRealocacao()">
+                Limpar Turmas
+              </button>
             </div>
           </div>
 
-          <button type="button" id="btn-salvar-prof-coord" onclick="salvarProfessorCoordenacao()">
-            Salvar Professor na Turma
-          </button>
-          <div id="msg-prof-coord"></div>
-
-          <div style="margin-top: 18px;">
-            <strong>Professores Vinculados à Escola (<span id="label-ano-lista-prof">2026</span>):</strong>
-            <div id="container-tabela-prof-coord">
-              <div class="loader-inline"><span class="spinner"></span> Carregando professores...</div>
-            </div>
+          <div id="container-tabela-realocacao">
+            <div class="loader-inline"><span class="spinner"></span> Carregando professores da escola...</div>
           </div>
 
-          <!-- Bloco de Transição Anual para o Próximo Ano -->
-          <div class="box-virada-ano">
-            <h4 style="margin: 0 0 6px 0; color: #0f766e;">Virada / Migração Anual de Professores</h4>
-            <p style="margin: 0 0 12px 0; color: #334155; font-size: 0.86rem;">
-              Ajuste a turma de destino de cada professor na tabela acima (se desejar) e promova os vínculos para o próximo ano sem apagar o histórico das avaliações anteriores.
-            </p>
-            <div class="grid-3" style="align-items: end;">
-              <div>
-                <label for="mig-ano-origem">Ano de Origem</label>
-                <select id="mig-ano-origem" onchange="carregarProfessoresCoordenacao()">
-                  <option value="2026">2026</option>
-                  <option value="2027">2027</option>
-                </select>
-              </div>
-              <div>
-                <label for="mig-ano-destino">Novo Ano Letivo (Destino)</label>
-                <select id="mig-ano-destino">
-                  <option value="2027">2027</option>
-                  <option value="2028">2028</option>
-                </select>
-              </div>
-              <div>
-                <button type="button" id="btn-migrar-ano" class="imprimir" style="width:100%; margin-bottom:12px;"
-                        onclick="executarMigracaoProximoAno()">
-                  Migrar Professores para o Próximo Ano
-                </button>
-              </div>
-            </div>
-            <div id="msg-migracao-ano"></div>
+          <div class="acoes-realocacao-rodape">
+            <button type="button" id="btn-salvar-realocacao" onclick="salvarRealocacaoCoordenacao()">
+              Salvar Realocação
+            </button>
           </div>
+          <div id="msg-realocacao"></div>
         </div>
       </section>
 
@@ -1750,7 +1728,8 @@
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
-  let professoresCoordAtual = [];
+  let professoresRealocacaoAtual = [];
+  let turmasLimpaFlag = false;
   let timerInatividade = null;
   let logoutEmAndamento = false;
   let menuAtivoAtual = 'principal';
@@ -1928,8 +1907,8 @@
               Alunos Pendentes
             </button>
             <button type="button" class="submenu-btn"
-                    onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-professores', 'Professores e Virada Anual')">
-              Professores e Virada Anual
+                    onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-professores', 'Professores e Turmas')">
+              Professores e Turmas
             </button>
           </div>
         </div>
@@ -2087,9 +2066,9 @@
       } else if (usuarioLogado.perfil === 'coordenacao') {
         const escola = document.getElementById('coord-escola-ativa').value || resolverValorSelectEscola(usuarioLogado.escola);
         if (escola) {
-          await chamarAPI('listarProfessoresDaEscola', {
+          await chamarAPI('listarProfessoresParaRealocacao', {
             escola: escola,
-            ano: document.getElementById('coord-ano-letivo').value
+            ano: document.getElementById('realoc-ano').value
           });
         }
       }
@@ -2158,30 +2137,24 @@
     });
   }
 
-  function aplicarMascaraCPF(inputEl) {
-    if (!inputEl) return;
-    inputEl.addEventListener('input', function(e) {
+  function configurarInputCPF() {
+    const inputCpf = document.getElementById('input-cpf');
+    if (!inputCpf) return;
+
+    inputCpf.addEventListener('input', function(e) {
       let v = e.target.value.replace(/\D/g, '').slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       e.target.value = v;
     });
-  }
 
-  function configurarInputCPF() {
-    const inputCpf = document.getElementById('input-cpf');
-    aplicarMascaraCPF(inputCpf);
-    aplicarMascaraCPF(document.getElementById('cad-prof-cpf'));
-
-    if (inputCpf) {
-      inputCpf.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          realizarLogin();
-        }
-      });
-    }
+    inputCpf.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        realizarLogin();
+      }
+    });
   }
 
   async function chamarAPI(acao, dados = {}) {
@@ -2447,7 +2420,8 @@
     dadosTurmasConsulta = {};
     preenchidosPorBimestreGlobal = {};
     turmaSelecionadaCoord = '';
-    professoresCoordAtual = [];
+    professoresRealocacaoAtual = [];
+    turmasLimpaFlag = false;
     dadosEscolasSupervisao = {};
     escolaSelecionadaSup = '';
     turmaSelecionadaSup = '';
@@ -2974,7 +2948,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3B: PAINEL COORDENAÇÃO (MULTI-ESCOLA + FAROL + PROFESSORES + VIRADA ANUAL)
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL + PENDENTES + REALOCAÇÃO)
      ======================================================================== */
   async function inicializarPainelCoordenacao() {
     const selEscolaCoord = document.getElementById('coord-escola-ativa');
@@ -3018,8 +2992,8 @@
     document.getElementById('titulo-painel-consulta').innerText = 'Consulta de Avaliações e Impressão (A4) — ' + textoEscola;
 
     turmaSelecionadaCoord = '';
-    limparMensagem('msg-prof-coord');
-    limparMensagem('msg-migracao-ano');
+    turmasLimpaFlag = false;
+    limparMensagem('msg-realocacao');
 
     const selConsEscola = document.getElementById('cons-escola');
     selConsEscola.value = escolaVal;
@@ -3027,33 +3001,29 @@
 
     await Promise.all([
       aoMudarEscolaConsulta(),
-      carregarProfessoresCoordenacao()
+      carregarRealocacaoCoordenacao()
     ]);
-
-    popularSelectTurmasCadastroProfessor();
   }
 
-  function popularSelectTurmasCadastroProfessor() {
-    const selTurmaCad = document.getElementById('cad-prof-turma');
-    const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
-    preencherSelect(selTurmaCad, '-- Selecione a Turma --', turmas);
-  }
-
-  async function carregarProfessoresCoordenacao() {
+  function obterListaTurmasEscolaAtual() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
-    const anoOrigem = document.getElementById('mig-ano-origem').value || document.getElementById('coord-ano-letivo').value;
-    document.getElementById('coord-ano-letivo').value = anoOrigem;
-    document.getElementById('label-ano-lista-prof').innerText = anoOrigem;
+    const mapa = cacheAPI.turmasEscola[escolaVal] || dadosTurmasConsulta || {};
+    return Object.keys(mapa).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }
 
-    const containerTab = document.getElementById('container-tabela-prof-coord');
+  async function carregarRealocacaoCoordenacao() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const ano = document.getElementById('realoc-ano').value;
+    const containerTab = document.getElementById('container-tabela-realocacao');
+
     if (!escolaVal) return;
-
-    containerTab.innerHTML = htmlLoader('Carregando professores da escola...');
+    turmasLimpaFlag = false;
+    containerTab.innerHTML = htmlLoader('Carregando professores e turmas...');
 
     try {
-      const res = await chamarAPI('listarProfessoresDaEscola', {
+      const res = await chamarAPI('listarProfessoresParaRealocacao', {
         escola: escolaVal,
-        ano: anoOrigem
+        ano: ano
       });
 
       if (!res || !res.sucesso) {
@@ -3061,26 +3031,27 @@
         return;
       }
 
-      professoresCoordAtual = res.professores || [];
-      renderizarTabelaProfessoresCoordenacao();
+      professoresRealocacaoAtual = res.professores || [];
+      renderizarTabelaRealocacao(true);
     } catch (err) {
-      containerTab.innerHTML = '<p style="color:#b91c1c;">Erro ao consultar professores.</p>';
+      containerTab.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar lista de professores.</p>';
     }
   }
 
-  function renderizarTabelaProfessoresCoordenacao() {
-    const containerTab = document.getElementById('container-tabela-prof-coord');
-    const turmasDisponiveis = Object.keys(dadosTurmasConsulta || {}).sort();
+  function renderizarTabelaRealocacao(incluirTurmas) {
+    const containerTab = document.getElementById('container-tabela-realocacao');
+    const turmasDisponiveis = incluirTurmas ? obterListaTurmasEscolaAtual() : [];
 
-    if (!professoresCoordAtual || professoresCoordAtual.length === 0) {
-      containerTab.innerHTML = '<p style="color:#64748b; font-size:0.88rem; margin-top:8px;">Nenhum professor cadastrado nesta escola no ano selecionado.</p>';
+    if (!professoresRealocacaoAtual || professoresRealocacaoAtual.length === 0) {
+      containerTab.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Nenhum professor encontrado para esta escola.</p>';
       return;
     }
 
-    const linhasHtml = professoresCoordAtual.map((prof, idx) => {
-      const optionsTurma = ['<option value="">-- Manter / Selecione --</option>']
+    const linhasHtml = professoresRealocacaoAtual.map((prof, idx) => {
+      const turmaAtual = incluirTurmas ? (prof.turma || '') : '';
+      const optionsTurma = ['<option value="">-- Selecione a Turma --</option>']
         .concat(turmasDisponiveis.map(t => {
-          const sel = normalizarChave(t) === normalizarChave(prof.turma) ? 'selected' : '';
+          const sel = turmaAtual && normalizarChave(t) === normalizarChave(turmaAtual) ? 'selected' : '';
           return `<option value="${t.replace(/"/g, '&quot;')}" ${sel}>${t}</option>`;
         }))
         .join('');
@@ -3088,10 +3059,11 @@
       return `
         <tr>
           <td><strong>${prof.nome || '-'}</strong></td>
-          <td>${prof.cpf || '-'}</td>
-          <td>${prof.turma || '-'}</td>
           <td>
-            <select id="mig-turma-prof-${idx}" data-cpf="${prof.cpf}" data-nome="${prof.nome.replace(/"/g, '&quot;')}" data-turma-orig="${prof.turma.replace(/"/g, '&quot;')}">
+            <select id="realoc-select-${idx}"
+                    data-cpf="${prof.cpf}"
+                    data-nome="${(prof.nome || '').replace(/"/g, '&quot;')}"
+                    data-cargo="${(prof.cargo || 'Professor(a)').replace(/"/g, '&quot;')}">
               ${optionsTurma}
             </select>
           </td>
@@ -3100,13 +3072,11 @@
     }).join('');
 
     containerTab.innerHTML = `
-      <table class="tabela-prof-coord">
+      <table class="tabela-realocacao">
         <thead>
           <tr>
-            <th>Professor(a)</th>
-            <th>CPF</th>
-            <th>Turma Atual</th>
-            <th>Turma no Próximo Ano</th>
+            <th>Nome Completo</th>
+            <th>Turma da Escola</th>
           </tr>
         </thead>
         <tbody>${linhasHtml}</tbody>
@@ -3114,95 +3084,100 @@
     `;
   }
 
-  async function salvarProfessorCoordenacao() {
+  async function limparTurmasRealocacao() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
-    const anoVal = document.getElementById('coord-ano-letivo').value;
-    const cpf = document.getElementById('cad-prof-cpf').value;
-    const nome = document.getElementById('cad-prof-nome').value;
-    const turma = document.getElementById('cad-prof-turma').value;
+    const ano = document.getElementById('realoc-ano').value;
+    const btn = document.getElementById('btn-limpar-turmas');
+    limparMensagem('msg-realocacao');
 
-    limparMensagem('msg-prof-coord');
+    if (!escolaVal) return;
 
-    if (!cpf.trim() || !nome.trim() || !turma.trim()) {
-      mostrarMensagem('msg-prof-coord', 'Preencha CPF, Nome e Turma do(a) professor(a).', 'erro');
-      return;
-    }
-
-    const btn = document.getElementById('btn-salvar-prof-coord');
     btn.disabled = true;
-    btn.innerText = 'Salvando...';
+    btn.innerText = 'Limpando...';
 
     try {
-      const res = await chamarAPI('salvarProfessorTurmaCoordenacao', {
-        cpf,
-        nome,
+      const res = await chamarAPI('limparTurmasProfessoresEscola', {
         escola: escolaVal,
-        turma,
-        ano: anoVal
+        ano: ano
       });
 
       if (!res || !res.sucesso) {
-        mostrarMensagem('msg-prof-coord', (res && res.mensagem) || 'Erro ao salvar professor.', 'erro');
+        mostrarMensagem('msg-realocacao', (res && res.mensagem) || 'Erro ao limpar turmas.', 'erro');
         return;
       }
 
-      mostrarMensagem('msg-prof-coord', res.mensagem, 'sucesso');
-      document.getElementById('cad-prof-cpf').value = '';
-      document.getElementById('cad-prof-nome').value = '';
-      await carregarProfessoresCoordenacao();
+      turmasLimpaFlag = true;
+      professoresRealocacaoAtual.forEach(p => { p.turma = ''; });
+
+      // Limpa o dropdown da tabela de realocação e o select de turma do cadastro/consulta
+      renderizarTabelaRealocacao(false);
+      document.getElementById('cons-turma').innerHTML = '<option value="">-- Selecione a Turma --</option>';
+      document.getElementById('cons-aluno').innerHTML = '<option value="">-- Selecione o Aluno --</option>';
+
+      // Restaura as opções de turmas da escola nos selects para a coordenadora escolher a nova turma
+      const turmasEscola = obterListaTurmasEscolaAtual();
+      preencherSelect(document.getElementById('cons-turma'), '-- Selecione a Turma --', turmasEscola);
+
+      for (let idx = 0; idx < professoresRealocacaoAtual.length; idx++) {
+        const sel = document.getElementById(`realoc-select-${idx}`);
+        if (sel) {
+          preencherSelect(sel, '-- Selecione a Turma --', turmasEscola);
+        }
+      }
+
+      mostrarMensagem('msg-realocacao', res.mensagem, 'sucesso');
     } catch (err) {
-      mostrarMensagem('msg-prof-coord', 'Erro ao salvar vínculo do professor.', 'erro');
+      mostrarMensagem('msg-realocacao', 'Erro ao limpar turmas na planilha.', 'erro');
     } finally {
       btn.disabled = false;
-      btn.innerText = 'Salvar Professor na Turma';
+      btn.innerText = 'Limpar Turmas';
     }
   }
 
-  async function executarMigracaoProximoAno() {
+  async function salvarRealocacaoCoordenacao() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
-    const anoOrigem = document.getElementById('mig-ano-origem').value;
-    const anoDestino = document.getElementById('mig-ano-destino').value;
+    const ano = document.getElementById('realoc-ano').value;
+    const btn = document.getElementById('btn-salvar-realocacao');
+    limparMensagem('msg-realocacao');
 
-    limparMensagem('msg-migracao-ano');
+    if (!escolaVal) return;
 
-    const alocacoes = [];
-    for (let idx = 0; idx < professoresCoordAtual.length; idx++) {
-      const sel = document.getElementById(`mig-turma-prof-${idx}`);
+    const realocacoes = [];
+    for (let idx = 0; idx < professoresRealocacaoAtual.length; idx++) {
+      const sel = document.getElementById(`realoc-select-${idx}`);
       if (sel) {
-        alocacoes.push({
+        realocacoes.push({
           cpf: sel.getAttribute('data-cpf'),
           nome: sel.getAttribute('data-nome'),
-          turmaOrigem: sel.getAttribute('data-turma-orig'),
-          novaTurma: sel.value || sel.getAttribute('data-turma-orig')
+          cargo: sel.getAttribute('data-cargo'),
+          turma: sel.value
         });
       }
     }
 
-    const btn = document.getElementById('btn-migrar-ano');
     btn.disabled = true;
-    btn.innerText = 'Migrando...';
+    btn.innerText = 'Salvando...';
 
     try {
-      const res = await chamarAPI('migrarProfessoresProximoAno', {
+      const res = await chamarAPI('salvarRealocacaoProfessores', {
         escola: escolaVal,
-        anoOrigem,
-        anoDestino,
-        alocacoes
+        ano: ano,
+        realocacoes: realocacoes
       });
 
       if (!res || !res.sucesso) {
-        mostrarMensagem('msg-migracao-ano', (res && res.mensagem) || 'Erro na migração anual.', 'erro');
+        mostrarMensagem('msg-realocacao', (res && res.mensagem) || 'Erro ao salvar realocação.', 'erro');
         return;
       }
 
-      mostrarMensagem('msg-migracao-ano', res.mensagem, 'sucesso');
-      document.getElementById('mig-ano-origem').value = anoDestino;
-      await carregarProfessoresCoordenacao();
+      turmasLimpaFlag = false;
+      mostrarMensagem('msg-realocacao', res.mensagem, 'sucesso');
+      await carregarRealocacaoCoordenacao();
     } catch (err) {
-      mostrarMensagem('msg-migracao-ano', 'Erro ao migrar professores para o próximo ano.', 'erro');
+      mostrarMensagem('msg-realocacao', 'Erro ao salvar realocação na planilha.', 'erro');
     } finally {
       btn.disabled = false;
-      btn.innerText = 'Migrar Professores para o Próximo Ano';
+      btn.innerText = 'Salvar Realocação';
     }
   }
 
@@ -3842,7 +3817,6 @@
       selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
       dadosTurmasConsulta = {};
       preenchidosPorBimestreGlobal = {};
-      popularSelectTurmasCadastroProfessor();
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
       }
@@ -3855,9 +3829,11 @@
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
-      popularSelectTurmasCadastroProfessor();
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
+        if (!turmasLimpaFlag && professoresRealocacaoAtual.length > 0) {
+          renderizarTabelaRealocacao(true);
+        }
       }
       return;
     }
@@ -3881,10 +3857,12 @@
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
-      popularSelectTurmasCadastroProfessor();
 
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
+        if (!turmasLimpaFlag && professoresRealocacaoAtual.length > 0) {
+          renderizarTabelaRealocacao(true);
+        }
       }
     } catch (err) {
       mostrarMensagem('msg-consulta', 'Erro ao carregar turmas da escola.', 'erro');
