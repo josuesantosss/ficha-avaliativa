@@ -160,7 +160,7 @@
       color: #ffffff;
     }
     .submenu-btn.ativo {
-      background: rgba(59, 130, 246, 0.25);
+      background: rgba(59, 130, 246, 0.28);
       color: #93c5fd;
       font-weight: 700;
     }
@@ -283,6 +283,49 @@
     button.imprimir:hover { background: #115e59; }
     button.trocar-escola { background: #0284c7; }
     button.trocar-escola:hover { background: #0369a1; }
+
+    /* ======================================================================
+       CADASTRO DE PROFESSORES E MIGRAÇÃO ANUAL (COORDENAÇÃO)
+       ====================================================================== */
+    .box-gestao-prof-coord {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primaria);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+    .tabela-prof-coord {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: #ffffff;
+      font-size: 0.9rem;
+    }
+    .tabela-prof-coord th,
+    .tabela-prof-coord td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .tabela-prof-coord th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .tabela-prof-coord select {
+      margin-bottom: 0;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+    }
+    .box-virada-ano {
+      margin-top: 20px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      padding: 16px;
+    }
 
     /* ======================================================================
        FAROL POR TURMA / ESCOLA E BLOCO DE ALUNOS PENDENTES
@@ -1028,18 +1071,9 @@
       margin-top: 3px !important;
     }
 
-    /* ======================================================================
-       RESPONSIVIDADE MOBILE: BARRA LATERAL OCULTÁVEL (GAVETA)
-       ====================================================================== */
     @media (max-width: 900px) {
-      .app-shell {
-        flex-direction: column;
-      }
-
-      .mobile-topbar.visivel-mobile {
-        display: flex;
-      }
-
+      .app-shell { flex-direction: column; }
+      .mobile-topbar.visivel-mobile { display: flex; }
       .sidebar {
         position: fixed;
         top: 0;
@@ -1049,16 +1083,9 @@
         width: min(82vw, 290px);
         transform: translateX(-100%);
       }
-      .sidebar.aberta {
-        transform: translateX(0);
-      }
-
-      .main-content {
-        padding: 14px;
-      }
-      .card {
-        padding: 16px;
-      }
+      .sidebar.aberta { transform: translateX(0); }
+      .main-content { padding: 14px; }
+      .card { padding: 16px; }
     }
 
     @media (max-width: 780px) {
@@ -1220,10 +1247,7 @@
 </head>
 <body>
 
-<!-- Fundo com transparência exclusivamente na sessão de login -->
 <div id="fundo-login-imagem" class="fundo-login-imagem no-print"></div>
-
-<!-- Backdrop escuro ao abrir o menu lateral no mobile -->
 <div id="sidebar-backdrop" class="sidebar-backdrop no-print" onclick="fecharSidebarMobile()"></div>
 
 <div class="app-shell">
@@ -1261,7 +1285,6 @@
 
   <div class="main-content">
 
-    <!-- Barra superior apenas no mobile para abrir/fechar o menu lateral -->
     <div id="mobile-topbar" class="mobile-topbar oculto no-print">
       <button type="button" class="btn-menu-mobile" onclick="alternarSidebarMobile()">
         &#9776; Menu
@@ -1294,7 +1317,7 @@
       </div>
 
       <!-- ======================================================================
-           SESSÃO 1: TELA DE LOGIN (CPF COM ENTER E MÁSCARA AUTOMÁTICA)
+           SESSÃO 1: TELA DE LOGIN
            ====================================================================== -->
       <section id="tela-login" class="card no-print" style="max-width: 440px; margin: 60px auto;">
         <h1 style="margin: 0 0 4px 0; font-size: 1.55rem;">Fichas Avaliativas</h1>
@@ -1324,13 +1347,16 @@
       </section>
 
       <!-- ======================================================================
-           SESSÃO 3A: PAINEL SUPERVISÃO (FAROL ESCOLAS + BIMESTRES + PERGUNTAS)
+           SESSÃO 3A: PAINEL SUPERVISÃO (SUBSEÇÕES EXIBIDAS SOMENTE AO CLICAR)
            ====================================================================== -->
       <section id="painel-supervisao" class="card oculto no-print">
         <h2>Painel da Supervisão</h2>
+        <p id="aviso-selecao-sup" style="color:#64748b; font-size:0.92rem;">
+          Selecione uma opção no menu lateral (<strong>Farol por Escola</strong>, <strong>Liberar / Travar Bimestres</strong> ou <strong>Cadastro de Perguntas</strong>).
+        </p>
 
         <!-- Submenu 1: Farol de Preenchimento por Escola -->
-        <div id="subsecao-sup-farol" class="box-controle-bimestres" style="border-left-color: var(--primaria);">
+        <div id="subsecao-sup-farol" class="box-controle-bimestres oculto" style="border-left-color: var(--primaria);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <h3 style="margin: 0 0 4px 0;">Farol de Preenchimento por Escola</h3>
@@ -1385,7 +1411,7 @@
         </div>
 
         <!-- Submenu 2: Liberar / Travar Bimestres para os Professores -->
-        <div id="subsecao-sup-bimestres" class="box-controle-bimestres">
+        <div id="subsecao-sup-bimestres" class="box-controle-bimestres oculto">
           <h3 style="margin: 0 0 4px 0; color: #0f766e;">Liberar / Travar Bimestres para os Professores</h3>
           <p style="margin: 0; color: #475569; font-size: 0.88rem;">
             Ao travar ou liberar um bimestre, a regra aplica-se imediatamente a todos os professores (perguntas e caixas de observações).
@@ -1395,7 +1421,7 @@
         </div>
 
         <!-- Submenu 3: Cadastro de Perguntas por Série -->
-        <div id="subsecao-sup-perguntas">
+        <div id="subsecao-sup-perguntas" class="oculto">
           <h3>Cadastro de Perguntas por Série</h3>
           <p style="color:#475569; font-size:0.9rem;">
             Selecione a série e a disciplina, cadastre até 15 perguntas e as 3 opções de resposta que aparecerão em formato dropdown para os professores de todas as escolas.
@@ -1430,13 +1456,39 @@
       </section>
 
       <!-- ======================================================================
-           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
+           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL + ALUNOS PENDENTES + PROFESSORES)
            ====================================================================== -->
       <section id="painel-coordenacao" class="card oculto no-print">
         <h2>Painel da Coordenação Escolar</h2>
-        <p style="color:#475569; font-size:0.95rem; margin-bottom:8px;">
-          <strong>Unidade Escolar:</strong> <span id="coord-nome-escola">-</span>
-        </p>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label for="coord-escola-ativa">Escola Coordenada:</label>
+            <select id="coord-escola-ativa" onchange="aoMudarEscolaCoordenacao()">
+              <option value="">-- Selecione a Escola --</option>
+              <option value="AURELIANO">EMEF Cel. AURELIANO JUNQUEIRA FRANCO</option>
+              <option value="VILLARINHO">EMEB Manoel Villarinho Rodrigues Jr.</option>
+              <option value="ALZIRA">EMEF. Profa. Alzira De Freitas Casseb</option>
+              <option value="ANTONIA">CEMEI Profa. Antonia Tomazella Sevilhano</option>
+              <option value="ALICE">EMEC Prof. Alice Neves Garcia Ferreira</option>
+              <option value="HENRIQUE">EMEC Prof. Henrique da Costa Garcia</option>
+              <option value="EDIR">CEMEI PROF EDIR CELINA RONCAGLIA DEL ARCO</option>
+              <option value="MELICA">CEMEI PROF EMILIA BARBEIRO MESSAS DELLA SANTINA</option>
+              <option value="MARGARIDA">CEMEI PROFA. MARGARIDA DE OLIVEIRA DEL ARCO</option>
+              <option value="ORINGA">CEMEI ORINGA BELODI FIOREZE</option>
+              <option value="SUMAIH">CEMEI PROFA. SUMAIH CHAMAS VILELA</option>
+              <option value="ZENAIDE">EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA</option>
+            </select>
+          </div>
+          <div>
+            <label for="coord-ano-letivo">Ano Letivo:</label>
+            <select id="coord-ano-letivo" onchange="carregarProfessoresCoordenacao()">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+            </select>
+          </div>
+        </div>
 
         <div id="subsecao-coord-farol">
           <div class="barra-filtro-coord">
@@ -1474,6 +1526,74 @@
             </button>
           </div>
           <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
+        </div>
+
+        <!-- Cadastro de Professores por Turma da Escola + Migração Anual -->
+        <div id="subsecao-coord-professores" class="box-gestao-prof-coord">
+          <h3 style="margin: 0 0 6px 0;">Cadastrar Professores e Turmas da Escola</h3>
+          <p style="margin: 0 0 14px 0; color:#475569; font-size:0.88rem;">
+            Cadastre os professores nas turmas da escola selecionada acima. Se o professor tiver mais de uma sala, basta cadastrar cada turma no mesmo CPF.
+          </p>
+
+          <div class="grid-3">
+            <div>
+              <label for="cad-prof-cpf">CPF do(a) Professor(a)</label>
+              <input type="text" id="cad-prof-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+            </div>
+            <div>
+              <label for="cad-prof-nome">Nome Completo</label>
+              <input type="text" id="cad-prof-nome" placeholder="Nome do(a) professor(a)">
+            </div>
+            <div>
+              <label for="cad-prof-turma">Turma / Sala da Escola</label>
+              <select id="cad-prof-turma">
+                <option value="">-- Selecione a Turma --</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="btn-salvar-prof-coord" onclick="salvarProfessorCoordenacao()">
+            Salvar Professor na Turma
+          </button>
+          <div id="msg-prof-coord"></div>
+
+          <div style="margin-top: 18px;">
+            <strong>Professores Vinculados à Escola (<span id="label-ano-lista-prof">2026</span>):</strong>
+            <div id="container-tabela-prof-coord">
+              <div class="loader-inline"><span class="spinner"></span> Carregando professores...</div>
+            </div>
+          </div>
+
+          <!-- Bloco de Transição Anual para o Próximo Ano -->
+          <div class="box-virada-ano">
+            <h4 style="margin: 0 0 6px 0; color: #0f766e;">Virada / Migração Anual de Professores</h4>
+            <p style="margin: 0 0 12px 0; color: #334155; font-size: 0.86rem;">
+              Ajuste a turma de destino de cada professor na tabela acima (se desejar) e promova os vínculos para o próximo ano sem apagar o histórico das avaliações anteriores.
+            </p>
+            <div class="grid-3" style="align-items: end;">
+              <div>
+                <label for="mig-ano-origem">Ano de Origem</label>
+                <select id="mig-ano-origem" onchange="carregarProfessoresCoordenacao()">
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+              <div>
+                <label for="mig-ano-destino">Novo Ano Letivo (Destino)</label>
+                <select id="mig-ano-destino">
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                </select>
+              </div>
+              <div>
+                <button type="button" id="btn-migrar-ano" class="imprimir" style="width:100%; margin-bottom:12px;"
+                        onclick="executarMigracaoProximoAno()">
+                  Migrar Professores para o Próximo Ano
+                </button>
+              </div>
+            </div>
+            <div id="msg-migracao-ano"></div>
+          </div>
         </div>
       </section>
 
@@ -1602,6 +1722,7 @@
      ======================================================================== */
   const STORAGE_KEY_USUARIO = 'sistema_pedagogico_usuario_v1';
   const STORAGE_KEY_ABA = 'sistema_pedagogico_aba_v1';
+  const STORAGE_KEY_SUBSECAO = 'sistema_pedagogico_subsecao_v1';
   const STORAGE_KEY_ULTIMA_ATIVIDADE = 'sistema_pedagogico_ultima_atividade_v1';
   const TEMPO_INATIVIDADE_MS = 10 * 60 * 1000; // 10 minutos
   const TOTAL_PERGUNTAS_POR_SESSAO = 15;
@@ -1629,8 +1750,11 @@
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
+  let professoresCoordAtual = [];
   let timerInatividade = null;
+  let logoutEmAndamento = false;
   let menuAtivoAtual = 'principal';
+  let subsecaoAtivaSup = '';
   let gruposExpandidos = {
     supervisao: true,
     coordenacao: true,
@@ -1680,6 +1804,7 @@
             pararTimerInatividade();
             localStorage.removeItem(STORAGE_KEY_USUARIO);
             localStorage.removeItem(STORAGE_KEY_ABA);
+            localStorage.removeItem(STORAGE_KEY_SUBSECAO);
             usuarioLogado = null;
             mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
           } else {
@@ -1694,7 +1819,7 @@
   });
 
   /* ========================================================================
-     BLOCO JS 1B: CONTROLE DO MENU LATERAL (DESKTOP) E GAVETA (MOBILE)
+     BLOCO JS 1B: CONTROLE DO MENU LATERAL, SUBSEÇÕES E GAVETA MOBILE
      ======================================================================== */
   function alternarSidebarMobile() {
     const sidebar = document.getElementById('sidebar-menu');
@@ -1713,11 +1838,34 @@
     if (backdrop) backdrop.classList.remove('visivel');
   }
 
-  function rolarParaElemento(idElemento) {
-    fecharSidebarMobile();
-    const el = document.getElementById(idElemento);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function atualizarVisibilidadeSubsecoesSupervisao(idSubsecao) {
+    const idsSup = [
+      'subsecao-sup-farol',
+      'subsecao-sup-bimestres',
+      'subsecao-sup-perguntas'
+    ];
+    const avisoSup = document.getElementById('aviso-selecao-sup');
+
+    idsSup.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (idSubsecao && id === idSubsecao) {
+        el.classList.remove('oculto');
+      } else {
+        el.classList.add('oculto');
+      }
+    });
+
+    if (avisoSup) {
+      if (idSubsecao) avisoSup.classList.add('oculto');
+      else avisoSup.classList.remove('oculto');
+    }
+
+    subsecaoAtivaSup = idSubsecao || '';
+    if (subsecaoAtivaSup) {
+      localStorage.setItem(STORAGE_KEY_SUBSECAO, subsecaoAtivaSup);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_SUBSECAO);
     }
   }
 
@@ -1740,15 +1888,15 @@
             <span>${gruposExpandidos.supervisao ? '&#9662;' : '&#9656;'}</span>
           </button>
           <div class="submenu-lista ${gruposExpandidos.supervisao ? '' : 'oculto'}">
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-farol' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-farol', 'Farol por Escola')">
               Farol por Escola
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-bimestres' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-bimestres', 'Liberar / Travar Bimestres')">
               Liberar / Travar Bimestres
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaSup === 'subsecao-sup-perguntas' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('supervisao', 'subsecao-sup-perguntas', 'Cadastro de Perguntas')">
               Cadastro de Perguntas
             </button>
@@ -1778,6 +1926,10 @@
             <button type="button" class="submenu-btn"
                     onclick="selecionarSubmenu('coordenacao', 'bloco-pendentes-coordenacao', 'Alunos Pendentes')">
               Alunos Pendentes
+            </button>
+            <button type="button" class="submenu-btn"
+                    onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-professores', 'Professores e Virada Anual')">
+              Professores e Virada Anual
             </button>
           </div>
         </div>
@@ -1825,7 +1977,11 @@
     if (gruposExpandidos.hasOwnProperty(perfil)) {
       gruposExpandidos[perfil] = !gruposExpandidos[perfil];
     }
-    menuAtivoAtual = 'principal';
+
+    if (perfil === 'supervisao') {
+      atualizarVisibilidadeSubsecoesSupervisao(subsecaoAtivaSup || '');
+    }
+
     alternarAba('principal');
     construirMenuLateral();
     fecharSidebarMobile();
@@ -1835,17 +1991,26 @@
     if (gruposExpandidos.hasOwnProperty(perfil)) {
       gruposExpandidos[perfil] = true;
     }
-    menuAtivoAtual = 'principal';
+
+    if (perfil === 'supervisao') {
+      atualizarVisibilidadeSubsecoesSupervisao(idAlvo);
+    }
+
     alternarAba('principal');
     construirMenuLateral();
+
     if (tituloMobile) {
       document.getElementById('mobile-titulo-atual').innerText = tituloMobile;
     }
-    rolarParaElemento(idAlvo);
+
+    fecharSidebarMobile();
+    const el = document.getElementById(idAlvo);
+    if (el && !el.classList.contains('oculto')) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function selecionarMenuConsulta(tituloMobile) {
-    menuAtivoAtual = 'consulta';
     alternarAba('consulta');
     construirMenuLateral();
     if (tituloMobile) {
@@ -1854,8 +2019,102 @@
     fecharSidebarMobile();
   }
 
-  function registrarAtividadeUsuario() {
+  /* ========================================================================
+     BLOCO JS 1C: MONITOR DE INATIVIDADE (10 MIN) + AUTO-SALVAMENTO
+     ======================================================================== */
+  async function salvarAntesDeLogoutPorInatividade() {
     if (!usuarioLogado) return;
+
+    try {
+      if (usuarioLogado.perfil === 'professor') {
+        const nomeAluno = document.getElementById('prof-aluno').value;
+        const bimestre = document.getElementById('prof-bimestre').value;
+        if (nomeAluno && statusBimestresGlobal[bimestre] !== false) {
+          const selects = document.querySelectorAll('.resposta-prof');
+          const respostas = [];
+          let completo = selects.length > 0;
+
+          selects.forEach(sel => {
+            if (!sel.value) completo = false;
+            respostas.push({
+              sessao: sel.getAttribute('data-sessao'),
+              pergunta: sel.getAttribute('data-pergunta'),
+              resposta: sel.value
+            });
+          });
+
+          if (completo) {
+            const observacoesPorBimestre = {};
+            for (let b = 1; b <= 4; b++) {
+              const editor = document.getElementById(`prof-obs-${b}`);
+              observacoesPorBimestre[`${b}º Bimestre`] =
+                editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+            }
+
+            await chamarAPI('salvarRespostasProfessor', {
+              usuario: usuarioLogado,
+              serie: serieAtualProfessor,
+              bimestre,
+              nomeAluno,
+              respostas,
+              observacoesPorBimestre
+            });
+          }
+        }
+      } else if (usuarioLogado.perfil === 'supervisao') {
+        const serie = document.getElementById('gestao-serie').value;
+        const sessao = document.getElementById('gestao-sessao').value;
+        const lista = [];
+        let temPergunta = false;
+
+        for (let i = 1; i <= TOTAL_PERGUNTAS_POR_SESSAO; i++) {
+          const pEl = document.getElementById(`perg-${i}`);
+          if (pEl) {
+            const pergVal = pEl.value;
+            if (pergVal && pergVal.trim() !== '') temPergunta = true;
+            lista.push({
+              pergunta: pergVal,
+              op1: document.getElementById(`op1-${i}`).value,
+              op2: document.getElementById(`op2-${i}`).value,
+              op3: document.getElementById(`op3-${i}`).value
+            });
+          }
+        }
+
+        if (temPergunta) {
+          await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
+        }
+      } else if (usuarioLogado.perfil === 'coordenacao') {
+        const escola = document.getElementById('coord-escola-ativa').value || resolverValorSelectEscola(usuarioLogado.escola);
+        if (escola) {
+          await chamarAPI('listarProfessoresDaEscola', {
+            escola: escola,
+            ano: document.getElementById('coord-ano-letivo').value
+          });
+        }
+      }
+    } catch (e) {
+      // Prossegue com o logout mesmo se houver falha de rede no auto-salvamento
+    }
+  }
+
+  async function executarLogoutPorInatividade() {
+    if (!usuarioLogado || logoutEmAndamento) return;
+    logoutEmAndamento = true;
+    pararTimerInatividade();
+
+    await salvarAntesDeLogoutPorInatividade();
+    sair();
+    mostrarMensagem(
+      'msg-login',
+      'Sessão salva e encerrada automaticamente após 10 minutos de inatividade.',
+      'erro'
+    );
+    logoutEmAndamento = false;
+  }
+
+  function registrarAtividadeUsuario() {
+    if (!usuarioLogado || logoutEmAndamento) return;
     localStorage.setItem(STORAGE_KEY_ULTIMA_ATIVIDADE, String(Date.now()));
     reiniciarTimerInatividade();
   }
@@ -1866,13 +2125,10 @@
       timerInatividade = null;
     }
 
-    if (!usuarioLogado) return;
+    if (!usuarioLogado || logoutEmAndamento) return;
 
     timerInatividade = setTimeout(function() {
-      if (usuarioLogado) {
-        sair();
-        mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
-      }
+      executarLogoutPorInatividade();
     }, TEMPO_INATIVIDADE_MS);
   }
 
@@ -1891,11 +2147,10 @@
     });
 
     document.addEventListener('visibilitychange', function() {
-      if (!document.hidden && usuarioLogado) {
+      if (!document.hidden && usuarioLogado && !logoutEmAndamento) {
         const ultima = Number(localStorage.getItem(STORAGE_KEY_ULTIMA_ATIVIDADE) || '0');
         if (ultima > 0 && (Date.now() - ultima) >= TEMPO_INATIVIDADE_MS) {
-          sair();
-          mostrarMensagem('msg-login', 'Sessão encerrada automaticamente após 10 minutos de inatividade.', 'erro');
+          executarLogoutPorInatividade();
         } else {
           reiniciarTimerInatividade();
         }
@@ -1903,24 +2158,30 @@
     });
   }
 
-  function configurarInputCPF() {
-    const inputCpf = document.getElementById('input-cpf');
-    if (!inputCpf) return;
-
-    inputCpf.addEventListener('input', function(e) {
+  function aplicarMascaraCPF(inputEl) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', function(e) {
       let v = e.target.value.replace(/\D/g, '').slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       e.target.value = v;
     });
+  }
 
-    inputCpf.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        realizarLogin();
-      }
-    });
+  function configurarInputCPF() {
+    const inputCpf = document.getElementById('input-cpf');
+    aplicarMascaraCPF(inputCpf);
+    aplicarMascaraCPF(document.getElementById('cad-prof-cpf'));
+
+    if (inputCpf) {
+      inputCpf.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          realizarLogin();
+        }
+      });
+    }
   }
 
   async function chamarAPI(acao, dados = {}) {
@@ -2035,6 +2296,7 @@
 
     usuarioLogado.escola = vinculo.escola;
     usuarioLogado.turma = vinculo.turma;
+    if (vinculo.ano) usuarioLogado.ano = vinculo.ano;
     usuarioLogado.selecaoConfirmada = true;
     localStorage.setItem(STORAGE_KEY_USUARIO, JSON.stringify(usuarioLogado));
     registrarAtividadeUsuario();
@@ -2109,6 +2371,14 @@
 
     const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
     menuAtivoAtual = abaSalva === 'consulta' ? 'consulta' : 'principal';
+
+    if (usuarioLogado.perfil === 'supervisao') {
+      const subSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_SUBSECAO) : '';
+      atualizarVisibilidadeSubsecoesSupervisao(subSalva || '');
+    } else {
+      atualizarVisibilidadeSubsecoesSupervisao('');
+    }
+
     construirMenuLateral();
     alternarAba(menuAtivoAtual);
 
@@ -2125,12 +2395,7 @@
       ]);
 
     } else if (usuarioLogado.perfil === 'coordenacao') {
-      tituloConsulta.innerText = 'Consulta de Avaliações e Impressão (A4) — ' + usuarioLogado.escola;
-      document.getElementById('mobile-titulo-atual').innerText = 'Coordenação';
-
-      document.getElementById('coord-nome-escola').innerText = usuarioLogado.escola;
-      await prepararFiltrosConsulta();
-      renderizarFarolSalasCoordenacao();
+      await inicializarPainelCoordenacao();
 
     } else {
       tituloConsulta.innerText = 'Histórico de Avaliações dos Bimestres';
@@ -2182,13 +2447,17 @@
     dadosTurmasConsulta = {};
     preenchidosPorBimestreGlobal = {};
     turmaSelecionadaCoord = '';
+    professoresCoordAtual = [];
     dadosEscolasSupervisao = {};
     escolaSelecionadaSup = '';
     turmaSelecionadaSup = '';
+    subsecaoAtivaSup = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
+    localStorage.removeItem(STORAGE_KEY_SUBSECAO);
 
+    atualizarVisibilidadeSubsecoesSupervisao('');
     document.getElementById('input-cpf').value = '';
     limparCaixasObservacoes();
     fecharModalSelecaoEscola();
@@ -2705,8 +2974,238 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL POR TURMA + ALUNOS PENDENTES)
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (MULTI-ESCOLA + FAROL + PROFESSORES + VIRADA ANUAL)
      ======================================================================== */
+  async function inicializarPainelCoordenacao() {
+    const selEscolaCoord = document.getElementById('coord-escola-ativa');
+    const escolasPermitidas = (usuarioLogado.escolasCoord && usuarioLogado.escolasCoord.length > 0)
+      ? usuarioLogado.escolasCoord
+      : (usuarioLogado.escola ? [usuarioLogado.escola] : []);
+
+    const opcoesValidas = ESCOLAS_REDE.filter(esc =>
+      escolasPermitidas.some(ep => {
+        const u = ep.toUpperCase();
+        return u.includes(esc.value) || esc.value.includes(u) ||
+          (esc.value === 'VILLARINHO' && u.includes('VILARINHO')) ||
+          (esc.value === 'MELICA' && u.includes('EMILIA'));
+      })
+    );
+
+    if (opcoesValidas.length > 0) {
+      selEscolaCoord.innerHTML = opcoesValidas
+        .map(o => `<option value="${o.value}">${o.nome}</option>`)
+        .join('');
+      selEscolaCoord.disabled = opcoesValidas.length === 1;
+      selEscolaCoord.value = opcoesValidas[0].value;
+    } else {
+      selEscolaCoord.disabled = false;
+    }
+
+    document.getElementById('titulo-painel-consulta').innerText =
+      'Consulta de Avaliações e Impressão (A4) — ' + (selEscolaCoord.options[selEscolaCoord.selectedIndex]?.text || usuarioLogado.escola);
+    document.getElementById('mobile-titulo-atual').innerText = 'Coordenação';
+
+    await aoMudarEscolaCoordenacao();
+  }
+
+  async function aoMudarEscolaCoordenacao() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    if (!escolaVal) return;
+
+    const textoEscola = document.getElementById('coord-escola-ativa').options[document.getElementById('coord-escola-ativa').selectedIndex]?.text || escolaVal;
+    document.getElementById('bv-escola').innerText = textoEscola;
+    document.getElementById('sb-usuario-escola').innerText = textoEscola;
+    document.getElementById('titulo-painel-consulta').innerText = 'Consulta de Avaliações e Impressão (A4) — ' + textoEscola;
+
+    turmaSelecionadaCoord = '';
+    limparMensagem('msg-prof-coord');
+    limparMensagem('msg-migracao-ano');
+
+    const selConsEscola = document.getElementById('cons-escola');
+    selConsEscola.value = escolaVal;
+    selConsEscola.disabled = true;
+
+    await Promise.all([
+      aoMudarEscolaConsulta(),
+      carregarProfessoresCoordenacao()
+    ]);
+
+    popularSelectTurmasCadastroProfessor();
+  }
+
+  function popularSelectTurmasCadastroProfessor() {
+    const selTurmaCad = document.getElementById('cad-prof-turma');
+    const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
+    preencherSelect(selTurmaCad, '-- Selecione a Turma --', turmas);
+  }
+
+  async function carregarProfessoresCoordenacao() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const anoOrigem = document.getElementById('mig-ano-origem').value || document.getElementById('coord-ano-letivo').value;
+    document.getElementById('coord-ano-letivo').value = anoOrigem;
+    document.getElementById('label-ano-lista-prof').innerText = anoOrigem;
+
+    const containerTab = document.getElementById('container-tabela-prof-coord');
+    if (!escolaVal) return;
+
+    containerTab.innerHTML = htmlLoader('Carregando professores da escola...');
+
+    try {
+      const res = await chamarAPI('listarProfessoresDaEscola', {
+        escola: escolaVal,
+        ano: anoOrigem
+      });
+
+      if (!res || !res.sucesso) {
+        containerTab.innerHTML = `<p style="color:#b91c1c;">${(res && res.mensagem) || 'Erro ao carregar professores.'}</p>`;
+        return;
+      }
+
+      professoresCoordAtual = res.professores || [];
+      renderizarTabelaProfessoresCoordenacao();
+    } catch (err) {
+      containerTab.innerHTML = '<p style="color:#b91c1c;">Erro ao consultar professores.</p>';
+    }
+  }
+
+  function renderizarTabelaProfessoresCoordenacao() {
+    const containerTab = document.getElementById('container-tabela-prof-coord');
+    const turmasDisponiveis = Object.keys(dadosTurmasConsulta || {}).sort();
+
+    if (!professoresCoordAtual || professoresCoordAtual.length === 0) {
+      containerTab.innerHTML = '<p style="color:#64748b; font-size:0.88rem; margin-top:8px;">Nenhum professor cadastrado nesta escola no ano selecionado.</p>';
+      return;
+    }
+
+    const linhasHtml = professoresCoordAtual.map((prof, idx) => {
+      const optionsTurma = ['<option value="">-- Manter / Selecione --</option>']
+        .concat(turmasDisponiveis.map(t => {
+          const sel = normalizarChave(t) === normalizarChave(prof.turma) ? 'selected' : '';
+          return `<option value="${t.replace(/"/g, '&quot;')}" ${sel}>${t}</option>`;
+        }))
+        .join('');
+
+      return `
+        <tr>
+          <td><strong>${prof.nome || '-'}</strong></td>
+          <td>${prof.cpf || '-'}</td>
+          <td>${prof.turma || '-'}</td>
+          <td>
+            <select id="mig-turma-prof-${idx}" data-cpf="${prof.cpf}" data-nome="${prof.nome.replace(/"/g, '&quot;')}" data-turma-orig="${prof.turma.replace(/"/g, '&quot;')}">
+              ${optionsTurma}
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    containerTab.innerHTML = `
+      <table class="tabela-prof-coord">
+        <thead>
+          <tr>
+            <th>Professor(a)</th>
+            <th>CPF</th>
+            <th>Turma Atual</th>
+            <th>Turma no Próximo Ano</th>
+          </tr>
+        </thead>
+        <tbody>${linhasHtml}</tbody>
+      </table>
+    `;
+  }
+
+  async function salvarProfessorCoordenacao() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const anoVal = document.getElementById('coord-ano-letivo').value;
+    const cpf = document.getElementById('cad-prof-cpf').value;
+    const nome = document.getElementById('cad-prof-nome').value;
+    const turma = document.getElementById('cad-prof-turma').value;
+
+    limparMensagem('msg-prof-coord');
+
+    if (!cpf.trim() || !nome.trim() || !turma.trim()) {
+      mostrarMensagem('msg-prof-coord', 'Preencha CPF, Nome e Turma do(a) professor(a).', 'erro');
+      return;
+    }
+
+    const btn = document.getElementById('btn-salvar-prof-coord');
+    btn.disabled = true;
+    btn.innerText = 'Salvando...';
+
+    try {
+      const res = await chamarAPI('salvarProfessorTurmaCoordenacao', {
+        cpf,
+        nome,
+        escola: escolaVal,
+        turma,
+        ano: anoVal
+      });
+
+      if (!res || !res.sucesso) {
+        mostrarMensagem('msg-prof-coord', (res && res.mensagem) || 'Erro ao salvar professor.', 'erro');
+        return;
+      }
+
+      mostrarMensagem('msg-prof-coord', res.mensagem, 'sucesso');
+      document.getElementById('cad-prof-cpf').value = '';
+      document.getElementById('cad-prof-nome').value = '';
+      await carregarProfessoresCoordenacao();
+    } catch (err) {
+      mostrarMensagem('msg-prof-coord', 'Erro ao salvar vínculo do professor.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Salvar Professor na Turma';
+    }
+  }
+
+  async function executarMigracaoProximoAno() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const anoOrigem = document.getElementById('mig-ano-origem').value;
+    const anoDestino = document.getElementById('mig-ano-destino').value;
+
+    limparMensagem('msg-migracao-ano');
+
+    const alocacoes = [];
+    for (let idx = 0; idx < professoresCoordAtual.length; idx++) {
+      const sel = document.getElementById(`mig-turma-prof-${idx}`);
+      if (sel) {
+        alocacoes.push({
+          cpf: sel.getAttribute('data-cpf'),
+          nome: sel.getAttribute('data-nome'),
+          turmaOrigem: sel.getAttribute('data-turma-orig'),
+          novaTurma: sel.value || sel.getAttribute('data-turma-orig')
+        });
+      }
+    }
+
+    const btn = document.getElementById('btn-migrar-ano');
+    btn.disabled = true;
+    btn.innerText = 'Migrando...';
+
+    try {
+      const res = await chamarAPI('migrarProfessoresProximoAno', {
+        escola: escolaVal,
+        anoOrigem,
+        anoDestino,
+        alocacoes
+      });
+
+      if (!res || !res.sucesso) {
+        mostrarMensagem('msg-migracao-ano', (res && res.mensagem) || 'Erro na migração anual.', 'erro');
+        return;
+      }
+
+      mostrarMensagem('msg-migracao-ano', res.mensagem, 'sucesso');
+      document.getElementById('mig-ano-origem').value = anoDestino;
+      await carregarProfessoresCoordenacao();
+    } catch (err) {
+      mostrarMensagem('msg-migracao-ano', 'Erro ao migrar professores para o próximo ano.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Migrar Professores para o Próximo Ano';
+    }
+  }
+
   function calcularStatusTurmaFarol(turma, bimestre) {
     const info = dadosTurmasConsulta[turma] || { alunos: [] };
     const alunosAtivos = info.alunos || [];
@@ -3314,7 +3813,8 @@
     const selTurma = document.getElementById('cons-turma');
 
     if (usuarioLogado.perfil === 'coordenacao') {
-      const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
+      const ativaCoord = document.getElementById('coord-escola-ativa').value;
+      const valorEscola = ativaCoord || resolverValorSelectEscola(usuarioLogado.escola);
       if (valorEscola) {
         selEscola.value = valorEscola;
         selEscola.disabled = true;
@@ -3342,6 +3842,7 @@
       selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
       dadosTurmasConsulta = {};
       preenchidosPorBimestreGlobal = {};
+      popularSelectTurmasCadastroProfessor();
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
       }
@@ -3354,6 +3855,7 @@
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
+      popularSelectTurmasCadastroProfessor();
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
       }
@@ -3379,6 +3881,7 @@
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
+      popularSelectTurmasCadastroProfessor();
 
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
