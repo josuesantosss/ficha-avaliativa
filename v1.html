@@ -373,7 +373,7 @@
     }
 
     /* ======================================================================
-       FAROL POR TURMA / ESCOLA E BLOCO DE ALUNOS PENDENTES
+       FAROL POR TURMA / ESCOLA E CAIXAS DE ALUNOS ATIVOS COLORIDAS
        ====================================================================== */
     .barra-filtro-coord {
       display: flex;
@@ -487,15 +487,15 @@
 
     .bloco-pendentes-coord {
       margin-top: 22px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 5px solid #d97706;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primaria);
       border-radius: 8px;
       padding: 16px 18px;
     }
     .bloco-pendentes-coord h3 {
       margin: 0 0 6px 0;
-      color: #92400e;
+      color: var(--primaria);
       font-size: 1.05rem;
     }
     .lista-alunos-pendentes {
@@ -506,9 +506,10 @@
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 8px;
     }
-    .item-aluno-pendente {
+    .item-aluno-status {
       background: #ffffff;
-      border: 1px solid #fcd34d;
+      border: 1px solid #cbd5e1;
+      border-left-width: 5px;
       border-radius: 6px;
       padding: 9px 12px;
       display: flex;
@@ -519,15 +520,42 @@
       font-weight: 600;
       color: #1e293b;
     }
+    .item-aluno-status.completo {
+      background: #f0fdf4;
+      border-color: #86efac;
+      border-left-color: #16a34a;
+    }
+    .item-aluno-status.incompleto {
+      background: #fefce8;
+      border-color: #fde047;
+      border-left-color: #eab308;
+    }
+    .item-aluno-status.nao_iniciado {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left-color: #dc2626;
+    }
+    .tag-estado-aluno {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-estado-aluno.completo { background: #dcfce7; color: #15803d; }
+    .tag-estado-aluno.incompleto { background: #fef9c3; color: #a16207; }
+    .tag-estado-aluno.nao_iniciado { background: #fee2e2; color: #b91c1c; }
+
     .btn-link-aluno {
-      background: #d97706;
+      background: var(--primaria);
       color: #fff;
       padding: 5px 10px;
       font-size: 0.78rem;
       border-radius: 4px;
       white-space: nowrap;
     }
-    .btn-link-aluno:hover { background: #b45309; }
+    .btn-link-aluno:hover { background: var(--primaria-hover); }
 
     /* ======================================================================
        CONTROLE DE BIMESTRES (SUPERVISÃO) + AVISO DE BLOQUEIO (PROFESSOR)
@@ -1407,7 +1435,7 @@
             <div>
               <h3 style="margin: 0 0 4px 0;">Farol de Preenchimento por Escola</h3>
               <p style="margin: 0; color: #475569; font-size: 0.88rem;">
-                Acompanhe as escolas completas, incompletas ou não iniciadas e clique em uma escola para detalhar turmas e alunos pendentes.
+                Acompanhe as escolas completas, incompletas ou não iniciadas e clique em uma escola para detalhar turmas e alunos ativos.
               </p>
             </div>
             <div style="min-width: 210px;">
@@ -1449,8 +1477,8 @@
             <div id="grid-turmas-escola-sup" class="grid-salas-coord" style="margin-top:12px;"></div>
 
             <div id="bloco-pendentes-sup" class="bloco-pendentes-coord oculto" style="margin-top:16px;">
-              <h3 id="titulo-pendentes-sup">Alunos Pendentes de Preenchimento</h3>
-              <div id="subtitulo-pendentes-sup" style="font-size:0.88rem; color:#78350f;"></div>
+              <h3 id="titulo-pendentes-sup">Alunos Ativos</h3>
+              <div id="subtitulo-pendentes-sup" style="font-size:0.88rem; color:#334155;"></div>
               <ul id="lista-alunos-pendentes-sup" class="lista-alunos-pendentes"></ul>
             </div>
           </div>
@@ -1558,8 +1586,8 @@
         <div id="bloco-pendentes-coordenacao" class="bloco-pendentes-coord oculto">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-              <h3 id="titulo-pendentes-coord">Alunos Pendentes de Preenchimento</h3>
-              <div id="subtitulo-pendentes-coord" style="font-size:0.88rem; color:#78350f;"></div>
+              <h3 id="titulo-pendentes-coord">Alunos Ativos</h3>
+              <div id="subtitulo-pendentes-coord" style="font-size:0.88rem; color:#334155;"></div>
             </div>
             <button type="button" class="secundario" style="padding:7px 14px; font-size:0.84rem;"
                     onclick="abrirTurmaSelecionadaNaConsulta()">
@@ -1601,8 +1629,7 @@
               <div class="controles-ano-acao">
                 <label for="realoc-ano" style="margin: 0;">Ano:</label>
                 <select id="realoc-ano" onchange="carregarRealocacaoCoordenacao()">
-                  <option value="2026" selected>2026</option>
-                  <option value="2027">2027</option>
+                  <option value="2027" selected>2027</option>
                   <option value="2028">2028</option>
                   <option value="2029">2029</option>
                   <option value="2030">2030</option>
@@ -1794,6 +1821,7 @@
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
+  let statusAlunosPorBimestreGlobal = {};
   let turmaSelecionadaCoord = '';
   let professoresRealocacaoAtual = [];
   let turmasLimpaFlag = false;
@@ -1824,6 +1852,7 @@
     perguntas: {},
     turmasEscola: {},
     preenchidosEscola: {},
+    statusAlunosEscola: {},
     observacoesAluno: {},
     fichaAluno: {}
   };
@@ -1832,6 +1861,7 @@
     cacheAPI.perguntas = {};
     cacheAPI.turmasEscola = {};
     cacheAPI.preenchidosEscola = {};
+    cacheAPI.statusAlunosEscola = {};
     cacheAPI.observacoesAluno = {};
     cacheAPI.fichaAluno = {};
   }
@@ -2040,8 +2070,8 @@
               Farol das Turmas
             </button>
             <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaCoord === 'bloco-pendentes-coordenacao' ? 'ativo' : ''}"
-                    onclick="selecionarSubmenu('coordenacao', 'bloco-pendentes-coordenacao', 'Alunos Pendentes')">
-              Alunos Pendentes
+                    onclick="selecionarSubmenu('coordenacao', 'bloco-pendentes-coordenacao', 'Alunos Ativos')">
+              Alunos Ativos
             </button>
             <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaCoord === 'subsecao-coord-professores' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-professores', 'Professores e Turmas')">
@@ -2570,6 +2600,7 @@
     serieAtualProfessor = '';
     dadosTurmasConsulta = {};
     preenchidosPorBimestreGlobal = {};
+    statusAlunosPorBimestreGlobal = {};
     turmaSelecionadaCoord = '';
     professoresRealocacaoAtual = [];
     turmasLimpaFlag = false;
@@ -2681,7 +2712,8 @@
             value: esc.value,
             nome: esc.nome,
             turmas: cacheAPI.turmasEscola[esc.value],
-            preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+            preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value],
+            statusAlunosPorBimestre: cacheAPI.statusAlunosEscola[esc.value] || {}
           };
         }
 
@@ -2690,11 +2722,13 @@
           if (res && res.sucesso) {
             cacheAPI.turmasEscola[esc.value] = res.turmas || {};
             cacheAPI.preenchidosEscola[esc.value] = res.preenchidosPorBimestre || {};
+            cacheAPI.statusAlunosEscola[esc.value] = res.statusAlunosPorBimestre || {};
             return {
               value: esc.value,
               nome: esc.nome,
               turmas: cacheAPI.turmasEscola[esc.value],
-              preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value]
+              preenchidosPorBimestre: cacheAPI.preenchidosEscola[esc.value],
+              statusAlunosPorBimestre: cacheAPI.statusAlunosEscola[esc.value]
             };
           }
         } catch (e) {
@@ -2705,7 +2739,8 @@
           value: esc.value,
           nome: esc.nome,
           turmas: {},
-          preenchidosPorBimestre: {}
+          preenchidosPorBimestre: {},
+          statusAlunosPorBimestre: {}
         };
       })
     );
@@ -2715,7 +2750,8 @@
       dadosEscolasSupervisao[item.value] = {
         nome: item.nome,
         turmas: item.turmas,
-        preenchidosPorBimestre: item.preenchidosPorBimestre
+        preenchidosPorBimestre: item.preenchidosPorBimestre,
+        statusAlunosPorBimestre: item.statusAlunosPorBimestre
       };
     });
 
@@ -2880,6 +2916,21 @@
     renderizarDetalheEscolaSupervisao();
   }
 
+  function obterEstadoAlunoBimestre(mapaStatusBim, turma, nomeAluno) {
+    const mapaTurma = (mapaStatusBim && mapaStatusBim[normalizarChave(turma)]) || {};
+    const estado = mapaTurma[normalizarChave(nomeAluno)];
+    if (estado === 'completo' || estado === 'incompleto' || estado === 'nao_iniciado') {
+      return estado;
+    }
+    return 'nao_iniciado';
+  }
+
+  function rotuloEstadoAluno(estado) {
+    if (estado === 'completo') return 'Preenchido';
+    if (estado === 'incompleto') return 'Incompleto';
+    return 'Não iniciado';
+  }
+
   function renderizarPendentesTurmaSupervisao(infoEsc, turma, bimestre) {
     const blocoPendEl = document.getElementById('bloco-pendentes-sup');
     const tituloPendEl = document.getElementById('titulo-pendentes-sup');
@@ -2887,30 +2938,42 @@
     const listaPendEl = document.getElementById('lista-alunos-pendentes-sup');
 
     const alunos = (infoEsc.turmas[turma] && infoEsc.turmas[turma].alunos) || [];
-    const mapaBim = (infoEsc.preenchidosPorBimestre && infoEsc.preenchidosPorBimestre[bimestre]) || {};
-    const mapaAl = mapaBim[normalizarChave(turma)] || {};
+    const mapaStatusBim = (infoEsc.statusAlunosPorBimestre && infoEsc.statusAlunosPorBimestre[bimestre]) || {};
 
-    const pendentes = alunos.filter(a => !mapaAl[normalizarChave(a)]);
+    let cVerde = 0;
+    let cAmarelo = 0;
+    let cVermelho = 0;
+
+    alunos.forEach(a => {
+      const est = obterEstadoAlunoBimestre(mapaStatusBim, turma, a);
+      if (est === 'completo') cVerde++;
+      else if (est === 'incompleto') cAmarelo++;
+      else cVermelho++;
+    });
 
     blocoPendEl.classList.remove('oculto');
-    tituloPendEl.innerText = `${infoEsc.nome} — Turma ${turma} (${bimestre})`;
+    tituloPendEl.innerText = `Alunos Ativos (${bimestre}) — ${infoEsc.nome} / ${turma}`;
+    subPendEl.innerHTML = `
+      <span style="color:#15803d; font-weight:700;">Verde (Preenchidos): ${cVerde}</span> &bull;
+      <span style="color:#a16207; font-weight:700;">Amarelo (Incompletos): ${cAmarelo}</span> &bull;
+      <span style="color:#b91c1c; font-weight:700;">Vermelho (Não iniciados): ${cVermelho}</span>
+    `;
 
-    if (pendentes.length === 0) {
-      subPendEl.innerHTML = `Todos os <strong>${alunos.length}</strong> alunos ativos desta turma foram preenchidos no ${bimestre}.`;
-      listaPendEl.innerHTML = '';
-      return;
-    }
-
-    subPendEl.innerHTML = `Faltam <strong>${pendentes.length}</strong> de <strong>${alunos.length}</strong> alunos ativos:`;
-    listaPendEl.innerHTML = pendentes.map(nomeAluno => `
-      <li class="item-aluno-pendente">
-        <span>${nomeAluno}</span>
-        <button type="button" class="btn-link-aluno"
-                onclick="abrirFichaSupervisaoNaConsulta('${escolaSelecionadaSup}', '${turma.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
-          Abrir Ficha
-        </button>
-      </li>
-    `).join('');
+    listaPendEl.innerHTML = alunos.map(nomeAluno => {
+      const est = obterEstadoAlunoBimestre(mapaStatusBim, turma, nomeAluno);
+      return `
+        <li class="item-aluno-status ${est}">
+          <span>${nomeAluno}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="tag-estado-aluno ${est}">${rotuloEstadoAluno(est)}</span>
+            <button type="button" class="btn-link-aluno"
+                    onclick="abrirFichaSupervisaoNaConsulta('${escolaSelecionadaSup}', '${turma.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+              Ficha
+            </button>
+          </div>
+        </li>
+      `;
+    }).join('');
   }
 
   async function abrirEscolaSelecionadaNaConsulta() {
@@ -3093,6 +3156,7 @@
       const res = await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
       cacheAPI.perguntas[`${serie}|${sessao}`] = lista.filter(x => x.pergunta && x.pergunta.trim() !== '');
       cacheAPI.fichaAluno = {};
+      cacheAPI.statusAlunosEscola = {};
       mostrarMensagem('msg-gestao', res.mensagem, 'sucesso');
     } catch (err) {
       mostrarMensagem('msg-gestao', 'Erro ao salvar perguntas.', 'erro');
@@ -3378,7 +3442,7 @@
     if (exclusoes.length > 0) {
       const nomesConf = exclusoes.map(e => e.nome).join(', ');
       const confirmou = window.confirm(
-        `Deseja realmente EXCLUIR do banco de dados (aba LOGIN) o(s) seguinte(s) professor(a)(es)?\n\n${nomesConf}`
+        `Deseja realmente EXCLUIR da escola ${nomeCompletoEscola} (aba LOGIN) o(s) seguinte(s) professor(a)(es)?\n\n${nomesConf}`
       );
       if (!confirmou) return;
     }
@@ -3500,7 +3564,7 @@
           </div>
           <button type="button" style="width:100%; padding:8px 12px; font-size:0.86rem;"
                   onclick="event.stopPropagation(); selecionarSalaCoordenacao('${turma.replace(/'/g, "\\'")}')">
-            Ver Alunos Pendentes
+            Ver Alunos Ativos
           </button>
         </div>
       `;
@@ -3532,28 +3596,43 @@
     }
 
     const bimestre = document.getElementById('coord-bimestre').value;
-    const st = calcularStatusTurmaFarol(turmaSelecionadaCoord, bimestre);
+    const alunos = (dadosTurmasConsulta[turmaSelecionadaCoord] && dadosTurmasConsulta[turmaSelecionadaCoord].alunos) || [];
+    const mapaStatusBim = (statusAlunosPorBimestreGlobal && statusAlunosPorBimestreGlobal[bimestre]) || {};
+
+    let cVerde = 0;
+    let cAmarelo = 0;
+    let cVermelho = 0;
+
+    alunos.forEach(a => {
+      const est = obterEstadoAlunoBimestre(mapaStatusBim, turmaSelecionadaCoord, a);
+      if (est === 'completo') cVerde++;
+      else if (est === 'incompleto') cAmarelo++;
+      else cVermelho++;
+    });
 
     bloco.classList.remove('oculto');
-    tituloEl.innerText = `Sala ${turmaSelecionadaCoord} — Alunos Ativos Não Preenchidos (${bimestre})`;
+    tituloEl.innerText = `Alunos Ativos (${bimestre}) — Sala ${turmaSelecionadaCoord}`;
+    subtituloEl.innerHTML = `
+      <span style="color:#15803d; font-weight:700;">Verde (Preenchidos): ${cVerde}</span> &bull;
+      <span style="color:#a16207; font-weight:700;">Amarelo (Incompletos): ${cAmarelo}</span> &bull;
+      <span style="color:#b91c1c; font-weight:700;">Vermelho (Não iniciados): ${cVermelho}</span>
+    `;
 
-    if (st.pendentes.length === 0) {
-      subtituloEl.innerHTML = `Todos os <strong>${st.totalAtivos}</strong> alunos ativos desta sala já tiveram o formulário preenchido no ${bimestre}.`;
-      listaEl.innerHTML = '';
-      return;
-    }
-
-    subtituloEl.innerHTML = `Faltam <strong>${st.pendentes.length}</strong> de <strong>${st.totalAtivos}</strong> alunos ativos no ${bimestre}:`;
-
-    listaEl.innerHTML = st.pendentes.map(nomeAluno => `
-      <li class="item-aluno-pendente">
-        <span>${nomeAluno}</span>
-        <button type="button" class="btn-link-aluno"
-                onclick="abrirAlunoNaConsulta('${turmaSelecionadaCoord.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
-          Abrir Ficha
-        </button>
-      </li>
-    `).join('');
+    listaEl.innerHTML = alunos.map(nomeAluno => {
+      const est = obterEstadoAlunoBimestre(mapaStatusBim, turmaSelecionadaCoord, nomeAluno);
+      return `
+        <li class="item-aluno-status ${est}">
+          <span>${nomeAluno}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="tag-estado-aluno ${est}">${rotuloEstadoAluno(est)}</span>
+            <button type="button" class="btn-link-aluno"
+                    onclick="abrirAlunoNaConsulta('${turmaSelecionadaCoord.replace(/'/g, "\\'")}', '${nomeAluno.replace(/'/g, "\\'")}')">
+              Ficha
+            </button>
+          </div>
+        </li>
+      `;
+    }).join('');
   }
 
   function abrirTurmaSelecionadaNaConsulta() {
@@ -3983,6 +4062,7 @@
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
       delete cacheAPI.preenchidosEscola[valorEscola];
+      delete cacheAPI.statusAlunosEscola[valorEscola];
 
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
@@ -4053,6 +4133,7 @@
       selTurma.innerHTML = '<option value="">-- Selecione a Turma --</option>';
       dadosTurmasConsulta = {};
       preenchidosPorBimestreGlobal = {};
+      statusAlunosPorBimestreGlobal = {};
       if (usuarioLogado && usuarioLogado.perfil === 'coordenacao') {
         renderizarFarolSalasCoordenacao();
       }
@@ -4062,6 +4143,7 @@
     if (cacheAPI.turmasEscola[escola] && cacheAPI.preenchidosEscola[escola]) {
       dadosTurmasConsulta = cacheAPI.turmasEscola[escola];
       preenchidosPorBimestreGlobal = cacheAPI.preenchidosEscola[escola];
+      statusAlunosPorBimestreGlobal = cacheAPI.statusAlunosEscola[escola] || {};
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
       selTurma.disabled = false;
@@ -4088,9 +4170,11 @@
 
       dadosTurmasConsulta = res.turmas || {};
       preenchidosPorBimestreGlobal = res.preenchidosPorBimestre || {};
+      statusAlunosPorBimestreGlobal = res.statusAlunosPorBimestre || {};
 
       cacheAPI.turmasEscola[escola] = dadosTurmasConsulta;
       cacheAPI.preenchidosEscola[escola] = preenchidosPorBimestreGlobal;
+      cacheAPI.statusAlunosEscola[escola] = statusAlunosPorBimestreGlobal;
 
       const listaTurmas = Object.keys(dadosTurmasConsulta).sort();
       preencherSelect(selTurma, '-- Selecione a Turma --', listaTurmas);
