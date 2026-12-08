@@ -1766,6 +1766,7 @@
   const MAX_CHARS_OBS = 600;
   const ALERTA_CHARS_RESTANTES = 20;
   const LISTA_BIMESTRES = ['1º Bimestre', '2º Bimestre', '3º Bimestre', '4º Bimestre'];
+  const VALOR_EXCLUIR_PROFESSOR = '__EXCLUIR_PROFESSOR__';
 
   const ESCOLAS_REDE = [
     { value: 'AURELIANO', nome: 'EMEF Cel. AURELIANO JUNQUEIRA FRANCO' },
@@ -3249,12 +3250,16 @@
 
     const linhasHtml = professoresRealocacaoAtual.map((prof, idx) => {
       const turmaAtual = incluirTurmas ? (prof.turma || '') : '';
-      const optionsTurma = ['<option value="">-- Selecione a Turma --</option>']
-        .concat(turmasDisponiveis.map(t => {
-          const sel = turmaAtual && normalizarChave(t) === normalizarChave(turmaAtual) ? 'selected' : '';
-          return `<option value="${t.replace(/"/g, '&quot;')}" ${sel}>${t}</option>`;
-        }))
-        .join('');
+      const opcoesTurmasHtml = turmasDisponiveis.map(t => {
+        const sel = turmaAtual && normalizarChave(t) === normalizarChave(turmaAtual) ? 'selected' : '';
+        return `<option value="${t.replace(/"/g, '&quot;')}" ${sel}>${t}</option>`;
+      }).join('');
+
+      const optionsTurma = [
+        '<option value="">-- Selecione a Turma --</option>',
+        opcoesTurmasHtml,
+        `<option value="${VALOR_EXCLUIR_PROFESSOR}" style="color:#b91c1c; font-weight:700;">Excluir Professor(a)</option>`
+      ].join('');
 
       return `
         <tr>
@@ -3321,6 +3326,10 @@
         const sel = document.getElementById(`realoc-select-${idx}`);
         if (sel) {
           preencherSelect(sel, '-- Selecione a Turma --', turmasEscola);
+          sel.insertAdjacentHTML(
+            'beforeend',
+            `<option value="${VALOR_EXCLUIR_PROFESSOR}" style="color:#b91c1c; font-weight:700;">Excluir Professor(a)</option>`
+          );
         }
       }
 
@@ -3343,38 +3352,73 @@
     if (!escolaVal) return;
 
     const realocacoes = [];
+    const exclusoes = [];
+
     for (let idx = 0; idx < professoresRealocacaoAtual.length; idx++) {
       const sel = document.getElementById(`realoc-select-${idx}`);
       if (sel) {
-        realocacoes.push({
-          cpf: sel.getAttribute('data-cpf'),
-          nome: sel.getAttribute('data-nome'),
-          cargo: sel.getAttribute('data-cargo'),
-          turma: sel.value
-        });
+        const cpf = sel.getAttribute('data-cpf');
+        const nome = sel.getAttribute('data-nome');
+        const cargo = sel.getAttribute('data-cargo');
+
+        if (sel.value === VALOR_EXCLUIR_PROFESSOR) {
+          exclusoes.push({ cpf, nome, cargo });
+        } else {
+          realocacoes.push({
+            cpf,
+            nome,
+            cargo,
+            turma: sel.value
+          });
+        }
       }
+    }
+
+    if (exclusoes.length > 0) {
+      const nomesConf = exclusoes.map(e => e.nome).join(', ');
+      const confirmou = window.confirm(
+        `Deseja realmente EXCLUIR do banco de dados (aba LOGIN) o(s) seguinte(s) professor(a)(es)?\n\n${nomesConf}`
+      );
+      if (!confirmou) return;
     }
 
     btn.disabled = true;
     btn.innerText = 'Salvando...';
 
     try {
-      const res = await chamarAPI('salvarRealocacaoProfessores', {
-        escola: nomeCompletoEscola,
-        ano: ano,
-        realocacoes: realocacoes
-      });
+      const mensagens = [];
 
-      if (!res || !res.sucesso) {
-        mostrarMensagem('msg-realocacao', (res && res.mensagem) || 'Erro ao salvar realocação.', 'erro');
-        return;
+      if (exclusoes.length > 0) {
+        const resExcl = await chamarAPI('excluirProfessoresLogin', {
+          escola: nomeCompletoEscola,
+          ano: ano,
+          exclusoes: exclusoes
+        });
+        if (!resExcl || !resExcl.sucesso) {
+          mostrarMensagem('msg-realocacao', (resExcl && resExcl.mensagem) || 'Erro ao excluir professor(a).', 'erro');
+          return;
+        }
+        mensagens.push(resExcl.mensagem);
+      }
+
+      if (realocacoes.length > 0) {
+        const resReal = await chamarAPI('salvarRealocacaoProfessores', {
+          escola: nomeCompletoEscola,
+          ano: ano,
+          realocacoes: realocacoes
+        });
+        if (!resReal || !resReal.sucesso) {
+          mostrarMensagem('msg-realocacao', (resReal && resReal.mensagem) || 'Erro ao salvar realocação.', 'erro');
+          return;
+        }
+        mensagens.push(resReal.mensagem);
       }
 
       turmasLimpaFlag = false;
-      mostrarMensagem('msg-realocacao', res.mensagem, 'sucesso');
+      mostrarMensagem('msg-realocacao', mensagens.join(' ') || 'Alterações salvas com sucesso!', 'sucesso');
       await carregarRealocacaoCoordenacao();
     } catch (err) {
-      mostrarMensagem('msg-realocacao', 'Erro ao salvar realocação na planilha.', 'erro');
+      mostrarMensagem('msg-realocacao', 'Erro ao salvar alterações na planilha.', 'erro');
     } finally {
       btn.disabled = false;
       btn.innerText = 'Salvar Realocação';
