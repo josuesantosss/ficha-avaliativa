@@ -287,8 +287,33 @@
     button.perigo:hover { background: #b91c1c; }
 
     /* ======================================================================
-       BLOCO DE REALOCAÇÃO DE PROFESSORES (COORDENAÇÃO)
+       CADASTRO DE NOVOS PROFESSORES E REALOCAÇÃO (COORDENAÇÃO)
        ====================================================================== */
+    .box-novo-prof-coord {
+      margin-top: 18px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #15803d;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .grid-novo-prof {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .grid-novo-prof input[type="text"] {
+      margin-bottom: 0;
+    }
+    .grid-novo-prof button {
+      background: #15803d;
+      white-space: nowrap;
+    }
+    .grid-novo-prof button:hover {
+      background: #166534;
+    }
+
     .box-realocacao-coord {
       margin-top: 22px;
       background: #f8fafc;
@@ -1112,7 +1137,8 @@
       .barra-topo-professor,
       .linha-pergunta-prof,
       .cabecalho-a4-dados,
-      .a4-assinatura-unica {
+      .a4-assinatura-unica,
+      .grid-novo-prof {
         grid-template-columns: 1fr;
       }
       .cabecalho-a4 { height: auto; max-height: none; }
@@ -1476,12 +1502,15 @@
       </section>
 
       <!-- ======================================================================
-           SESSÃO 3B: PAINEL COORDENAÇÃO (FAROL + PENDENTES + REALOCAÇÃO)
+           SESSÃO 3B: PAINEL COORDENAÇÃO (SUBSEÇÕES EXIBIDAS SOMENTE AO CLICAR)
            ====================================================================== -->
       <section id="painel-coordenacao" class="card oculto no-print">
         <h2>Painel da Coordenação Escolar</h2>
+        <p id="aviso-selecao-coord" style="color:#64748b; font-size:0.92rem;">
+          Selecione uma opção no menu lateral (<strong>Farol das Turmas</strong>, <strong>Alunos Pendentes</strong> ou <strong>Professores e Turmas</strong>).
+        </p>
 
-        <div class="grid-2" style="margin-bottom: 10px;">
+        <div id="coord-barra-escola-wrap" class="grid-2 oculto" style="margin-bottom: 10px;">
           <div>
             <label for="coord-escola-ativa">Escola Coordenada:</label>
             <select id="coord-escola-ativa" onchange="aoMudarEscolaCoordenacao()">
@@ -1502,7 +1531,7 @@
           </div>
         </div>
 
-        <div id="subsecao-coord-farol">
+        <div id="subsecao-coord-farol" class="oculto">
           <div class="barra-filtro-coord">
             <div style="min-width: 210px;">
               <label for="coord-bimestre" style="margin-bottom:4px;">Bimestre de Referência:</label>
@@ -1540,96 +1569,126 @@
           <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
         </div>
 
-        <!-- Novo Bloco: Realocação dos Professores -->
-        <div id="subsecao-coord-professores" class="box-realocacao-coord">
-          <div class="cabecalho-realocacao">
-            <h3 style="margin: 0; font-size: 1.15rem;">Professores e Turmas</h3>
+        <!-- Cadastro de Novos Professores (CPF + Nome) + Realocação de Turmas -->
+        <div id="subsecao-coord-professores" class="oculto">
+          <div class="box-novo-prof-coord">
+            <h3 style="margin: 0 0 6px 0; color: #15803d;">Cadastrar Novo(a) Professor(a)</h3>
+            <p style="margin: 0 0 12px 0; color:#334155; font-size:0.88rem;">
+              Informe o <strong>CPF</strong> e o <strong>Nome</strong> do(a) professor(a). Será salvo na aba <strong>LOGIN</strong> com o nome completo da escola.
+            </p>
+            <div class="grid-novo-prof">
+              <div>
+                <label for="novo-prof-cpf">CPF</label>
+                <input type="text" id="novo-prof-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+              </div>
+              <div>
+                <label for="novo-prof-nome">Nome Completo</label>
+                <input type="text" id="novo-prof-nome" placeholder="Digite o nome completo do(a) professor(a)">
+              </div>
+              <div>
+                <button type="button" id="btn-cadastrar-novo-prof" onclick="cadastrarNovoProfessorCoordenacao()">
+                  Cadastrar Professor(a)
+                </button>
+              </div>
+            </div>
+            <div id="msg-novo-prof"></div>
+          </div>
 
-            <div class="controles-ano-acao">
-              <label for="realoc-ano" style="margin: 0;">Ano:</label>
-              <select id="realoc-ano" onchange="carregarRealocacaoCoordenacao()">
-                <option value="2027" selected>2027</option>
-                <option value="2028">2028</option>
-                <option value="2029">2029</option>
-                <option value="2030">2030</option>
-              </select>
+          <div class="box-realocacao-coord">
+            <div class="cabecalho-realocacao">
+              <h3 style="margin: 0; font-size: 1.15rem;">Professores e Turmas</h3>
 
-              <button type="button" id="btn-limpar-turmas" class="perigo"
-                      style="padding: 8px 14px; font-size: 0.88rem;"
-                      onclick="limparTurmasRealocacao()">
-                Limpar Turmas
+              <div class="controles-ano-acao">
+                <label for="realoc-ano" style="margin: 0;">Ano:</label>
+                <select id="realoc-ano" onchange="carregarRealocacaoCoordenacao()">
+                  <option value="2027" selected>2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
+
+                <button type="button" id="btn-limpar-turmas" class="perigo"
+                        style="padding: 8px 14px; font-size: 0.88rem;"
+                        onclick="limparTurmasRealocacao()">
+                  Limpar Turmas
+                </button>
+              </div>
+            </div>
+
+            <div id="container-tabela-realocacao">
+              <div class="loader-inline"><span class="spinner"></span> Carregando professores da escola...</div>
+            </div>
+
+            <div class="acoes-realocacao-rodape">
+              <button type="button" id="btn-salvar-realocacao" onclick="salvarRealocacaoCoordenacao()">
+                Salvar Realocação
               </button>
             </div>
+            <div id="msg-realocacao"></div>
           </div>
-
-          <div id="container-tabela-realocacao">
-            <div class="loader-inline"><span class="spinner"></span> Carregando professores da escola...</div>
-          </div>
-
-          <div class="acoes-realocacao-rodape">
-            <button type="button" id="btn-salvar-realocacao" onclick="salvarRealocacaoCoordenacao()">
-              Salvar Realocação
-            </button>
-          </div>
-          <div id="msg-realocacao"></div>
         </div>
       </section>
 
       <!-- ======================================================================
-           SESSÃO 4: PAINEL PROFESSOR (4 BIMESTRES + 4 BOXES DE OBSERVAÇÃO)
+           SESSÃO 4: PAINEL PROFESSOR (SUBSEÇÕES EXIBIDAS SOMENTE AO CLICAR)
            ====================================================================== -->
       <section id="painel-professor" class="card oculto no-print">
         <h2>Formulário Pedagógico Bimestral</h2>
+        <p id="aviso-selecao-prof" style="color:#64748b; font-size:0.92rem;">
+          Selecione uma opção no menu lateral (<strong>Questionário</strong> ou <strong>Observações (1º–4º Bim)</strong>).
+        </p>
 
-        <div class="barra-topo-professor">
-          <div class="info-turma-fixa">
-            <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
+        <div id="prof-bloco-completo" class="oculto">
+          <div class="barra-topo-professor">
+            <div class="info-turma-fixa">
+              <div><strong>Turma:</strong> <span id="prof-turma-texto">-</span></div>
+            </div>
+
+            <div>
+              <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre das Respostas:</label>
+              <select id="prof-bimestre" onchange="aoMudarBimestreProfessor()" style="margin-bottom: 0;">
+                <option value="1º Bimestre">1º Bimestre</option>
+                <option value="2º Bimestre">2º Bimestre</option>
+                <option value="3º Bimestre">3º Bimestre</option>
+                <option value="4º Bimestre">4º Bimestre</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="prof-aluno" style="margin-bottom: 6px;">Selecione o Aluno:</label>
+              <select id="prof-aluno" onchange="aoSelecionarAlunoProfessor()" style="margin-bottom: 0;">
+                <option value="">Carregando alunos...</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label for="prof-bimestre" style="margin-bottom: 6px;">Bimestre das Respostas:</label>
-            <select id="prof-bimestre" onchange="aoMudarBimestreProfessor()" style="margin-bottom: 0;">
-              <option value="1º Bimestre">1º Bimestre</option>
-              <option value="2º Bimestre">2º Bimestre</option>
-              <option value="3º Bimestre">3º Bimestre</option>
-              <option value="4º Bimestre">4º Bimestre</option>
-            </select>
+          <div id="aviso-bimestre-bloqueado" class="aviso-bimestre-travado oculto"></div>
+
+          <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
+            <div>
+              <strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span>
+              &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span>
+            </div>
           </div>
 
-          <div>
-            <label for="prof-aluno" style="margin-bottom: 6px;">Selecione o Aluno:</label>
-            <select id="prof-aluno" onchange="aoSelecionarAlunoProfessor()" style="margin-bottom: 0;">
-              <option value="">Carregando alunos...</option>
-            </select>
+          <div id="subsecao-prof-perguntas" class="oculto">
+            <div id="container-formulario-prof"></div>
           </div>
-        </div>
 
-        <div id="aviso-bimestre-bloqueado" class="aviso-bimestre-travado oculto"></div>
+          <div id="container-obs-prof" class="secao-observacoes-bimestres oculto">
+            <h3>Informações e Observações do(a) Professor(a):</h3>
+            <p style="color:#475569; font-size:0.88rem; margin-top:-6px; margin-bottom:14px;">
+              Preencha o campo correspondente ao bimestre avaliado (limite máximo de <strong>600 caracteres</strong> por bimestre para ajuste na folha A4).
+            </p>
 
-        <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
-          <div>
-            <strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span>
-            &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span>
+            <div id="grid-boxes-observacoes"></div>
           </div>
+
+          <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
+            Salvar Avaliação do Aluno
+          </button>
+          <div id="msg-professor"></div>
         </div>
-
-        <div id="subsecao-prof-perguntas">
-          <div id="container-formulario-prof"></div>
-        </div>
-
-        <div id="container-obs-prof" class="secao-observacoes-bimestres oculto">
-          <h3>Informações e Observações do(a) Professor(a):</h3>
-          <p style="color:#475569; font-size:0.88rem; margin-top:-6px; margin-bottom:14px;">
-            Preencha o campo correspondente ao bimestre avaliado (limite máximo de <strong>600 caracteres</strong> por bimestre para ajuste na folha A4).
-          </p>
-
-          <div id="grid-boxes-observacoes"></div>
-        </div>
-
-        <button id="btn-enviar-respostas" onclick="enviarRespostasProfessor()" style="margin-top: 16px;">
-          Salvar Avaliação do Aluno
-        </button>
-        <div id="msg-professor"></div>
       </section>
 
       <!-- ======================================================================
@@ -1740,6 +1799,8 @@
   let logoutEmAndamento = false;
   let menuAtivoAtual = 'principal';
   let subsecaoAtivaSup = '';
+  let subsecaoAtivaCoord = '';
+  let subsecaoAtivaProf = '';
   let gruposExpandidos = {
     supervisao: true,
     coordenacao: true,
@@ -1854,6 +1915,74 @@
     }
   }
 
+  function atualizarVisibilidadeSubsecoesCoordenacao(idSubsecao) {
+    const barraEsc = document.getElementById('coord-barra-escola-wrap');
+    const avisoCoord = document.getElementById('aviso-selecao-coord');
+    const farolEl = document.getElementById('subsecao-coord-farol');
+    const pendEl = document.getElementById('bloco-pendentes-coordenacao');
+    const profEl = document.getElementById('subsecao-coord-professores');
+
+    if (farolEl) farolEl.classList.add('oculto');
+    if (pendEl) pendEl.classList.add('oculto');
+    if (profEl) profEl.classList.add('oculto');
+
+    if (idSubsecao) {
+      if (barraEsc) barraEsc.classList.remove('oculto');
+      if (avisoCoord) avisoCoord.classList.add('oculto');
+
+      if (idSubsecao === 'subsecao-coord-farol' && farolEl) {
+        farolEl.classList.remove('oculto');
+      } else if (idSubsecao === 'bloco-pendentes-coordenacao') {
+        if (farolEl) farolEl.classList.remove('oculto');
+        if (pendEl) pendEl.classList.remove('oculto');
+        renderizarBlocoPendentesCoordenacao();
+      } else if (idSubsecao === 'subsecao-coord-professores' && profEl) {
+        profEl.classList.remove('oculto');
+      }
+    } else {
+      if (barraEsc) barraEsc.classList.add('oculto');
+      if (avisoCoord) avisoCoord.classList.remove('oculto');
+    }
+
+    subsecaoAtivaCoord = idSubsecao || '';
+    if (subsecaoAtivaCoord) {
+      localStorage.setItem(STORAGE_KEY_SUBSECAO, subsecaoAtivaCoord);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_SUBSECAO);
+    }
+  }
+
+  function atualizarVisibilidadeSubsecoesProfessor(idSubsecao) {
+    const blocoCompleto = document.getElementById('prof-bloco-completo');
+    const avisoProf = document.getElementById('aviso-selecao-prof');
+    const pergEl = document.getElementById('subsecao-prof-perguntas');
+    const obsEl = document.getElementById('container-obs-prof');
+
+    if (pergEl) pergEl.classList.add('oculto');
+    if (obsEl) obsEl.classList.add('oculto');
+
+    if (idSubsecao) {
+      if (blocoCompleto) blocoCompleto.classList.remove('oculto');
+      if (avisoProf) avisoProf.classList.add('oculto');
+
+      if (idSubsecao === 'subsecao-prof-perguntas' && pergEl) {
+        pergEl.classList.remove('oculto');
+      } else if (idSubsecao === 'container-obs-prof' && obsEl) {
+        obsEl.classList.remove('oculto');
+      }
+    } else {
+      if (blocoCompleto) blocoCompleto.classList.add('oculto');
+      if (avisoProf) avisoProf.classList.remove('oculto');
+    }
+
+    subsecaoAtivaProf = idSubsecao || '';
+    if (subsecaoAtivaProf) {
+      localStorage.setItem(STORAGE_KEY_SUBSECAO, subsecaoAtivaProf);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_SUBSECAO);
+    }
+  }
+
   function construirMenuLateral() {
     const navEl = document.getElementById('menu-navegacao-lateral');
     if (!navEl || !usuarioLogado) return;
@@ -1904,15 +2033,15 @@
             <span>${gruposExpandidos.coordenacao ? '&#9662;' : '&#9656;'}</span>
           </button>
           <div class="submenu-lista ${gruposExpandidos.coordenacao ? '' : 'oculto'}">
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaCoord === 'subsecao-coord-farol' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-farol', 'Farol das Turmas')">
               Farol das Turmas
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaCoord === 'bloco-pendentes-coordenacao' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('coordenacao', 'bloco-pendentes-coordenacao', 'Alunos Pendentes')">
               Alunos Pendentes
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaCoord === 'subsecao-coord-professores' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('coordenacao', 'subsecao-coord-professores', 'Professores e Turmas')">
               Professores e Turmas
             </button>
@@ -1935,11 +2064,11 @@
             <span>${gruposExpandidos.professor ? '&#9662;' : '&#9656;'}</span>
           </button>
           <div class="submenu-lista ${gruposExpandidos.professor ? '' : 'oculto'}">
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaProf === 'subsecao-prof-perguntas' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('professor', 'subsecao-prof-perguntas', 'Questionário')">
               Questionário
             </button>
-            <button type="button" class="submenu-btn"
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaProf === 'container-obs-prof' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('professor', 'container-obs-prof', 'Observações (1º–4º Bim)')">
               Observações (1º–4º Bim)
             </button>
@@ -1964,7 +2093,11 @@
     }
 
     if (perfil === 'supervisao') {
-      atualizarVisibilidadeSubsecoesSupervisao(subsecaoAtivaSup || '');
+      atualizarVisibilidadeSubsecoesSupervisao('');
+    } else if (perfil === 'coordenacao') {
+      atualizarVisibilidadeSubsecoesCoordenacao('');
+    } else {
+      atualizarVisibilidadeSubsecoesProfessor('');
     }
 
     alternarAba('principal');
@@ -1979,6 +2112,10 @@
 
     if (perfil === 'supervisao') {
       atualizarVisibilidadeSubsecoesSupervisao(idAlvo);
+    } else if (perfil === 'coordenacao') {
+      atualizarVisibilidadeSubsecoesCoordenacao(idAlvo);
+    } else {
+      atualizarVisibilidadeSubsecoesProfessor(idAlvo);
     }
 
     alternarAba('principal');
@@ -1989,10 +2126,6 @@
     }
 
     fecharSidebarMobile();
-    const el = document.getElementById(idAlvo);
-    if (el && !el.classList.contains('oculto')) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   function selecionarMenuConsulta(tituloMobile) {
@@ -2037,7 +2170,9 @@
             }
 
             await chamarAPI('salvarRespostasProfessor', {
-              usuario: usuarioLogado,
+              usuario: Object.assign({}, usuarioLogado, {
+                escola: obterNomeCompletoEscolaPorValor(usuarioLogado.escola)
+              }),
               serie: serieAtualProfessor,
               bimestre,
               nomeAluno,
@@ -2070,10 +2205,10 @@
           await chamarAPI('salvarPerguntasGestao', { serie, sessao, lista });
         }
       } else if (usuarioLogado.perfil === 'coordenacao') {
-        const escola = document.getElementById('coord-escola-ativa').value || resolverValorSelectEscola(usuarioLogado.escola);
-        if (escola) {
+        const escolaVal = document.getElementById('coord-escola-ativa').value || resolverValorSelectEscola(usuarioLogado.escola);
+        if (escolaVal) {
           await chamarAPI('listarProfessoresParaRealocacao', {
-            escola: escola,
+            escola: obterNomeCompletoEscolaPorValor(escolaVal),
             ano: document.getElementById('realoc-ano').value
           });
         }
@@ -2143,24 +2278,30 @@
     });
   }
 
-  function configurarInputCPF() {
-    const inputCpf = document.getElementById('input-cpf');
-    if (!inputCpf) return;
-
-    inputCpf.addEventListener('input', function(e) {
+  function aplicarMascaraCPF(inputEl) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', function(e) {
       let v = e.target.value.replace(/\D/g, '').slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
       v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
       e.target.value = v;
     });
+  }
 
-    inputCpf.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        realizarLogin();
-      }
-    });
+  function configurarInputCPF() {
+    const inputCpf = document.getElementById('input-cpf');
+    aplicarMascaraCPF(inputCpf);
+    aplicarMascaraCPF(document.getElementById('novo-prof-cpf'));
+
+    if (inputCpf) {
+      inputCpf.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          realizarLogin();
+        }
+      });
+    }
   }
 
   async function chamarAPI(acao, dados = {}) {
@@ -2273,7 +2414,7 @@
     const vinculo = usuarioLogado.vinculos[indice];
     if (!vinculo) return;
 
-    usuarioLogado.escola = vinculo.escola;
+    usuarioLogado.escola = obterNomeCompletoEscolaPorValor(vinculo.escola);
     usuarioLogado.turma = vinculo.turma;
     if (vinculo.ano) usuarioLogado.ano = vinculo.ano;
     usuarioLogado.selecaoConfirmada = true;
@@ -2349,13 +2490,15 @@
     }
 
     const abaSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_ABA) : 'principal';
+    const subSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_SUBSECAO) : '';
     menuAtivoAtual = abaSalva === 'consulta' ? 'consulta' : 'principal';
 
     if (usuarioLogado.perfil === 'supervisao') {
-      const subSalva = restaurandoSessao ? localStorage.getItem(STORAGE_KEY_SUBSECAO) : '';
       atualizarVisibilidadeSubsecoesSupervisao(subSalva || '');
+    } else if (usuarioLogado.perfil === 'coordenacao') {
+      atualizarVisibilidadeSubsecoesCoordenacao(subSalva || '');
     } else {
-      atualizarVisibilidadeSubsecoesSupervisao('');
+      atualizarVisibilidadeSubsecoesProfessor(subSalva || '');
     }
 
     construirMenuLateral();
@@ -2432,12 +2575,16 @@
     escolaSelecionadaSup = '';
     turmaSelecionadaSup = '';
     subsecaoAtivaSup = '';
+    subsecaoAtivaCoord = '';
+    subsecaoAtivaProf = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
     localStorage.removeItem(STORAGE_KEY_SUBSECAO);
 
     atualizarVisibilidadeSubsecoesSupervisao('');
+    atualizarVisibilidadeSubsecoesCoordenacao('');
+    atualizarVisibilidadeSubsecoesProfessor('');
     document.getElementById('input-cpf').value = '';
     limparCaixasObservacoes();
     fecharModalSelecaoEscola();
@@ -2537,7 +2684,7 @@
         }
 
         try {
-          const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola: esc.value });
+          const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola: esc.nome });
           if (res && res.sucesso) {
             cacheAPI.turmasEscola[esc.value] = res.turmas || {};
             cacheAPI.preenchidosEscola[esc.value] = res.preenchidosPorBimestre || {};
@@ -2954,7 +3101,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL + PENDENTES + REALOCAÇÃO)
+     BLOCO JS 3B: PAINEL COORDENAÇÃO (NOVO PROFESSOR + REALOCAÇÃO + FAROL)
      ======================================================================== */
   async function inicializarPainelCoordenacao() {
     const selEscolaCoord = document.getElementById('coord-escola-ativa');
@@ -2981,8 +3128,9 @@
       selEscolaCoord.disabled = false;
     }
 
+    const nomeCompletoInicial = obterNomeCompletoEscolaPorValor(selEscolaCoord.value || usuarioLogado.escola);
     document.getElementById('titulo-painel-consulta').innerText =
-      'Consulta de Avaliações e Impressão (A4) — ' + (selEscolaCoord.options[selEscolaCoord.selectedIndex]?.text || usuarioLogado.escola);
+      'Consulta de Avaliações e Impressão (A4) — ' + nomeCompletoInicial;
     document.getElementById('mobile-titulo-atual').innerText = 'Coordenação';
 
     await aoMudarEscolaCoordenacao();
@@ -2992,13 +3140,14 @@
     const escolaVal = document.getElementById('coord-escola-ativa').value;
     if (!escolaVal) return;
 
-    const textoEscola = document.getElementById('coord-escola-ativa').options[document.getElementById('coord-escola-ativa').selectedIndex]?.text || escolaVal;
-    document.getElementById('bv-escola').innerText = textoEscola;
-    document.getElementById('sb-usuario-escola').innerText = textoEscola;
-    document.getElementById('titulo-painel-consulta').innerText = 'Consulta de Avaliações e Impressão (A4) — ' + textoEscola;
+    const nomeCompletoEscola = obterNomeCompletoEscolaPorValor(escolaVal);
+    document.getElementById('bv-escola').innerText = nomeCompletoEscola;
+    document.getElementById('sb-usuario-escola').innerText = nomeCompletoEscola;
+    document.getElementById('titulo-painel-consulta').innerText = 'Consulta de Avaliações e Impressão (A4) — ' + nomeCompletoEscola;
 
     turmaSelecionadaCoord = '';
     turmasLimpaFlag = false;
+    limparMensagem('msg-novo-prof');
     limparMensagem('msg-realocacao');
 
     const selConsEscola = document.getElementById('cons-escola');
@@ -3011,6 +3160,50 @@
     ]);
   }
 
+  async function cadastrarNovoProfessorCoordenacao() {
+    const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const nomeCompletoEscola = obterNomeCompletoEscolaPorValor(escolaVal);
+    const ano = document.getElementById('realoc-ano').value;
+    const cpf = document.getElementById('novo-prof-cpf').value;
+    const nome = document.getElementById('novo-prof-nome').value;
+    const btn = document.getElementById('btn-cadastrar-novo-prof');
+
+    limparMensagem('msg-novo-prof');
+
+    if (!cpf.trim() || !nome.trim()) {
+      mostrarMensagem('msg-novo-prof', 'Preencha o CPF e o Nome completo do(a) professor(a).', 'erro');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Cadastrando...';
+
+    try {
+      const res = await chamarAPI('cadastrarNovoProfessorLogin', {
+        cpf: cpf,
+        nome: nome,
+        escola: nomeCompletoEscola,
+        turma: '',
+        ano: ano
+      });
+
+      if (!res || !res.sucesso) {
+        mostrarMensagem('msg-novo-prof', (res && res.mensagem) || 'Erro ao cadastrar professor(a).', 'erro');
+        return;
+      }
+
+      mostrarMensagem('msg-novo-prof', res.mensagem, 'sucesso');
+      document.getElementById('novo-prof-cpf').value = '';
+      document.getElementById('novo-prof-nome').value = '';
+      await carregarRealocacaoCoordenacao();
+    } catch (err) {
+      mostrarMensagem('msg-novo-prof', 'Erro ao salvar na aba LOGIN.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Cadastrar Professor(a)';
+    }
+  }
+
   function obterListaTurmasEscolaAtual() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
     const mapa = cacheAPI.turmasEscola[escolaVal] || dadosTurmasConsulta || {};
@@ -3019,6 +3212,7 @@
 
   async function carregarRealocacaoCoordenacao() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const nomeCompletoEscola = obterNomeCompletoEscolaPorValor(escolaVal);
     const ano = document.getElementById('realoc-ano').value;
     const containerTab = document.getElementById('container-tabela-realocacao');
 
@@ -3028,7 +3222,7 @@
 
     try {
       const res = await chamarAPI('listarProfessoresParaRealocacao', {
-        escola: escolaVal,
+        escola: nomeCompletoEscola,
         ano: ano
       });
 
@@ -3092,6 +3286,7 @@
 
   async function limparTurmasRealocacao() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const nomeCompletoEscola = obterNomeCompletoEscolaPorValor(escolaVal);
     const ano = document.getElementById('realoc-ano').value;
     const btn = document.getElementById('btn-limpar-turmas');
     limparMensagem('msg-realocacao');
@@ -3103,7 +3298,7 @@
 
     try {
       const res = await chamarAPI('limparTurmasProfessoresEscola', {
-        escola: escolaVal,
+        escola: nomeCompletoEscola,
         ano: ano
       });
 
@@ -3115,12 +3310,10 @@
       turmasLimpaFlag = true;
       professoresRealocacaoAtual.forEach(p => { p.turma = ''; });
 
-      // Limpa o dropdown da tabela de realocação e o select de turma do cadastro/consulta
       renderizarTabelaRealocacao(false);
       document.getElementById('cons-turma').innerHTML = '<option value="">-- Selecione a Turma --</option>';
       document.getElementById('cons-aluno').innerHTML = '<option value="">-- Selecione o Aluno --</option>';
 
-      // Restaura as opções de turmas da escola nos selects para a coordenadora escolher a nova turma
       const turmasEscola = obterListaTurmasEscolaAtual();
       preencherSelect(document.getElementById('cons-turma'), '-- Selecione a Turma --', turmasEscola);
 
@@ -3142,6 +3335,7 @@
 
   async function salvarRealocacaoCoordenacao() {
     const escolaVal = document.getElementById('coord-escola-ativa').value;
+    const nomeCompletoEscola = obterNomeCompletoEscolaPorValor(escolaVal);
     const ano = document.getElementById('realoc-ano').value;
     const btn = document.getElementById('btn-salvar-realocacao');
     limparMensagem('msg-realocacao');
@@ -3166,7 +3360,7 @@
 
     try {
       const res = await chamarAPI('salvarRealocacaoProfessores', {
-        escola: escolaVal,
+        escola: nomeCompletoEscola,
         ano: ano,
         realocacoes: realocacoes
       });
@@ -3267,7 +3461,9 @@
       `;
     }).join('');
 
-    renderizarBlocoPendentesCoordenacao();
+    if (subsecaoAtivaCoord === 'bloco-pendentes-coordenacao') {
+      renderizarBlocoPendentesCoordenacao();
+    }
   }
 
   function selecionarSalaCoordenacao(turma) {
@@ -3530,13 +3726,11 @@
 
     document.getElementById('prof-turma-texto').innerText = usuarioLogado.turma || 'Não informada';
     container.innerHTML = htmlLoader('Carregando alunos ativos da turma e questionário...');
-    document.getElementById('btn-enviar-respostas').style.display = 'none';
-    document.getElementById('container-obs-prof').classList.add('oculto');
 
     try {
       const res = await chamarAPI('carregarDadosIniciaisProfessor', {
         turma: usuarioLogado.turma,
-        escola: usuarioLogado.escola
+        escola: obterNomeCompletoEscolaPorValor(usuarioLogado.escola)
       });
 
       if (res && res.bimestres) {
@@ -3627,7 +3821,7 @@
 
     try {
       const res = await chamarAPI('buscarObservacoesAluno', {
-        escola: usuarioLogado.escola,
+        escola: obterNomeCompletoEscolaPorValor(usuarioLogado.escola),
         turma: usuarioLogado.turma,
         nomeAluno
       });
@@ -3644,7 +3838,6 @@
   function renderizarFormularioProfessor(estrutura) {
     const container = document.getElementById('container-formulario-prof');
     const partes = [];
-    let totalPerguntas = 0;
 
     Object.keys(estrutura).forEach(nomeSessao => {
       const perguntas = estrutura[nomeSessao];
@@ -3654,7 +3847,6 @@
         partes.push(`<p style="color:#64748b; font-size:0.9rem;">Nenhuma pergunta cadastrada para esta sessão ainda.</p>`);
       } else {
         perguntas.forEach((p, idx) => {
-          totalPerguntas++;
           const optionsHtml = p.opcoes
             .map(op => `<option value="${op}">${op}</option>`)
             .join('');
@@ -3677,15 +3869,6 @@
     });
 
     container.innerHTML = partes.join('');
-
-    if (totalPerguntas > 0) {
-      document.getElementById('container-obs-prof').classList.remove('oculto');
-      document.getElementById('btn-enviar-respostas').style.display = 'inline-block';
-    } else {
-      document.getElementById('container-obs-prof').classList.add('oculto');
-      document.getElementById('btn-enviar-respostas').style.display = 'none';
-    }
-
     aplicarEstadoBloqueioProfessor();
   }
 
@@ -3735,7 +3918,9 @@
 
     try {
       const res = await chamarAPI('salvarRespostasProfessor', {
-        usuario: usuarioLogado,
+        usuario: Object.assign({}, usuarioLogado, {
+          escola: obterNomeCompletoEscolaPorValor(usuarioLogado.escola)
+        }),
         serie: serieAtualProfessor,
         bimestre,
         nomeAluno,
@@ -3847,7 +4032,9 @@
     selTurma.innerHTML = '<option value="">Carregando turmas...</option>';
 
     try {
-      const res = await chamarAPI('listarTurmasEAlunosPorEscola', { escola });
+      const res = await chamarAPI('listarTurmasEAlunosPorEscola', {
+        escola: obterNomeCompletoEscolaPorValor(escola)
+      });
       if (!res.sucesso) {
         mostrarMensagem('msg-consulta', res.mensagem, 'erro');
         selTurma.innerHTML = '<option value="">-- Indisponível --</option>';
@@ -3916,7 +4103,7 @@
 
     try {
       const res = await chamarAPI('consultarFichaAluno', {
-        escola,
+        escola: obterNomeCompletoEscolaPorValor(escola),
         turma,
         nomeAluno
       });
