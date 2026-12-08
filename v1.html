@@ -287,6 +287,54 @@
     button.perigo:hover { background: #b91c1c; }
 
     /* ======================================================================
+       SUBMENU DE STATUS DOS ALUNOS (PROFESSOR)
+       ====================================================================== */
+    .box-status-alunos-prof {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primaria);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .lista-status-alunos-prof {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .card-aluno-prof-status {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left-width: 5px;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .card-aluno-prof-status.completo {
+      background: #f0fdf4;
+      border-color: #86efac;
+      border-left-color: #16a34a;
+    }
+    .card-aluno-prof-status.incompleto {
+      background: #fefce8;
+      border-color: #fde047;
+      border-left-color: #eab308;
+    }
+    .card-aluno-prof-status.nao_iniciado {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left-color: #dc2626;
+    }
+
+    /* ======================================================================
        CADASTRO DE NOVOS PROFESSORES E REALOCAÇÃO (COORDENAÇÃO)
        ====================================================================== */
     .box-novo-prof-coord {
@@ -1535,7 +1583,7 @@
       <section id="painel-coordenacao" class="card oculto no-print">
         <h2>Painel da Coordenação Escolar</h2>
         <p id="aviso-selecao-coord" style="color:#64748b; font-size:0.92rem;">
-          Selecione uma opção no menu lateral (<strong>Farol das Turmas</strong>, <strong>Alunos Pendentes</strong> ou <strong>Professores e Turmas</strong>).
+          Selecione uma opção no menu lateral (<strong>Farol das Turmas</strong>, <strong>Alunos Ativos</strong> ou <strong>Professores e Turmas</strong>).
         </p>
 
         <div id="coord-barra-escola-wrap" class="grid-2 oculto" style="margin-bottom: 10px;">
@@ -1663,7 +1711,7 @@
       <section id="painel-professor" class="card oculto no-print">
         <h2>Formulário Pedagógico Bimestral</h2>
         <p id="aviso-selecao-prof" style="color:#64748b; font-size:0.92rem;">
-          Selecione uma opção no menu lateral (<strong>Questionário</strong> ou <strong>Observações (1º–4º Bim)</strong>).
+          Selecione uma opção no menu lateral (<strong>Questionário</strong>, <strong>Status dos Alunos (🟢 🟡 🔴)</strong> ou <strong>Observações (1º–4º Bim)</strong>).
         </p>
 
         <div id="prof-bloco-completo" class="oculto">
@@ -1697,6 +1745,16 @@
               <strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span>
               &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span>
             </div>
+          </div>
+
+          <!-- Submenu Professor: Status dos Alunos (🟢 Completo / 🟡 Incompleto / 🔴 Não preenchido) -->
+          <div id="subsecao-prof-status-alunos" class="box-status-alunos-prof oculto">
+            <h3 style="margin: 0 0 6px 0;">Status dos Alunos (<span id="prof-status-bim-label">1º Bimestre</span>)</h3>
+            <p style="margin: 0 0 8px 0; color:#475569; font-size:0.88rem;">
+              🟢 Preenchido completo &nbsp;|&nbsp; 🟡 Incompleto &nbsp;|&nbsp; 🔴 Não preenchido
+            </p>
+            <div id="prof-resumo-status-contagem" style="font-size:0.88rem; margin-bottom:6px;"></div>
+            <ul id="lista-status-alunos-prof" class="lista-status-alunos-prof"></ul>
           </div>
 
           <div id="subsecao-prof-perguntas" class="oculto">
@@ -1819,6 +1877,8 @@
 
   let usuarioLogado = null;
   let serieAtualProfessor = '';
+  let alunosTurmaProfessor = [];
+  let statusAlunosProfessorPorBimestre = {};
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
   let statusAlunosPorBimestreGlobal = {};
@@ -1987,9 +2047,11 @@
   function atualizarVisibilidadeSubsecoesProfessor(idSubsecao) {
     const blocoCompleto = document.getElementById('prof-bloco-completo');
     const avisoProf = document.getElementById('aviso-selecao-prof');
+    const statusEl = document.getElementById('subsecao-prof-status-alunos');
     const pergEl = document.getElementById('subsecao-prof-perguntas');
     const obsEl = document.getElementById('container-obs-prof');
 
+    if (statusEl) statusEl.classList.add('oculto');
     if (pergEl) pergEl.classList.add('oculto');
     if (obsEl) obsEl.classList.add('oculto');
 
@@ -1997,7 +2059,10 @@
       if (blocoCompleto) blocoCompleto.classList.remove('oculto');
       if (avisoProf) avisoProf.classList.add('oculto');
 
-      if (idSubsecao === 'subsecao-prof-perguntas' && pergEl) {
+      if (idSubsecao === 'subsecao-prof-status-alunos' && statusEl) {
+        statusEl.classList.remove('oculto');
+        renderizarStatusAlunosProfessor();
+      } else if (idSubsecao === 'subsecao-prof-perguntas' && pergEl) {
         pergEl.classList.remove('oculto');
       } else if (idSubsecao === 'container-obs-prof' && obsEl) {
         obsEl.classList.remove('oculto');
@@ -2100,6 +2165,10 @@
                     onclick="selecionarSubmenu('professor', 'subsecao-prof-perguntas', 'Questionário')">
               Questionário
             </button>
+            <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaProf === 'subsecao-prof-status-alunos' ? 'ativo' : ''}"
+                    onclick="selecionarSubmenu('professor', 'subsecao-prof-status-alunos', 'Status dos Alunos')">
+              Status dos Alunos (🟢 🟡 🔴)
+            </button>
             <button type="button" class="submenu-btn ${menuAtivoAtual === 'principal' && subsecaoAtivaProf === 'container-obs-prof' ? 'ativo' : ''}"
                     onclick="selecionarSubmenu('professor', 'container-obs-prof', 'Observações (1º–4º Bim)')">
               Observações (1º–4º Bim)
@@ -2170,7 +2239,7 @@
   }
 
   /* ========================================================================
-     BLOCO JS 1C: MONITOR DE INATIVIDADE (10 MIN) + AUTO-SALVAMENTO
+     BLOCO JS 1C: MONITOR DE INATIVIDADE (10 MIN) + AUTO-SALVAMENTO PARCIAL
      ======================================================================== */
   async function salvarAntesDeLogoutPorInatividade() {
     if (!usuarioLogado) return;
@@ -2182,10 +2251,10 @@
         if (nomeAluno && statusBimestresGlobal[bimestre] !== false) {
           const selects = document.querySelectorAll('.resposta-prof');
           const respostas = [];
-          let completo = selects.length > 0;
+          let temAlguma = false;
 
           selects.forEach(sel => {
-            if (!sel.value) completo = false;
+            if (sel.value) temAlguma = true;
             respostas.push({
               sessao: sel.getAttribute('data-sessao'),
               pergunta: sel.getAttribute('data-pergunta'),
@@ -2193,14 +2262,16 @@
             });
           });
 
-          if (completo) {
-            const observacoesPorBimestre = {};
-            for (let b = 1; b <= 4; b++) {
-              const editor = document.getElementById(`prof-obs-${b}`);
-              observacoesPorBimestre[`${b}º Bimestre`] =
-                editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
-            }
+          const observacoesPorBimestre = {};
+          let temObs = false;
+          for (let b = 1; b <= 4; b++) {
+            const editor = document.getElementById(`prof-obs-${b}`);
+            const htmlObs = editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+            observacoesPorBimestre[`${b}º Bimestre`] = htmlObs;
+            if (htmlObs) temObs = true;
+          }
 
+          if (temAlguma || temObs) {
             await chamarAPI('salvarRespostasProfessor', {
               usuario: Object.assign({}, usuarioLogado, {
                 escola: obterNomeCompletoEscolaPorValor(usuarioLogado.escola)
@@ -2598,6 +2669,8 @@
     fecharSidebarMobile();
     usuarioLogado = null;
     serieAtualProfessor = '';
+    alunosTurmaProfessor = [];
+    statusAlunosProfessorPorBimestre = {};
     dadosTurmasConsulta = {};
     preenchidosPorBimestreGlobal = {};
     statusAlunosPorBimestreGlobal = {};
@@ -2931,6 +3004,12 @@
     return 'Não iniciado';
   }
 
+  function emojiEstadoAluno(estado) {
+    if (estado === 'completo') return '🟢';
+    if (estado === 'incompleto') return '🟡';
+    return '🔴';
+  }
+
   function renderizarPendentesTurmaSupervisao(infoEsc, turma, bimestre) {
     const blocoPendEl = document.getElementById('bloco-pendentes-sup');
     const tituloPendEl = document.getElementById('titulo-pendentes-sup');
@@ -2954,16 +3033,16 @@
     blocoPendEl.classList.remove('oculto');
     tituloPendEl.innerText = `Alunos Ativos (${bimestre}) — ${infoEsc.nome} / ${turma}`;
     subPendEl.innerHTML = `
-      <span style="color:#15803d; font-weight:700;">Verde (Preenchidos): ${cVerde}</span> &bull;
-      <span style="color:#a16207; font-weight:700;">Amarelo (Incompletos): ${cAmarelo}</span> &bull;
-      <span style="color:#b91c1c; font-weight:700;">Vermelho (Não iniciados): ${cVermelho}</span>
+      <span style="color:#15803d; font-weight:700;">🟢 Preenchidos: ${cVerde}</span> &bull;
+      <span style="color:#a16207; font-weight:700;">🟡 Incompletos: ${cAmarelo}</span> &bull;
+      <span style="color:#b91c1c; font-weight:700;">🔴 Não preenchidos: ${cVermelho}</span>
     `;
 
     listaPendEl.innerHTML = alunos.map(nomeAluno => {
       const est = obterEstadoAlunoBimestre(mapaStatusBim, turma, nomeAluno);
       return `
         <li class="item-aluno-status ${est}">
-          <span>${nomeAluno}</span>
+          <span>${emojiEstadoAluno(est)} ${nomeAluno}</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="tag-estado-aluno ${est}">${rotuloEstadoAluno(est)}</span>
             <button type="button" class="btn-link-aluno"
@@ -3613,16 +3692,16 @@
     bloco.classList.remove('oculto');
     tituloEl.innerText = `Alunos Ativos (${bimestre}) — Sala ${turmaSelecionadaCoord}`;
     subtituloEl.innerHTML = `
-      <span style="color:#15803d; font-weight:700;">Verde (Preenchidos): ${cVerde}</span> &bull;
-      <span style="color:#a16207; font-weight:700;">Amarelo (Incompletos): ${cAmarelo}</span> &bull;
-      <span style="color:#b91c1c; font-weight:700;">Vermelho (Não iniciados): ${cVermelho}</span>
+      <span style="color:#15803d; font-weight:700;">🟢 Preenchidos: ${cVerde}</span> &bull;
+      <span style="color:#a16207; font-weight:700;">🟡 Incompletos: ${cAmarelo}</span> &bull;
+      <span style="color:#b91c1c; font-weight:700;">🔴 Não preenchidos: ${cVermelho}</span>
     `;
 
     listaEl.innerHTML = alunos.map(nomeAluno => {
       const est = obterEstadoAlunoBimestre(mapaStatusBim, turmaSelecionadaCoord, nomeAluno);
       return `
         <li class="item-aluno-status ${est}">
-          <span>${nomeAluno}</span>
+          <span>${emojiEstadoAluno(est)} ${nomeAluno}</span>
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="tag-estado-aluno ${est}">${rotuloEstadoAluno(est)}</span>
             <button type="button" class="btn-link-aluno"
@@ -3655,8 +3734,53 @@
   }
 
   /* ========================================================================
-     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + BLOQUEIO DE PERGUNTAS E OBS)
+     BLOCO JS 4: PAINEL PROFESSOR (4 BIMESTRES + STATUS ALUNOS + PARCIAL)
      ======================================================================== */
+  function renderizarStatusAlunosProfessor() {
+    const bimestre = document.getElementById('prof-bimestre').value;
+    const labelBim = document.getElementById('prof-status-bim-label');
+    const resumoEl = document.getElementById('prof-resumo-status-contagem');
+    const listaEl = document.getElementById('lista-status-alunos-prof');
+    if (!listaEl) return;
+
+    if (labelBim) labelBim.innerText = bimestre;
+
+    const mapaTurma = (statusAlunosProfessorPorBimestre && statusAlunosProfessorPorBimestre[bimestre]) || {};
+    let cVerde = 0;
+    let cAmarelo = 0;
+    let cVermelho = 0;
+
+    alunosTurmaProfessor.forEach(nome => {
+      const est = mapaTurma[normalizarChave(nome)] || 'nao_iniciado';
+      if (est === 'completo') cVerde++;
+      else if (est === 'incompleto') cAmarelo++;
+      else cVermelho++;
+    });
+
+    if (resumoEl) {
+      resumoEl.innerHTML = `
+        <span style="color:#15803d; font-weight:700;">🟢 Completos: ${cVerde}</span> &bull;
+        <span style="color:#a16207; font-weight:700;">🟡 Incompletos: ${cAmarelo}</span> &bull;
+        <span style="color:#b91c1c; font-weight:700;">🔴 Não preenchidos: ${cVermelho}</span>
+      `;
+    }
+
+    if (!alunosTurmaProfessor || alunosTurmaProfessor.length === 0) {
+      listaEl.innerHTML = '<li style="color:#64748b;">Nenhum aluno ativo encontrado nesta turma.</li>';
+      return;
+    }
+
+    listaEl.innerHTML = alunosTurmaProfessor.map(nomeAluno => {
+      const est = mapaTurma[normalizarChave(nomeAluno)] || 'nao_iniciado';
+      return `
+        <li class="card-aluno-prof-status ${est}">
+          <span>${emojiEstadoAluno(est)} ${nomeAluno}</span>
+          <span class="tag-estado-aluno ${est}">${rotuloEstadoAluno(est)}</span>
+        </li>
+      `;
+    }).join('');
+  }
+
   function montarBoxesObservacoes() {
     const container = document.getElementById('grid-boxes-observacoes');
     if (!container || container.children.length > 0) return;
@@ -3754,6 +3878,7 @@
   async function aoMudarBimestreProfessor() {
     atualizarDestaqueAluno();
     aplicarEstadoBloqueioProfessor();
+    renderizarStatusAlunosProfessor();
   }
 
   function getTamanhoTextoEditor(editor) {
@@ -3870,14 +3995,17 @@
       }
 
       serieAtualProfessor = res.serie;
+      alunosTurmaProfessor = res.alunos || [];
+      statusAlunosProfessorPorBimestre = res.statusAlunosPorBimestre || {};
+
       document.getElementById('prof-turma-texto').innerText = res.turma;
 
-      const alunos = res.alunos || [];
-      preencherSelect(selectAluno, '-- Selecione o aluno ativo --', alunos);
+      preencherSelect(selectAluno, '-- Selecione o aluno ativo --', alunosTurmaProfessor);
       renderizarFormularioProfessor(res.formulario);
+      renderizarStatusAlunosProfessor();
       aplicarEstadoBloqueioProfessor();
 
-      configurarConsultaProfessorLocal(res.turma, res.serie, alunos);
+      configurarConsultaProfessorLocal(res.turma, res.serie, alunosTurmaProfessor);
     } catch (err) {
       container.innerHTML = '<p style="color:#b91c1c;">Erro ao carregar dados da turma.</p>';
     }
@@ -4006,17 +4134,22 @@
       return;
     }
 
-    const selects = document.querySelectorAll('.resposta-prof');
-    const respostas = [];
-    let faltando = false;
-
     if (!nomeAluno) {
-      mostrarMensagem('msg-professor', 'Selecione o nome do aluno antes de enviar.', 'erro');
+      mostrarMensagem('msg-professor', 'Selecione o nome do aluno antes de salvar.', 'erro');
       return;
     }
 
+    const selects = document.querySelectorAll('.resposta-prof');
+    const respostas = [];
+    let qtdPreenchidas = 0;
+    let qtdFaltando = 0;
+
     selects.forEach(sel => {
-      if (!sel.value) faltando = true;
+      if (!sel.value) {
+        qtdFaltando++;
+      } else {
+        qtdPreenchidas++;
+      }
       respostas.push({
         sessao: sel.getAttribute('data-sessao'),
         pergunta: sel.getAttribute('data-pergunta'),
@@ -4024,16 +4157,29 @@
       });
     });
 
-    if (faltando) {
-      mostrarMensagem('msg-professor', 'Por favor, responda todas as perguntas antes de enviar.', 'erro');
+    const observacoesPorBimestre = {};
+    let temObservacao = false;
+    for (let b = 1; b <= 4; b++) {
+      const editor = document.getElementById(`prof-obs-${b}`);
+      const htmlObs = editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+      observacoesPorBimestre[`${b}º Bimestre`] = htmlObs;
+      if (htmlObs) temObservacao = true;
+    }
+
+    if (qtdPreenchidas === 0 && !temObservacao) {
+      mostrarMensagem('msg-professor', 'Preencha ao menos uma resposta ou observação antes de salvar.', 'erro');
       return;
     }
 
-    const observacoesPorBimestre = {};
-    for (let b = 1; b <= 4; b++) {
-      const editor = document.getElementById(`prof-obs-${b}`);
-      observacoesPorBimestre[`${b}º Bimestre`] =
-        editor && editor.innerText.trim() ? editor.innerHTML.trim() : '';
+    // Avisa antes de salvar parcialmente quando houver perguntas em branco
+    if (qtdFaltando > 0) {
+      const confirmouParcial = window.confirm(
+        `Atenção: existem ${qtdFaltando} pergunta(s) ainda não respondida(s) para ${nomeAluno} (${bimestre}).\n\nDeseja salvar o preenchimento PARCIAL mesmo assim?`
+      );
+      if (!confirmouParcial) {
+        mostrarMensagem('msg-professor', 'Salvamento parcial cancelado. Complete as perguntas ou confirme para salvar parcialmente.', 'erro');
+        return;
+      }
     }
 
     const btn = document.getElementById('btn-enviar-respostas');
@@ -4063,6 +4209,19 @@
       delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
       delete cacheAPI.preenchidosEscola[valorEscola];
       delete cacheAPI.statusAlunosEscola[valorEscola];
+
+      // Atualiza status local do aluno para refletir imediatamente no submenu de status
+      if (!statusAlunosProfessorPorBimestre[bimestre]) {
+        statusAlunosProfessorPorBimestre[bimestre] = {};
+      }
+      if (qtdPreenchidas === 0) {
+        statusAlunosProfessorPorBimestre[bimestre][normalizarChave(nomeAluno)] = 'nao_iniciado';
+      } else if (qtdFaltando > 0) {
+        statusAlunosProfessorPorBimestre[bimestre][normalizarChave(nomeAluno)] = 'incompleto';
+      } else {
+        statusAlunosProfessorPorBimestre[bimestre][normalizarChave(nomeAluno)] = 'completo';
+      }
+      renderizarStatusAlunosProfessor();
 
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
 
