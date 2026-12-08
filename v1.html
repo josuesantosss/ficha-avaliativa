@@ -1723,6 +1723,12 @@
     { value: 'ZENAIDE', nome: 'EMEI PROFA. ZENAIDE CALIL ROSINHA PROFA' }
   ];
 
+  function obterNomeCompletoEscolaPorValor(valor) {
+    const encontrado = ESCOLAS_REDE.find(e => e.value === valor);
+    if (encontrado) return encontrado.nome;
+    return valor || '';
+  }
+
   let usuarioLogado = null;
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
