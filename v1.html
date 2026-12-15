@@ -1481,14 +1481,14 @@
           <ul id="lista-alunos-pendentes" class="lista-alunos-pendentes"></ul>
         </div>
 
-        <!-- Submenu: Cadastrar Professores -->
+        <!-- Submenu: Cadastrar Professores (CPF, Nome e Escola da Coordenação) -->
         <div id="subsecao-coord-professores" class="box-controle-bimestres" style="margin-top: 22px; border-left-color: var(--primaria);">
           <h3 style="margin: 0 0 4px 0;">Cadastrar Professor(a)</h3>
           <p style="margin: 0 0 14px 0; color: #475569; font-size: 0.88rem;">
-            Cadastre o nome, CPF e turma do(a) docente para liberar o acesso ao formulário desta unidade escolar.
+            Cadastre o nome e o CPF do(a) docente. A unidade escolar será preenchida automaticamente com a escola da coordenação.
           </p>
 
-          <div class="grid-3">
+          <div class="grid-2">
             <div>
               <label for="coord-prof-nome">Nome Completo do(a) Professor(a)</label>
               <input type="text" id="coord-prof-nome" placeholder="Ex: Maria da Silva">
@@ -1497,13 +1497,6 @@
             <div>
               <label for="coord-prof-cpf">CPF</label>
               <input type="text" id="coord-prof-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
-            </div>
-
-            <div>
-              <label for="coord-prof-turma">Turma / Sala</label>
-              <select id="coord-prof-turma">
-                <option value="">-- Selecione a Turma --</option>
-              </select>
             </div>
           </div>
 
@@ -2888,17 +2881,10 @@
   /* ========================================================================
      BLOCO JS 3B: PAINEL COORDENAÇÃO (FAROL + PENDENTES + CADASTRO PROF)
      ======================================================================== */
-  function atualizarSelectTurmasCadastroProfessor(turmas) {
-    const selTurma = document.getElementById('coord-prof-turma');
-    if (!selTurma) return;
-    preencherSelect(selTurma, '-- Selecione a Turma --', turmas || []);
-  }
-
   async function cadastrarProfessorCoordenacao() {
     const nome = document.getElementById('coord-prof-nome').value.trim();
     const cpf = document.getElementById('coord-prof-cpf').value.trim();
     const cpfDigitos = cpf.replace(/\D/g, '');
-    const turma = document.getElementById('coord-prof-turma').value;
     const btn = document.getElementById('btn-cadastrar-prof-coord');
 
     limparMensagem('msg-coord-prof');
@@ -2913,22 +2899,15 @@
       return;
     }
 
-    if (!turma) {
-      mostrarMensagem('msg-coord-prof', 'Selecione a turma/sala vinculada ao(à) professor(a).', 'erro');
-      return;
-    }
-
     btn.disabled = true;
     btn.innerText = 'Salvando...';
 
     try {
       const res = await chamarAPI('cadastrarProfessor', {
-        nome: nome,
         cpf: cpf,
         cpfDigitos: cpfDigitos,
-        escola: usuarioLogado.escola,
-        turma: turma,
-        cadastradoPor: usuarioLogado.nome
+        nome: nome,
+        escola: usuarioLogado.escola
       });
 
       if (!res || !res.sucesso) {
@@ -2939,7 +2918,6 @@
       mostrarMensagem('msg-coord-prof', res.mensagem || 'Professor(a) cadastrado(a) com sucesso!', 'sucesso');
       document.getElementById('coord-prof-nome').value = '';
       document.getElementById('coord-prof-cpf').value = '';
-      document.getElementById('coord-prof-turma').value = '';
     } catch (err) {
       mostrarMensagem('msg-coord-prof', 'Erro ao conectar na planilha. Tente novamente.', 'erro');
     } finally {
@@ -2991,8 +2969,6 @@
     const container = document.getElementById('lista-salas-coordenacao');
     const bimestre = document.getElementById('coord-bimestre').value;
     const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
-
-    atualizarSelectTurmasCadastroProfessor(turmas);
 
     if (turmas.length === 0) {
       container.innerHTML = '<p style="color:#64748b;">Nenhuma sala com alunos ativos cadastrada para esta escola.</p>';
