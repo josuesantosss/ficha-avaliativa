@@ -177,7 +177,10 @@
     .tabela-prof th, .tabela-prof td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: middle; }
     .tabela-prof th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
     .tabela-prof tr.linha-inativa td { background: #f8fafc; color: #64748b; }
-    .btn-acao-status { padding: 6px 12px; font-size: 0.82rem; border-radius: 5px; white-space: nowrap; width: auto !important; }
+    .acoes-prof-celula { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .btn-acao-status { padding: 6px 10px; font-size: 0.8rem; border-radius: 5px; white-space: nowrap; width: auto !important; }
+    .btn-trocar-sala { background: #0284c7; color: #fff; padding: 6px 10px; font-size: 0.8rem; border-radius: 5px; white-space: nowrap; }
+    .btn-trocar-sala:hover { background: #0369a1; }
 
     .box-controle-bimestres {
       background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #0f766e;
@@ -419,7 +422,7 @@
     </div>
 
     <div class="container">
-      <!-- MODAL MULTI-ESCOLA/SALA -->
+      <!-- MODAL MULTI-ESCOLA/SALA (PROFESSOR) -->
       <div id="modal-selecao-escola" class="modal-overlay oculto no-print">
         <div class="modal-box">
           <h3>Selecione a Escola / Sala</h3>
@@ -429,6 +432,24 @@
           <div id="lista-opcoes-vinculo" class="lista-opcoes-vinculo"></div>
           <div class="modal-rodape">
             <button type="button" id="btn-fechar-modal-escola" class="secundario oculto" onclick="fecharModalSelecaoEscola()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL TROCAR SALA DO PROFESSOR (COORDENAÇÃO) -->
+      <div id="modal-trocar-sala" class="modal-overlay oculto no-print">
+        <div class="modal-box">
+          <h3>Trocar Sala do(a) Professor(a)</h3>
+          <p class="modal-subtitulo">
+            Professor(a): <strong id="modal-trocar-nome">-</strong><br>
+            Sala atual: <strong id="modal-trocar-atual">-</strong>
+          </p>
+          <label for="modal-trocar-select">Nova Sala / Turma Disponível</label>
+          <select id="modal-trocar-select"></select>
+          <div id="msg-modal-trocar-sala"></div>
+          <div class="modal-rodape">
+            <button type="button" class="secundario" onclick="fecharModalTrocarSala()">Cancelar</button>
+            <button type="button" id="btn-confirmar-troca-sala" onclick="confirmarTrocaSalaProfessor()">Salvar Nova Sala</button>
           </div>
         </div>
       </div>
@@ -583,9 +604,9 @@
         <div id="subsecao-coord-professores" class="box-controle-bimestres" style="margin-top: 22px; border-left-color: var(--primaria);">
           <h3 style="margin: 0 0 4px 0;">Cadastrar Professor(a)</h3>
           <p style="margin: 0 0 14px 0; color: #475569; font-size: 0.88rem;">
-            Cadastre o nome e o CPF do(a) docente. A unidade escolar, o cargo (PROFESSOR) e o ano atual são preenchidos automaticamente.
+            Cadastre o nome, CPF e atribua uma das salas disponíveis da unidade escolar. Cargo (PROFESSOR) e ano atual são preenchidos automaticamente.
           </p>
-          <div class="grid-2">
+          <div class="grid-3">
             <div>
               <label for="coord-prof-nome">Nome Completo do(a) Professor(a)</label>
               <input type="text" id="coord-prof-nome" placeholder="Ex: Maria da Silva">
@@ -593,6 +614,12 @@
             <div>
               <label for="coord-prof-cpf">CPF</label>
               <input type="text" id="coord-prof-cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric">
+            </div>
+            <div>
+              <label for="coord-prof-turma">Sala / Turma Disponível</label>
+              <select id="coord-prof-turma">
+                <option value="">Carregando salas disponíveis...</option>
+              </select>
             </div>
           </div>
           <button type="button" id="btn-cadastrar-prof-coord" onclick="cadastrarProfessorCoordenacao()">Salvar Professor(a) na Planilha</button>
@@ -725,6 +752,8 @@
   let serieAtualProfessor = '';
   let dadosTurmasConsulta = {};
   let preenchidosPorBimestreGlobal = {};
+  let professoresEscolaCoord = [];
+  let profEditandoSala = null;
   let turmaSelecionadaCoord = '';
   let timerInatividade = null;
   let logoutEmAndamento = false;
@@ -1163,8 +1192,10 @@
   function sair() {
     pararTimerInatividade();
     fecharSidebarMobile();
+    fecharModalTrocarSala();
     usuarioLogado = null; serieAtualProfessor = ''; dadosTurmasConsulta = {}; preenchidosPorBimestreGlobal = {};
-    turmaSelecionadaCoord = ''; dadosEscolasSupervisao = {}; escolaSelecionadaSup = ''; turmaSelecionadaSup = ''; subsecaoAtivaSup = '';
+    professoresEscolaCoord = []; turmaSelecionadaCoord = ''; dadosEscolasSupervisao = {};
+    escolaSelecionadaSup = ''; turmaSelecionadaSup = ''; subsecaoAtivaSup = '';
     limparCacheDados();
     localStorage.removeItem(STORAGE_KEY_USUARIO);
     localStorage.removeItem(STORAGE_KEY_ABA);
@@ -1467,23 +1498,47 @@
     return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
   }
 
+  function obterTurmasDisponiveisCoord(incluirTurmaAtual) {
+    const todasTurmas = Object.keys(dadosTurmasConsulta || {}).sort();
+    const ocupadas = new Set();
+    (professoresEscolaCoord || []).forEach(p => {
+      if (p.ativo !== false && p.turma) ocupadas.add(normalizarChave(p.turma));
+    });
+    const atualNorm = incluirTurmaAtual ? normalizarChave(incluirTurmaAtual) : '';
+    return todasTurmas.filter(t => !ocupadas.has(normalizarChave(t)) || normalizarChave(t) === atualNorm);
+  }
+
+  function atualizarSelectTurmasDisponiveisCoord() {
+    const selTurma = document.getElementById('coord-prof-turma');
+    if (!selTurma) return;
+    const disponiveis = obterTurmasDisponiveisCoord('');
+    if (disponiveis.length === 0) {
+      selTurma.innerHTML = '<option value="">-- Nenhuma sala disponível --</option>';
+      return;
+    }
+    preencherSelect(selTurma, '-- Selecione a Sala Disponível --', disponiveis);
+  }
+
   async function cadastrarProfessorCoordenacao() {
     const nome = document.getElementById('coord-prof-nome').value.trim();
     const cpf = document.getElementById('coord-prof-cpf').value.trim();
     const cpfDigitos = cpf.replace(/\D/g, '');
+    const turma = document.getElementById('coord-prof-turma').value;
     const btn = document.getElementById('btn-cadastrar-prof-coord');
     limparMensagem('msg-coord-prof');
 
     if (!nome) { mostrarMensagem('msg-coord-prof', 'Informe o nome completo do(a) professor(a).', 'erro'); return; }
     if (cpfDigitos.length !== 11) { mostrarMensagem('msg-coord-prof', 'Informe um CPF válido com 11 dígitos.', 'erro'); return; }
+    if (!turma) { mostrarMensagem('msg-coord-prof', 'Selecione uma sala disponível para atribuir ao(à) professor(a).', 'erro'); return; }
 
     btn.disabled = true; btn.innerText = 'Salvando...';
     try {
-      const res = await chamarAPI('cadastrarProfessor', { cpf, cpfDigitos, nome, escola: usuarioLogado.escola });
+      const res = await chamarAPI('cadastrarProfessor', { cpf, cpfDigitos, nome, escola: usuarioLogado.escola, turma });
       if (!res || !res.sucesso) { mostrarMensagem('msg-coord-prof', (res && res.mensagem) || 'Não foi possível cadastrar.', 'erro'); return; }
       mostrarMensagem('msg-coord-prof', res.mensagem || 'Professor(a) cadastrado(a) com sucesso!', 'sucesso');
       document.getElementById('coord-prof-nome').value = '';
       document.getElementById('coord-prof-cpf').value = '';
+      document.getElementById('coord-prof-turma').value = '';
       await carregarProfessoresCoordenacao();
     } catch (err) { mostrarMensagem('msg-coord-prof', 'Erro ao conectar na planilha. Tente novamente.', 'erro'); }
     finally { btn.disabled = false; btn.innerText = 'Salvar Professor(a) na Planilha'; }
@@ -1501,13 +1556,17 @@
   }
 
   function renderizarListaProfessoresCoord(lista) {
+    professoresEscolaCoord = Array.isArray(lista) ? lista : [];
+    atualizarSelectTurmasDisponiveisCoord();
+
     const container = document.getElementById('lista-professores-coord');
     if (!container) return;
-    if (!lista.length) {
+    if (!professoresEscolaCoord.length) {
       container.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Nenhum(a) professor(a) cadastrado(a) para esta escola ainda.</p>';
       return;
     }
-    const linhasHtml = lista.map(p => {
+
+    const linhasHtml = professoresEscolaCoord.map((p, idx) => {
       const ativo = p.ativo !== false;
       return `
         <tr class="${ativo ? '' : 'linha-inativa'}">
@@ -1516,18 +1575,74 @@
           <td>${p.turma || '<span style="color:#94a3b8;">Sem turma</span>'}</td>
           <td><span class="status-pill ${ativo ? 'status-liberado' : 'status-travado'}">${ativo ? 'Ativo' : 'Inativo'}</span></td>
           <td style="white-space:nowrap; font-size:0.84rem;">${p.ultimoAcesso || '-'}</td>
-          <td style="text-align:center;">
-            <button type="button" class="btn-acao-status ${ativo ? 'btn-travar' : 'btn-liberar'}" onclick="alternarStatusProfessorCoord(${p.linha}, '${ativo ? 'INATIVO' : 'ATIVO'}', this)">
-              ${ativo ? 'Inativar' : 'Ativar'}
-            </button>
+          <td>
+            <div class="acoes-prof-celula">
+              <button type="button" class="btn-trocar-sala" onclick="abrirModalTrocarSala(${idx})">Trocar Sala</button>
+              <button type="button" class="btn-acao-status ${ativo ? 'btn-travar' : 'btn-liberar'}" onclick="alternarStatusProfessorCoord(${p.linha}, '${ativo ? 'INATIVO' : 'ATIVO'}', this)">
+                ${ativo ? 'Inativar' : 'Ativar'}
+              </button>
+            </div>
           </td>
         </tr>`;
     }).join('');
+
     container.innerHTML = `
       <table class="tabela-prof">
-        <thead><tr><th>Nome</th><th>CPF</th><th>Turma</th><th>Status</th><th>Último Acesso</th><th style="text-align:center;">Ação</th></tr></thead>
+        <thead><tr><th>Nome</th><th>CPF</th><th>Turma</th><th>Status</th><th>Último Acesso</th><th style="text-align:center;">Ações</th></tr></thead>
         <tbody>${linhasHtml}</tbody>
       </table>`;
+  }
+
+  function abrirModalTrocarSala(indice) {
+    const prof = professoresEscolaCoord[indice];
+    if (!prof) return;
+    profEditandoSala = prof;
+    limparMensagem('msg-modal-trocar-sala');
+    document.getElementById('modal-trocar-nome').innerText = prof.nome || '-';
+    document.getElementById('modal-trocar-atual').innerText = prof.turma || 'Sem turma';
+
+    const sel = document.getElementById('modal-trocar-select');
+    const opcoes = obterTurmasDisponiveisCoord(prof.turma);
+    const htmlOpts = ['<option value="">-- Deixar sem turma --</option>'];
+    opcoes.forEach(t => {
+      const selected = prof.turma && normalizarChave(t) === normalizarChave(prof.turma) ? 'selected' : '';
+      const sufixo = selected ? ' (Atual)' : '';
+      htmlOpts.push(`<option value="${t.replace(/"/g, '&quot;')}" ${selected}>${t}${sufixo}</option>`);
+    });
+    sel.innerHTML = htmlOpts.join('');
+    document.getElementById('modal-trocar-sala').classList.remove('oculto');
+  }
+
+  function fecharModalTrocarSala() {
+    profEditandoSala = null;
+    document.getElementById('modal-trocar-sala').classList.add('oculto');
+  }
+
+  async function confirmarTrocaSalaProfessor() {
+    if (!profEditandoSala) return;
+    const novaTurma = document.getElementById('modal-trocar-select').value;
+    const btn = document.getElementById('btn-confirmar-troca-sala');
+    limparMensagem('msg-modal-trocar-sala');
+
+    btn.disabled = true; btn.innerText = 'Salvando...';
+    try {
+      const res = await chamarAPI('trocarTurmaProfessor', {
+        linha: profEditandoSala.linha,
+        novaTurma: novaTurma,
+        escola: usuarioLogado.escola
+      });
+      if (!res || !res.sucesso) {
+        mostrarMensagem('msg-modal-trocar-sala', (res && res.mensagem) || 'Erro ao trocar sala.', 'erro');
+        return;
+      }
+      fecharModalTrocarSala();
+      mostrarMensagem('msg-coord-prof', res.mensagem, 'sucesso');
+      renderizarListaProfessoresCoord(res.professores || []);
+    } catch (err) {
+      mostrarMensagem('msg-modal-trocar-sala', 'Erro ao conectar na planilha.', 'erro');
+    } finally {
+      btn.disabled = false; btn.innerText = 'Salvar Nova Sala';
+    }
   }
 
   async function alternarStatusProfessorCoord(linha, novoStatus, btn) {
@@ -1560,6 +1675,7 @@
   }
 
   function renderizarFarolSalasCoordenacao() {
+    atualizarSelectTurmasDisponiveisCoord();
     const container = document.getElementById('lista-salas-coordenacao');
     const bimestre = document.getElementById('coord-bimestre').value;
     const turmas = Object.keys(dadosTurmasConsulta || {}).sort();
