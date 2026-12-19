@@ -36,11 +36,40 @@
       width: var(--sidebar-largura); flex-shrink: 0; background: #0f172a; color: #f8fafc;
       padding: 20px 14px; display: flex; flex-direction: column; gap: 16px;
       position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 1000;
-      box-shadow: 2px 0 12px rgba(15, 23, 42, 0.12); transition: transform 0.22s ease;
+      box-shadow: 2px 0 12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, width 0.22s ease, padding 0.22s ease;
     }
-    .sidebar-topo { border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding-bottom: 14px; }
+    .sidebar-topo {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding-bottom: 14px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    }
     .sidebar-titulo { margin: 0; font-size: 1.12rem; color: #ffffff; font-weight: 700; }
     .sidebar-subtitulo { margin: 4px 0 0 0; font-size: 0.78rem; color: #94a3b8; line-height: 1.35; }
+    .btn-recolher-desktop {
+      background: rgba(255, 255, 255, 0.1); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 6px; padding: 5px 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-recolher-desktop:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+
+    .desktop-reabrir-bar {
+      display: none; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .btn-expandir-desktop {
+      background: #0f172a; color: #ffffff; border: none; border-radius: 6px;
+      padding: 8px 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-expandir-desktop:hover { background: #1e293b; }
+
+    @media (min-width: 901px) {
+      .sidebar.recolhida {
+        width: 0; padding: 0; overflow: hidden; box-shadow: none;
+      }
+      .desktop-reabrir-bar.visivel-desktop {
+        display: flex;
+      }
+    }
+
     .sidebar-usuario-box {
       background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.35;
@@ -194,6 +223,8 @@
     .status-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
     .status-liberado { background: #dcfce7; color: #15803d; }
     .status-travado { background: #fee2e2; color: #b91c1c; }
+    .status-edicao { background: #fef3c7; color: #92400e; }
+    .status-nova { background: #dbeafe; color: #1e40af; }
     button.btn-travar { background: #dc2626; padding: 8px 14px; font-size: 0.88rem; width: 100%; }
     button.btn-travar:hover { background: #b91c1c; }
     button.btn-liberar { background: #15803d; padding: 8px 14px; font-size: 0.88rem; width: 100%; }
@@ -247,6 +278,7 @@
     .destaque-aluno {
       background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid var(--primaria);
       border-radius: 8px; padding: 14px 16px; margin: 10px 0 20px 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .destaque-aluno strong { color: var(--primaria); }
 
@@ -338,7 +370,12 @@
 
     @media (max-width: 900px) {
       .app-shell { flex-direction: column; }
-      .mobile-topbar.visivel-mobile { display: flex; }
+      .mobile-topbar.visivel-mobile {
+        display: flex;
+        margin: -14px -14px 14px -14px;
+      }
+      .btn-recolher-desktop { display: none; }
+      .desktop-reabrir-bar { display: none !important; }
       .sidebar { position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(82vw, 290px); transform: translateX(-100%); }
       .sidebar.aberta { transform: translateX(0); }
       .main-content { padding: 14px; }
@@ -352,7 +389,7 @@
     @media print {
       @page { size: A4 portrait; margin: 6mm 7mm; }
       html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
-      .no-print, .sidebar, .mobile-topbar, .sidebar-backdrop { display: none !important; }
+      .no-print, .sidebar, .mobile-topbar, .sidebar-backdrop, .desktop-reabrir-bar { display: none !important; }
       .app-shell, .main-content, .container, #painel-consulta {
         display: block !important; max-width: 100% !important; width: 100% !important;
         margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important;
@@ -393,8 +430,11 @@
 <div class="app-shell">
   <aside id="sidebar-menu" class="sidebar oculto no-print">
     <div class="sidebar-topo">
-      <h1 class="sidebar-titulo">Fichas Avaliativas</h1>
-      <p class="sidebar-subtitulo">Prefeitura Municipal de Monte Azul Pta.</p>
+      <div>
+        <h1 class="sidebar-titulo">Fichas Avaliativas</h1>
+        <p class="sidebar-subtitulo">Prefeitura Municipal de Monte Azul Pta.</p>
+      </div>
+      <button type="button" class="btn-recolher-desktop" onclick="alternarSidebarDesktop()" title="Recolher menu lateral">&#9664;</button>
     </div>
 
     <div class="sidebar-usuario-box">
@@ -419,6 +459,10 @@
     <div id="mobile-topbar" class="mobile-topbar no-print">
       <button type="button" class="btn-menu-mobile" onclick="alternarSidebarMobile()">&#9776; Menu</button>
       <span id="mobile-titulo-atual" style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Fichas Avaliativas</span>
+    </div>
+
+    <div id="desktop-reabrir-bar" class="desktop-reabrir-bar no-print">
+      <button type="button" class="btn-expandir-desktop" onclick="alternarSidebarDesktop()">&#9776; Mostrar Menu</button>
     </div>
 
     <div class="container">
@@ -661,7 +705,11 @@
 
         <div id="aviso-bimestre-bloqueado" class="aviso-bimestre-travado oculto"></div>
         <div id="banner-aluno-selecionado" class="destaque-aluno oculto">
-          <div><strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span> &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span></div>
+          <div>
+            <strong>Respondendo questionário para:</strong> <span id="texto-aluno-selecionado"></span>
+            &nbsp;|&nbsp; <strong>Período:</strong> <span id="texto-bimestre-selecionado"></span>
+          </div>
+          <span id="badge-modo-avaliacao" class="status-pill status-nova">Nova avaliação</span>
         </div>
 
         <div id="subsecao-prof-perguntas"><div id="container-formulario-prof"></div></div>
@@ -765,13 +813,21 @@
   let turmaSelecionadaSup = '';
   let statusBimestresGlobal = { '1º Bimestre': true, '2º Bimestre': true, '3º Bimestre': true, '4º Bimestre': true };
 
-  const cacheAPI = { perguntas: {}, turmasEscola: {}, preenchidosEscola: {}, observacoesAluno: {}, fichaAluno: {} };
+  const cacheAPI = {
+    perguntas: {},
+    turmasEscola: {},
+    preenchidosEscola: {},
+    observacoesAluno: {},
+    respostasAlunoBimestre: {},
+    fichaAluno: {}
+  };
 
   function limparCacheDados() {
     cacheAPI.perguntas = {};
     cacheAPI.turmasEscola = {};
     cacheAPI.preenchidosEscola = {};
     cacheAPI.observacoesAluno = {};
+    cacheAPI.respostasAlunoBimestre = {};
     cacheAPI.fichaAluno = {};
   }
 
@@ -805,6 +861,15 @@
       }
     }
   });
+
+  function alternarSidebarDesktop() {
+    const sidebar = document.getElementById('sidebar-menu');
+    const reabrirBar = document.getElementById('desktop-reabrir-bar');
+    if (!sidebar || !reabrirBar) return;
+    const vaiRecolher = !sidebar.classList.contains('recolhida');
+    sidebar.classList.toggle('recolhida', vaiRecolher);
+    reabrirBar.classList.toggle('visivel-desktop', vaiRecolher);
+  }
 
   function alternarSidebarMobile() {
     const sidebar = document.getElementById('sidebar-menu');
@@ -1208,6 +1273,11 @@
     limparMensagem('msg-coord-prof');
     limparCaixasObservacoes();
     fecharModalSelecaoEscola();
+
+    const sidebar = document.getElementById('sidebar-menu');
+    sidebar.classList.remove('recolhida');
+    document.getElementById('desktop-reabrir-bar').classList.remove('visivel-desktop');
+
     ['sidebar-menu', 'btn-trocar-escola', 'tela-boas-vindas', 'painel-supervisao', 'painel-coordenacao', 'painel-professor', 'painel-consulta', 'banner-aluno-selecionado', 'aviso-bimestre-bloqueado', 'bloco-pendentes-coordenacao', 'detalhe-escola-supervisao', 'area-impressao-a4', 'btn-imprimir-a4'].forEach(id => {
       document.getElementById(id).classList.add('oculto');
     });
@@ -1735,7 +1805,7 @@
     carregarFichaConsulta();
   }
 
-  /* ==================== PROFESSOR ==================== */
+  /* ==================== PROFESSOR (COM CARREGAMENTO AUTOMÁTICO PARA EDIÇÃO) ==================== */
   function montarBoxesObservacoes() {
     const container = document.getElementById('grid-boxes-observacoes');
     if (!container || container.children.length > 0) return;
@@ -1792,7 +1862,124 @@
     }
   }
 
-  async function aoMudarBimestreProfessor() { atualizarDestaqueAluno(); aplicarEstadoBloqueioProfessor(); }
+  function limparRespostasDropdownProfessor() {
+    document.querySelectorAll('.resposta-prof').forEach(sel => { sel.value = ''; });
+  }
+
+  function aplicarRespostasSalvasNoFormulario(mapaRespostas) {
+    limparRespostasDropdownProfessor();
+    let preenchidas = 0;
+    const mapaNorm = {};
+    Object.keys(mapaRespostas || {}).forEach(k => {
+      mapaNorm[normalizarChave(k)] = mapaRespostas[k];
+    });
+
+    document.querySelectorAll('.resposta-prof').forEach(sel => {
+      const sessao = sel.getAttribute('data-sessao') || '';
+      const pergunta = sel.getAttribute('data-pergunta') || '';
+      const chaveExata = sessao + '||' + pergunta;
+      const valorSalvo = (mapaRespostas && mapaRespostas[chaveExata]) || mapaNorm[normalizarChave(chaveExata)] || '';
+
+      if (valorSalvo) {
+        sel.value = valorSalvo;
+        if (!sel.value) {
+          const valNorm = normalizarChave(valorSalvo);
+          for (let i = 0; i < sel.options.length; i++) {
+            if (normalizarChave(sel.options[i].value) === valNorm) {
+              sel.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (sel.value) preenchidas++;
+      }
+    });
+
+    return preenchidas > 0;
+  }
+
+  function atualizarBadgeModoAvaliacao(estado) {
+    const badge = document.getElementById('badge-modo-avaliacao');
+    const btnSalvar = document.getElementById('btn-enviar-respostas');
+    if (!badge) return;
+
+    if (estado === 'carregando') {
+      badge.className = 'status-pill status-nova';
+      badge.innerText = 'Carregando respostas...';
+    } else if (estado === 'edicao') {
+      badge.className = 'status-pill status-edicao';
+      badge.innerText = 'Editando avaliação salva';
+      if (btnSalvar) btnSalvar.innerText = 'Atualizar Avaliação do Aluno';
+    } else {
+      badge.className = 'status-pill status-nova';
+      badge.innerText = 'Nova avaliação';
+      if (btnSalvar) btnSalvar.innerText = 'Salvar Avaliação do Aluno';
+    }
+  }
+
+  async function carregarAvaliacaoExistenteProfessor() {
+    const nomeAluno = document.getElementById('prof-aluno').value;
+    const bimestre = document.getElementById('prof-bimestre').value;
+    limparMensagem('msg-professor');
+    limparRespostasDropdownProfessor();
+
+    if (!nomeAluno) {
+      atualizarBadgeModoAvaliacao('nova');
+      return;
+    }
+
+    const chaveResp = `${usuarioLogado.escola}|${usuarioLogado.turma}|${bimestre}|${nomeAluno}`;
+    const chaveObs = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
+
+    if (cacheAPI.respostasAlunoBimestre[chaveResp] && cacheAPI.observacoesAluno[chaveObs]) {
+      const temResp = aplicarRespostasSalvasNoFormulario(cacheAPI.respostasAlunoBimestre[chaveResp]);
+      preencherCaixasObservacoes(cacheAPI.observacoesAluno[chaveObs]);
+      atualizarBadgeModoAvaliacao(temResp ? 'edicao' : 'nova');
+      return;
+    }
+
+    atualizarBadgeModoAvaliacao('carregando');
+    try {
+      const res = await chamarAPI('buscarRespostasAlunoBimestre', {
+        escola: usuarioLogado.escola,
+        turma: usuarioLogado.turma,
+        bimestre: bimestre,
+        nomeAluno: nomeAluno
+      });
+
+      // Garante que o usuário não trocou de aluno/bimestre enquanto carregava
+      if (
+        document.getElementById('prof-aluno').value !== nomeAluno ||
+        document.getElementById('prof-bimestre').value !== bimestre
+      ) {
+        return;
+      }
+
+      if (res && res.sucesso) {
+        const mapaResp = res.respostas || {};
+        cacheAPI.respostasAlunoBimestre[chaveResp] = mapaResp;
+        const temResp = aplicarRespostasSalvasNoFormulario(mapaResp);
+
+        if (res.observacoes) {
+          cacheAPI.observacoesAluno[chaveObs] = res.observacoes;
+          preencherCaixasObservacoes(res.observacoes);
+        }
+
+        atualizarBadgeModoAvaliacao(temResp ? 'edicao' : 'nova');
+      } else {
+        atualizarBadgeModoAvaliacao('nova');
+      }
+    } catch (e) {
+      atualizarBadgeModoAvaliacao('nova');
+    }
+  }
+
+  async function aoMudarBimestreProfessor() {
+    atualizarDestaqueAluno();
+    aplicarEstadoBloqueioProfessor();
+    await carregarAvaliacaoExistenteProfessor();
+  }
+
   function getTamanhoTextoEditor(editor) { return (editor.innerText || '').replace(/\n/g, '').length; }
 
   function atualizarContadorObs(numBim) {
@@ -1901,8 +2088,8 @@
   function preencherCaixasObservacoes(observacoes) {
     for (let b = 1; b <= 4; b++) {
       const editor = document.getElementById(`prof-obs-${b}`);
-      if (editor && observacoes && observacoes[`${b}º Bimestre`]) {
-        editor.innerHTML = observacoes[`${b}º Bimestre`];
+      if (editor) {
+        editor.innerHTML = (observacoes && observacoes[`${b}º Bimestre`]) || '';
         atualizarContadorObs(b);
       }
     }
@@ -1911,17 +2098,7 @@
   async function aoSelecionarAlunoProfessor() {
     atualizarDestaqueAluno();
     limparCaixasObservacoes();
-    const nomeAluno = document.getElementById('prof-aluno').value;
-    if (!nomeAluno) return;
-    const chave = `${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`;
-    if (cacheAPI.observacoesAluno[chave]) { preencherCaixasObservacoes(cacheAPI.observacoesAluno[chave]); return; }
-    try {
-      const res = await chamarAPI('buscarObservacoesAluno', { escola: usuarioLogado.escola, turma: usuarioLogado.turma, nomeAluno });
-      if (res && res.sucesso && res.observacoes) {
-        cacheAPI.observacoesAluno[chave] = res.observacoes;
-        preencherCaixasObservacoes(res.observacoes);
-      }
-    } catch (e) {}
+    await carregarAvaliacaoExistenteProfessor();
   }
 
   function renderizarFormularioProfessor(estrutura) {
@@ -1965,10 +2142,14 @@
 
     const selects = document.querySelectorAll('.resposta-prof');
     const respostas = [];
+    const mapaSalvoLocal = {};
     let faltando = false;
     selects.forEach(sel => {
       if (!sel.value) faltando = true;
-      respostas.push({ sessao: sel.getAttribute('data-sessao'), pergunta: sel.getAttribute('data-pergunta'), resposta: sel.value });
+      const sessao = sel.getAttribute('data-sessao');
+      const pergunta = sel.getAttribute('data-pergunta');
+      respostas.push({ sessao, pergunta, resposta: sel.value });
+      mapaSalvoLocal[sessao + '||' + pergunta] = sel.value;
     });
     if (faltando) { mostrarMensagem('msg-professor', 'Por favor, responda todas as perguntas antes de enviar.', 'erro'); return; }
 
@@ -1983,15 +2164,19 @@
     try {
       const res = await chamarAPI('salvarRespostasProfessor', { usuario: usuarioLogado, serie: serieAtualProfessor, bimestre, nomeAluno, respostas, observacoesPorBimestre });
       if (!res.sucesso) { mostrarMensagem('msg-professor', res.mensagem, 'erro'); return; }
+
+      cacheAPI.respostasAlunoBimestre[`${usuarioLogado.escola}|${usuarioLogado.turma}|${bimestre}|${nomeAluno}`] = mapaSalvoLocal;
       cacheAPI.observacoesAluno[`${usuarioLogado.escola}|${usuarioLogado.turma}|${nomeAluno}`] = observacoesPorBimestre;
       const valorEscola = resolverValorSelectEscola(usuarioLogado.escola);
       delete cacheAPI.fichaAluno[`${valorEscola}|${usuarioLogado.turma}|${nomeAluno}`];
       delete cacheAPI.preenchidosEscola[valorEscola];
+
       mostrarMensagem('msg-professor', res.mensagem, 'sucesso');
-      selects.forEach(sel => sel.value = '');
+      limparRespostasDropdownProfessor();
       limparCaixasObservacoes();
       document.getElementById('prof-aluno').value = '';
       atualizarDestaqueAluno();
+      atualizarBadgeModoAvaliacao('nova');
     } catch (err) { mostrarMensagem('msg-professor', 'Erro ao salvar avaliação.', 'erro'); }
     finally { btn.disabled = false; btn.innerText = 'Salvar Avaliação do Aluno'; aplicarEstadoBloqueioProfessor(); }
   }
