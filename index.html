@@ -21,8 +21,8 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background: var(--fundo); color: var(--texto); }
-    .fundo-login-imagem { position: fixed; inset: 0; z-index: 0; background-image: var(--url-fundo-login); background-size: cover; background-position: center; opacity: 0.28; pointer-events: none; }
-    .app-shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+    .fundo-login-imagem { position: fixed; inset: 0; z-index: -1; background-image: var(--url-fundo-login); background-size: cover; background-position: center; opacity: 0.28; pointer-events: none; }
+    .app-shell { position: relative; display: flex; min-height: 100vh; }
 
     /* Sidebar */
     .sidebar { width: var(--sidebar-largura); flex-shrink: 0; background: #0f172a; color: #f8fafc; padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 1000; box-shadow: 2px 0 12px rgba(15,23,42,0.12); transition: transform 0.22s ease, width 0.22s ease, padding 0.22s ease; }
@@ -154,7 +154,7 @@
     .header-boas-vindas { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-left: 5px solid var(--primaria); }
     .badge { display: inline-block; background: #dbeafe; color: var(--primaria); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
 
-    /* Painel Professor — Novo Layout em Grade (4 Bimestres em Colunas) */
+    /* Painel Professor — Layout em Grade (4 Bimestres em Colunas) */
     .barra-topo-professor { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: end; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
     .info-turma-fixa { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 14px; font-size: 0.92rem; }
     .info-turma-fixa strong { color: var(--primaria); }
@@ -236,6 +236,7 @@
     .folha-a4.medindo-impressao .tabela-a4 { margin-bottom: 5px !important; font-size: var(--print-table-font) !important; }
     .folha-a4.medindo-impressao .tabela-a4 th, .folha-a4.medindo-impressao .tabela-a4 td { padding: 2px 5px !important; font-size: var(--print-table-font) !important; line-height: 1.15 !important; }
 
+    /* Modo Tela Reduzida no Desktop e Mobile */
     @media (max-width: 1024px) {
       .app-shell { flex-direction: column; }
       .mobile-topbar.visivel-mobile { display: flex; margin: -14px -14px 14px -14px; }
